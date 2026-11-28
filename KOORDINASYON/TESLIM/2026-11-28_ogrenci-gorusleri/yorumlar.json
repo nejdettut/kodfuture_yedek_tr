@@ -1,0 +1,451 @@
+{
+ "_aciklama": "Nejdet TUT'un önceki kurslarına ait gerçek Google yorumları. Metinler değiştirilmez, yorum eklenmez/uydurulmaz. anasayfada_goster=false olanlar (veli, grafik tasarım) Ahlas hedef kitlesi dışında; yalnızca 'Hakkımızda/Eğitmen' sayfasında tümü gösterilebilir.",
+ "ozet": {
+  "yorum_sayisi_kisi": 47,
+  "kaynak": "Nejdet TUT'un ders verdiği kurumların Google sayfalarına öğrencilerin onun adına yazdığı yorumlar",
+  "not": "Nejdet'in kendi Google profili yok; bu yüzden ortalama puan ve 'Google puanı' gösterilmez, link verilmez."
+ },
+ "yorumlar": [
+  {
+   "id": 1,
+   "ad": "Abdullah Tuğşat K****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet hocam gerçekten iyi anlatıyor ama nasıl anlatıyor! Anlatılmaz yaşanır der susarım, o derece.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 2,
+   "ad": "Hilal A****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet Hocamla bir seminerde tanıştım. Ben de bir matematik öğretmeni olarak hocamın öğretme stili bana yakın geldi. Sadece ders anlatıp geçmiyor, öğrenmemiz için ekstra çaba harcıyor ve işimize yarayacak bilgiler de paylaşıyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 3,
+   "ad": "Meryem T*****",
+   "puan": 5,
+   "kategori": "Veli",
+   "metin": "Nejdet Tut öğretmenimiz sayesinde robotik kodlamaya olan merakı daha da arttı. İlgisi için teşekkür ederiz.",
+   "kaynak": "Google",
+   "anasayfada_goster": false
+  },
+  {
+   "id": 4,
+   "ad": "Şahin M*****",
+   "puan": 5,
+   "kategori": "Veli",
+   "metin": "Öğretmenimiz Nejdet Tut sayesinde çocuklarım bilgisayarı, kodlamayı çok sevdiler. Bu kursun çocuklarımın gelecek eğitiminde çok faydası olacağını düşünüyorum.",
+   "kaynak": "Google",
+   "anasayfada_goster": false
+  },
+  {
+   "id": 5,
+   "ad": "Ayşe B****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Nejdet Tut Hocamızdan Python ve Yapay Zekâ dersleri aldım. Kendisine tüm katkıları için teşekkür ediyorum. Hocamızı tercih etmenizi öneririm.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 6,
+   "ad": "Demir A****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Yaklaşık 3 ay boyunca Nejdet hocamız ile birlikte Python yazılım dersi aldım, çok güzeldi. Yazılıma başlamayı düşünenler varsa öneririm.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 7,
+   "ad": "Niyazi K*******",
+   "puan": 4,
+   "kategori": "Genel",
+   "metin": "Güncel bilgilerin derlendiği ve uygulandığı, kurs hocası Nejdet Tut'un emeğiyle aktarılan, iş hayatında özellikle faydalı bir eğitim.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 8,
+   "ad": "Çiğdem A****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Bence iyi bir eğitmen sadece bilgi öğreten değil, insana kendi potansiyelini keşfettirendir. Nejdet Hocamız da tam olarak bunu başarıyor. İyi ki yollarımız kesişmiş.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 9,
+   "ad": "İrem Burcu O****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "İlk günlerden itibaren kafamızdaki soruları, 'yapabilir miyiz' kaygılarının hepsini Nejdet Hoca sildi attı. Hiç fikrimiz olmayan Python dilini basit, anlaşılır bir dille ve kendi hazırladığı kaynaklarla pratik bir şekilde öğretti. Kursun yapay zekâ kısmında piyasanın son gelişmelerini ve en iyi araçları öğretmek üzere müfredatını bizim için güncelledi.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 10,
+   "ad": "Furkan Ç****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet hocam, öğrettikleriniz için minnettarım. Burada 5 yıldız var diye 5 yıldız veriyorum, yoksa 100 yıldızı hak eden birisiniz.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 11,
+   "ad": "Babrusk A****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Python derslerimiz Nejdet Hocanın anlatımıyla verimli ve güzel geçiyor. Konuları özenle ve ayrıntılı anlatıyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 12,
+   "ad": "Mustafa O****",
+   "puan": 5,
+   "kategori": "Veli",
+   "metin": "Nejdet Tut hocamıza, 11 yaşındaki oğlumu yazılım derslerinde zirveye çıkardığı için çok teşekkür ederiz. Herkese tavsiye ederim.",
+   "kaynak": "Google",
+   "anasayfada_goster": false
+  },
+  {
+   "id": 13,
+   "ad": "Bedirhan B*****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Hocamız kurs boyunca tüm sorularımı farklı farklı örneklerle anlattı. Çok fazla örnek yaparak bilgilerin daha kalıcı olmasını sağladı. Emekleri için Nejdet Tut hocaya çok teşekkür ederim.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 14,
+   "ad": "Simay G*********",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Şu an Python kursunu Nejdet Hocadan alıyorum. Gayet memnunum, kendisi bütün sorularımı içime sinecek şekilde cevaplıyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 15,
+   "ad": "Berfin Ç****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Nejdet Tut'tan Python ve yapay zekâ kursunda eğitim alıyorum. Çok sabırlı biri ve çok önemli bilgiler öğretiyor. Çok ama çok memnunum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 16,
+   "ad": "Özgün U***",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Bu kursa 0 bilgi ile başladığım halde asla zorlanmadan böyle güzel bir yazılım ve yapay zekâ eğitimi veren Nejdet Tut hocama çok teşekkür ederim. Nejdet Hocam bana çok büyük katkı sağladı.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 17,
+   "ad": "Ceylan V****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Nejdet Hocadan Python kursunu tamamladım. Sıfırdan başlamama rağmen şu an inanılmaz bir seviyedeyim. Yine hocamızın yönlendirmeleri ile veri biliminde kendimi geliştirmeye devam ediyorum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 18,
+   "ad": "Mustafa S*****",
+   "puan": 5,
+   "kategori": "Veli",
+   "metin": "Sevgili Nejdet Tut Hocamız alanında deneyimli, uzman, disiplinli ve çok başarılı bir insan. Oğlum daha önce başka bir kurumda 1 senede öğrendiğini Nejdet Hoca sayesinde çok kısa bir sürede öğrendi ve çok çok üstüne katarak daha üst seviyelere taşıdı.",
+   "kaynak": "Google",
+   "anasayfada_goster": false
+  },
+  {
+   "id": 19,
+   "ad": "Salih Uğur S*****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Kursa yeni başladım ama başlar başlamaz kod yazmayı öğrenmem çok hızlı oldu, hiç beklemiyordum. Nejdet Tut hocamız ne gerekirse anlatmaya devam ediyor, önemsiz diye hiçbir yeri anlatmadan geçmiyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 20,
+   "ad": "Arda G******",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Python dersi veren Nejdet Tut adlı öğretmenimin bize verdiği değerli bilgiler için teşekkür ederim.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 21,
+   "ad": "Arda Enes E***",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Her yönden destek veriliyor ve memnuniyetle derse girip çıkıyoruz. Nejdet Tut Hocaya teşekkür ederiz.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 22,
+   "ad": "Mustafa Y*****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Python öğrenme serüvenimizin sonuna geldim; bu yolda bize eşlik eden Nejdet Tut hocama teşekkürlerimi iletiyorum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 23,
+   "ad": "Mehmet Selim U*****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Python ve Yapay Zekâ öğrenme sürecinizde Nejdet hocamın rehberliği paha biçilmez. Karmaşık gibi görünen konuları adım adım ve sabırla anlatarak herkesin anlayabileceği bir seviyeye indiriyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 24,
+   "ad": "Ayturan K******",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Özellikle Nejdet Tut hocamıza çok teşekkür ederim; bunca yıl aradan sonra bana tekrardan yazılımı sevdirmeyi başardı. Bu kadar bilgili, öğrenmeyi sevdiren ve öğretmenin en güzel yolunu bulan hocama gönülden teşekkürler.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 25,
+   "ad": "Hüseyin B****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet hocamızın ders anlatımlarında kullandığı, önceden hazırlamış olduğu sunumla birlikte ders anlatımı ve program düzeni çok başarılı.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 26,
+   "ad": "Necmeddin T****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Nejdet Tut hocamızdan almakta olduğum Python derslerindeki samimiyeti ve ilgisi için teşekkür ediyorum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 27,
+   "ad": "Berat K****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet Tut hocam olmasa buralara gelemezdim. Onun gibi insanlar bu ülkede daha çok olmalı, iyi ki varsınız hocam.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 28,
+   "ad": "Çiğdem Ç****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Python eğitimi aldım ve çok memnunum. Hocamız Nejdet Tut Bey'e emekleri ve ilgisinden dolayı sonsuz teşekkürlerimi sunuyorum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 29,
+   "ad": "Alparslan",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Anlatımı çok güzel, anlayışlı ve bilgisi 100 yıldızı hak eden bir öğretmenimiz. Her şey için teşekkürler Nejdet öğretmenim.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 30,
+   "ad": "Demir Alp B****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet Hoca üst düzey bir öğretmen; bunu öğrencisi olduğum için değil, farkındalık olsun diye yazıyorum. Öğretmek için iyi yöntemleri var ve derslerinde kimse sıkılmıyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 31,
+   "ad": "Gülsüm G*****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet Tut hocam sayesinde rahat ama disiplinli bir şekilde kodlama öğreniyorum, kesinlikle tavsiye ederim.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 32,
+   "ad": "Zeynep Y******",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Nejdet Hoca ile Python - yapay zekâ kursuna başladım, aldığım eğitimden çok memnunum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 33,
+   "ad": "Didem U*",
+   "puan": 5,
+   "kategori": "Üretken Yapay Zekâ",
+   "metin": "Nejdet hocadan Üretken Yapay Zekâ kursu aldık. Kurs sürecinde birçok yapay zekâ aracını deneyimleme fırsatımız oldu. Hocamız sağ olsun yetişmeyen konular için de ek ders yaptı.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 34,
+   "ad": "Ayfer I*****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Derslerden ve hocamız Nejdet Tut Bey'den çok memnunum; biz anlamadan diğer konuya geçmiyor. Bir kişi bile anlamasa onun için tekrarlıyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 35,
+   "ad": "Hasan Yiğit Ç*****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Python dersi almak için bu kursa gelmiştim ve şansıma Nejdet Hoca geldi. Eğer yeni başlıyorsanız ve Python öğrenmek istiyorsanız, kesinlikle Nejdet Hoca ile ders alın.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 36,
+   "ad": "Osman K*****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Nejdet Hocamız gayet anlaşılır şekilde anlatıyor; siz de çalışıp üstüne koyarsanız çok güzel yerlere gelebilirsiniz. Tavsiye ederim.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 37,
+   "ad": "Ahmed Yahya D****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet hocanın anlatımı gayet güzel ve anlaşılır.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 38,
+   "ad": "Kerem Ş******",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet hocam, her şey için teşekkür ederim. Öğrettikleriniz için minnettarım.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 39,
+   "ad": "Çiğdem A****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Python programlama ve yapay zekâ alanında kendimi geliştirmek için çıktığım bu yolda Nejdet Hocamızla tanışmak benim için gerçekten büyük bir şans oldu. En karmaşık konuları bile sabırla, anlaşılır ve akıcı bir şekilde anlatması öğrenmeyi çok daha keyifli hâle getiriyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 40,
+   "ad": "Arya S********",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Değerli hocamız Nejdet Hoca sayesinde Python'u severek öğreniyorum. Kendisi çok donanımlı ve detaylı bir şekilde anlatıyor. Derslerimiz çok zevkli geçiyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 41,
+   "ad": "Sümeyye Ayyüce A******",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Özellikle eğitmenimiz Nejdet Tut'un konulara hâkimiyeti ve anlatım tarzı sayesinde zor görünen konular bile kolaylıkla anlaşılabilir hale geldi. Uygulamalı dersler sayesinde teorik bilgileri pratiğe dökme imkânı buldum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 42,
+   "ad": "Ece K****",
+   "puan": 5,
+   "kategori": "Python",
+   "metin": "Nejdet Tut hocamızın Python Yazılım Kursuna devam ediyorum. Dersler öğretici ve anlaşılır ilerliyor. Hocamız bir sorumuz olduğunda ilgilenip herkesin anladığından emin olduktan sonra konuya devam ediyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 43,
+   "ad": "Ayaz D****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Nejdet Tut gerçekten öğrencilerine değer veren, samimi bir hoca. Yapay zekâ gibi karmaşık bir konuyu öyle anlaşılır ve sıcak bir dille anlatıyor ki, derslerde kendinizi rahat hissediyorsunuz. Onun sayesinde yapay zekâya olan ilgim daha da arttı.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 44,
+   "ad": "İrem Burcu O****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Nejdet Hoca derslerinde bolca uygulamalı projelere yer verip daha sonrasında da ödev ile pekiştirme yaparak bizi sürekli sürece dahil etti. Kursu tamamladık; geçen sürede edindiğim bilgilere bakınca dolu dolu bir eğitim aldığımı fark ediyorum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 45,
+   "ad": "Adil G*******",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Elektrik elektronik mühendisi olarak yazılım kısmında kendimi eksik görüyordum. Bu konuda bize her zaman yardımcı olan ve yazılımı tekrar sevdiren Nejdet hocama teşekkür ediyorum.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 46,
+   "ad": "Batu B****",
+   "puan": 5,
+   "kategori": "Genel",
+   "metin": "Nejdet Tut hocama teşekkür ediyorum, çok iyi bir öğretmen.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 47,
+   "ad": "Deniz A****",
+   "puan": 5,
+   "kategori": "Grafik Tasarım",
+   "metin": "Grafik tasarımda Nejdet Tut hocamıza çok teşekkür ederim. Eğitmen olarak çok iyi ve bilgili; hepimize tek tek yardımcı olup en iyi şekilde bizlere eğitim verdi.",
+   "kaynak": "Google",
+   "anasayfada_goster": false
+  },
+  {
+   "id": 48,
+   "ad": "Nursena Ü*****",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Python ve Yapay Zekâ kursunda Nejdet Tut öğretmenimden ders alıyorum. Derslerimiz çok verimli ve güzel geçiyor.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  },
+  {
+   "id": 49,
+   "ad": "Zeynep Ebrar P***",
+   "puan": 5,
+   "kategori": "Python + Yapay Zekâ",
+   "metin": "Yaz döneminde Nejdet Tut öğretmenimden Python eğitimi aldım. 1 ay bitiminde bana kodlamayı benimsetmiş, öğretmiş ve sevdirmişti. Verdiği yoğun ödev silsilesi, dönütler ve uygulamalı eğitimiyle en iyi şekilde süreci noktalamamı sağladı.",
+   "kaynak": "Google",
+   "anasayfada_goster": true
+  }
+ ]
+}
