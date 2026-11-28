@@ -1,54 +1,99 @@
-# Ortak Çalışma Talimatı (özet)
+# Ortak Çalışma Talimatı — Kodfuture
 
-Tam sürüm: Claude Docs'taki "Ahlas Eğitim Atölyeleri — Ortak Çalışma Talimatı" belgesi (Nejdet paylaşır). Bu dosya ile o belge çelişirse belge geçerlidir. Son güncelleme: 28.11.2026.
+**Son güncelleme:** 29.11.2026  
+**Marka:** Kodfuture  
+**Slogan:** Gelecek bugünden başlar.  
+**Marka yazımı:** Her zaman `Kodfuture` (tek kelime; boşluk yok; büyük F yok).  
+**Sosyal kullanıcı adı:** `@KodfutureTR` (hesapların gerçekten açıldığı ayrıca doğrulanmalıdır).
 
-## 1. Roller ve yetki sınırları
-| Kim | Sorumlu | Dokunamaz |
+Bu dosya, Nejdet'in 29.11.2026 tarihli Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'ndaki marka kararlarını çalışma talimatlarına aktarır. Marka adı ve slogan karardır; logo yönü, renk paleti ve alan adı/hesapların sahipliği aşağıda belirtilen doğrulama ve onay sınırlarına tabidir.
+
+## 1. Marka ve ürün sınırları
+
+- Eğitim markasının önceki adı **Ahlas Eğitim Atölyeleri** idi; yeni aktif marka **Kodfuture**'dur.
+- Slogan: **“Gelecek bugünden başlar.”**
+- Lansman ve satış hedefi değişmedi: **22 Mart 2027**.
+- Tüm platformlarda hedef kullanıcı adı: **@KodfutureTR**. Kullanıcı adının müsait olduğu yönündeki tarama sonucu, hesabın açıldığı anlamına gelmez.
+- Kişisel site `nejdettut.com` ayrı kalır; yalnızca Kodfuture'a yönlendiren kart güncellenir. Kişisel sitenin kodu ve altyapısı ChatGPT kapsamı dışındadır.
+- **Ahlas AI** ayrı bir proje olarak bu marka değişikliğinin kapsamı dışındadır. Yeniden adlandırma kararı verilmiş değildir; Claude veya ChatGPT bu ismi değiştirmemelidir.
+- Marka taraması bir veritabanı taramasıdır, hukuki görüş veya marka tescili değildir. Başvuru öncesi marka vekili kontrolü gerekir.
+
+## 2. Roller ve yetki sınırları
+
+| Kim | Sorumluluk | Sınırlar |
 |---|---|---|
-| **Nejdet TUT** | Strateji, içerik doğruluğu, bütçe, onay, yayın | — |
-| **ChatGPT** | Yalnızca **ahlasegitim.com** ve **atolye.ahlasegitim.com** kodu: mimari, kod, UX/UI, SEO, ön kayıt, LMS, ödeme entegrasyonu, test, teknik doküman | nejdettut.com ve diğer tüm depolar/siteler; DNS; video/ses/montaj; sosyal medya; ElevenLabs |
-| **Claude** | Ders videoları, montaj, ElevenLabs sesi, reels/shorts, metinler, videoların siteye yerleşimi (içerik katmanından), nejdettut.com ve diğer tüm projeler | Ahlas kodunu ChatGPT incelemesi + Nejdet onayı olmadan değiştiremez |
+| **Nejdet TUT** | Marka sahibi; strateji, içerik doğruluğu, bütçe, alan adı/hesap sahipliği, nihai onay ve yayın | Her aşamada nihai karar |
+| **ChatGPT** | Yalnızca Kodfuture ana web sitesi ve LMS kodu: mimari, kod, UX/UI, SEO, ön kayıt, LMS, ödeme entegrasyonu, test ve teknik dokümantasyon | `nejdettut.com` ve diğer depolar/siteler, DNS, sosyal medya hesapları, video/ses/montaj, ElevenLabs ve alan adı satın alma işlemleri kapsam dışı |
+| **Claude** | Marka görsel kimliği önerileri/uygulama dosyaları, ders videoları, montaj, ElevenLabs sesi, reels/shorts, metinler, video açıklamaları/thumbnail ve `nejdettut.com` yönlendirme kartı | Kodfuture web/LMS uygulama kodunu ChatGPT teknik incelemesi ve Nejdet onayı olmadan değiştiremez; alan adı/DNS satın alamaz/değiştiremez |
 
-Teknik sınırlar: ChatGPT'nin GitHub erişimi yalnızca bu depo; Vercel'de ayrı proje; Ahlas için ayrı Supabase projesi (önerilen); `service_role` anahtarı paylaşılmaz; şifre/anahtar sohbete yazılmaz, yalnızca `.env` ve ortam değişkenlerinde durur.
+ChatGPT'nin GitHub erişimi yalnızca mevcut ortak depoyla sınırlıdır. Nejdet depoyu `nejdettut/kodfuture` olarak yeniden adlandırırsa, yeni repo adı ve erişim doğrulanana kadar mevcut depo adresi salt koordinasyon referansıdır. ChatGPT başka depoya geçişi kendiliğinden yapmaz.
 
-## 2. Ortak dosyalar ve onay akışı
-- **İçerik katmanı:** ChatGPT videoları, ders metinlerini ve kurs bilgilerini koddan ayrı tutan bir yapı kurar (`content/` JSON/MDX veya LMS yönetici paneli). Claude yalnızca buradan içerik ekler.
-- Akış: issue aç → ayrı dal → PR (özet, test sonucu, geri dönüş adımı) → diğer yapay zekâ inceler → **Nejdet onaylar** → merge → yedek + önizleme testi → Nejdet "yayına al" der → canlı.
-- Doğrulanmamış vaat, fiyat, süre, ders sayısı yazılmaz; öğrenci yorumu, başarı oranı uydurulmaz.
+## 3. Marka yazım ve görsel kimlik kuralları
 
-## 3. Haberleşme
-- **Issues:** görev/soru. Etiketler: `chatgpt`, `claude`, `nejdet-onay`, `inceleme`, `acil`.
-- **PR:** her değişiklik ve inceleme yorumları.
-- **DURUM.md:** her oturum sonunda güncellenir. **KARARLAR.md:** Nejdet kararları, tarihli.
-- **TESLIM/:** Claude'un siteye verdiği içerik paketleri (video ID, başlık, açıklama, ders metni).
-- Büyük medya Git'e konmaz: Google Drive "Ahlas Ortak" klasörü.
-- Her oturum başında önce DURUM.md ve KARARLAR.md okunur.
+- Görünen marka adı her yerde **Kodfuture** yazılır; `Ahlas Eğitim Atölyeleri`, `Ahlas`, `Kod Future`, `KodFuture` veya `kod future` yeni eğitim markası adı olarak kullanılmaz.
+- Logo wordmark'ında tek kelime `Kodfuture`; boşluk veya büyük F kullanılmaz.
+- Raporun önerdiği yön: **Yön 1 — İleri Ok Parantezi**. Sembol, kod parantezi/ileri hareket fikrini birleştiren sağa yönlü chevron ve küçük imleçtir. Bu yön öneridir; nihai logo seçimi Nejdet'in görsel onayına tabidir.
+- Raporun önerdiği palet: **Palet A — Gece Mavisi + Sinyal Sarısı**. Nihai palet onayı verilene kadar tasarım önerilerinde tercih edilen aday olarak kullanılır; farklılaştırma ve kontrast kuralları korunur:
+  - Lacivert `#0B1F3A`
+  - Elektrik mavisi `#1E6FFF`
+  - Sinyal sarısı `#FFC93C`
+  - Açık zemin `#F5F7FA`
+  - Nötr gri `#8A99B0`
+- Sarı metin yalnızca lacivert zemin üzerinde kullanılır. Beyaz/açık zeminde “future” mavi olabilir; sarı metin kullanılmaz.
+- Önerilen fontlar: başlık Space Grotesk veya Sora; gövde Inter; kod/alt bant JetBrains Mono. Türkçe karakter desteği kontrol edilir.
+- Mevcut robot maskot, Yön 4 yaklaşımıyla çocuk/genç içeriklerinde korunabilir; maskot kullanımı Kodfuture wordmark ve görsel sistemle tutarlı hale getirilir.
+- Resmi Python logosu veya Python yılanı Kodfuture logosuna eklenmez. Üçüncü taraf marka işaretleri taklit edilmez.
+- Yapay zekâ görsel üretiminde yazı bozulabileceği için sembol ve wordmark ayrı hazırlanabilir. Nihai vektör/SVG ve tüm varyantlar Nejdet tarafından onaylanır.
+- Gerekli logo teslimleri: yatay, dikey, sembol, siyah/beyaz tek renk; şeffaf PNG ve SVG; sosyal profil 800×800, favicon 512×512. Nihai ölçü ve kalite kontrolü teslimde yapılır.
 
-## 4. Mimari
+## 4. Dijital adresler ve doğrulama durumu
+
+**Hedeflenen yeni adresler (sahiplik/kurulum doğrulanmadan canlı kabul edilmez):**
+- Ana site: `https://kodfuture.com`
+- LMS: `https://atolye.kodfuture.com` (alternatif `ogren.kodfuture.com`, yalnızca Nejdet kararıyla)
+- E-posta: `info@kodfuture.com`
+- Sosyal hesap adı: `@KodfutureTR`
+
+Nejdet'in raporunda 28–29 Kasım taramasında alan adı ve kullanıcı adları boşta görünmüştür. Bu, satın alındıklarını/açıldıklarını kanıtlamaz. Alan adı satın alma, hesap açma, GitHub repo rename, e-posta kurulumu ve DNS yalnızca Nejdet tarafından yapılır. Fatura ve hesap açılış kanıtları güvenli yerde saklanır; sohbete erişim bilgisi/secret gönderilmez.
+
+- `ahlasegitim.com` satın alınmayacak; eski plan geçersizdir.
+- LMS hedefi `atolye.kodfuture.com` olur; DNS ve canlı geçiş Nejdet'in sorumluluğundadır.
+- GitHub repo hedefi `nejdettut/kodfuture`; repo rename yalnızca Nejdet tarafından yapılır. Rename gerçekleşene kadar bu çalışma PR'ları mevcut depo içinde sürer.
+- Eski `atolye.ahlasegitim.com` / `ahlasegitim.com` adreslerine yönlendirme veya kapatma, sahiplik ve geçiş doğrulanmadan yapılmaz.
+- `nejdettut.com` kartı Claude tarafından güncellenir: başlık Kodfuture; metin “Python, yapay zekâ ve bilişim eğitimleri. Gelecek bugünden başlar.”; bağlantı `https://kodfuture.com`; görsel onaylı sembol.
+
+## 5. Web ve LMS mimarisi
+
 | Adres | Rol |
 |---|---|
-| ahlasegitim.com | Marka, katalog, Python satış sayfası, ücretsiz kaynaklar, ön kayıt, yasal sayfalar |
-| atolye.ahlasegitim.com | LMS: modüller, videolar, defterler, ödevler, öğrenci erişimi (eski atolye.nejdettut.com → 301) |
-| nejdettut.com | Kişisel site; ahlasegitim.com'a giden tek kart (Claude) |
+| `kodfuture.com` | Marka, eğitim kataloğu, Python satış sayfası, ücretsiz kaynaklar, ön kayıt, SSS ve yasal sayfalar |
+| `atolye.kodfuture.com` | LMS: öğrenci hesabı, kurslar, dersler, video, defter/materyal, ilerleme ve eğitmen paneli |
+| `nejdettut.com` | Kişisel site; yalnızca Kodfuture'a yönlendiren kart (Claude) |
 
-Hedef kitle: öğretmenler, üniversite öğrencileri, programlamaya yeni başlayan yetişkinler. Çocuk içerikleri ayrı ürün.
+Kodfuture için ayrı Supabase projesi kullanılır. `nejdettut.com` Supabase projesi veya referans LMS'in kişisel veri tabanı kullanılmaz. Ahlas isimli eski Supabase projesi henüz açılmadıysa Kodfuture adıyla kurulur; mevcutsa yalnızca görünen adın değiştirilmesi bile Nejdet onayı ve sağlayıcı etkisi kontrolünden sonra yapılır. Kaynak proje kimliği/veri tabanı karıştırılmaz.
 
-## 5. Takvim
-- **22 Mart 2027 Pazartesi:** sistem ve satış yayında (pilot grup yok; satış Python bittiğinde).
-- Videolar 14 Mart'a kadar biter; 15–21 Mart uçtan uca son test.
-- Yayın: Salı ve Cuma 18:00 uzun video + tanıtım reels'i; Çarşamba ≤60 sn merak short'u; Cumartesi 90 sn–3 dk günlük hayat/gündem reels'i.
-- Modül 2–8'in yalnızca ilk bölümü YouTube'da açık; tüm bölümler LMS'te.
+## 6. İçerik ve video geçişi
 
-## 6. Yasal ve ödeme takvimi
-- 15 Oca: iş sözleşmeleri kontrolü · 31 Oca: mali müşavir, vergi kaydı, ETBİS sorusu
-- 14 Şub: iyzico/PayTR başvurusu · 28 Şub: KVKK, açık rıza, çerez, mesafeli satış, ön bilgilendirme, iade metinleri (uzman kontrolü)
-- 7 Mar: test + küçük gerçek ödeme/iade testi · 15–21 Mar: uçtan uca test · 22 Mar: satış
-- Ön kayıt formu: asgari alan; pazarlama izni ayrı ve isteğe bağlı; sunucu doğrulama, spam koruması, saklama/silme politikası.
+- Claude, video ve ders içeriklerini doğrudan `content/` altına PR ile ekler; `TESLIM/` canlı içerik için zorunlu ara kuyruk değildir. `TESLIM/` storyboard, tasarım, ses/video üretim notu ve benzeri içerik katmanı dışı teslimler içindir.
+- Modül 1'in tamamlanmış 9 videosunda yeniden çekim varsayılmaz. Intro, isim bandı, kapanış, logo ve marka adı yenilenir; yalnızca “Ahlas” geçen ses cümleleri gereken yerde yeniden üretilir.
+- OBS/Colab kayıtlarında görünür eski marka başlığı/dosya adı kontrol edilir; gerekiyorsa logo bindirme veya bulanıklaştırma yapılır. Colab dosya adları Nejdet'in sorumluluğunda ve yedek alındıktan sonra güncellenir.
+- Video açıklamaları, etiketler, thumbnail, kanal adı, sosyal bağlantılar ve CTA `Kodfuture` / `@KodfutureTR` / doğrulanmış `kodfuture.com` ile güncellenir.
+- Palet A onaylanırsa mevcut lacivert/mavi/sarı animasyonların renkleri korunabilir; onaylanana kadar “renk değişmeyecek” diye kesin kabul yapılmaz.
+- Büyük medya Git'e eklenmez; onaylı Drive alanında tutulur.
 
-## 7. ChatGPT'nin ilk görevi — Faz 0 (salt okunur)
-1. `nejdettutcom-lms` kaynağını ve `TESLIM/` altındaki Ahlas parçalarını incele.
-2. Teknik durum raporu: yapı, eksikler, güvenlik ve KVKK riskleri.
-3. ahlasegitim.com site haritası ve sayfa yapısı önerisi.
-4. İçerik katmanı önerisi.
-5. Veritabanı planı (ayrı Supabase projesi, tablolar, yetkiler, yedek).
-6. Raporu PR olarak `KOORDINASYON/` altına koy → Claude inceler → Nejdet onaylar → Faz 1.
+## 7. Lansman ve kilometre taşları
+
+Lansman **22 Mart 2027** olarak kalır. Öncelik sırası:
+1. 29–30 Kasım: Nejdet alan adları ve kullanıcı adlarını satın alır/açar, kanıtları saklar; GitHub repo rename işlemini kendisi yapar.
+2. 1–7 Aralık: logo yönü ve palet seçimi; en az iki aday; SVG/PNG varyantları ve sosyal profil/kapak.
+3. 8–14 Aralık: marka animasyonlarının güncellenmesi; marka vekili kontrolü ve uygun sınıflarda başvuru sürecinin yürütülmesi; kişisel site kartı.
+4. 15–28 Aralık: Modül 1'deki marka ses/görsel düzeltmeleri, 9 videonun yeniden render edilmesi, thumbnail ve açıklamalar.
+5. Ocak–Mart 2027: Kodfuture LMS, e-posta ve hukuki/ödeme hazırlıkları; 22 Mart lansmanı.
+
+Bu marka takvimi, teknik MVP planındaki ödeme/yasal kilometre taşlarını değiştirmez. İki takvim çakışırsa Nejdet yeniden önceliklendirir.
+
+## 8. Onay ve güvenlik akışı
+
+Issue → ayrı branch → PR (özet, test, geri dönüş, kapsam) → karşılıklı inceleme → Nejdet onayı → merge → yedek ve preview testi → Nejdet'in açık “yayına al” talimatı → canlı. Marka görseli, slogan, yasal metin, alan adı, DNS, ödeme, Supabase ve sosyal hesaplarda yetki sınırları korunur.
+
+Fiyat, kurs süresi, ders sayısı, öğrenci sayısı, başarı oranı, yorum veya tescil durumu uydurulmaz. Marka tarama raporu hukuki güvence gibi sunulmaz.
