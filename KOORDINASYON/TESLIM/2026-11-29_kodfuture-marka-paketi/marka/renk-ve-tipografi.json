@@ -1,0 +1,25 @@
+{
+  "_kaynak": "Nejdet'in 29.11.2026 tarihli mesajındaki resmî değerler (Kodfuture Marka Kılavuzu). Kılavuz dosyası Claude'a ulaşınca dosyadaki değerlerle karşılaştırılacak.",
+  "_durum": "resmi-deger-bildirildi; kilavuz-dosyasi-ile-dogrulama-bekliyor",
+  "renkler": {
+    "lacivert": "#0B1B45",
+    "mavi": "#1663F5",
+    "sari": "#FBC20F",
+    "acik_zemin": "#F5F7FB"
+  },
+  "kontrast_kurali": "Sarı metin yalnızca lacivert zemin üzerinde. Açık zeminde vurgu rengi mavi.",
+  "tipografi": {
+    "ana": "Poppins",
+    "kod": "JetBrains Mono"
+  },
+  "marka": {
+    "ad": "Kodfuture",
+    "slogan": "Gelecek bugünden başlar.",
+    "kullanici_adi_hedef": "@KodfutureTR"
+  },
+  "acik_sorular": [
+    "Nötr/gri renk resmî kılavuzda tanımlı mı? (web'de #4A5578 ve #8A99B0 kullanılıyor)",
+    "Poppins hangi ağırlıklarla kullanılacak? (web 800/900 kullanıyor, 400-700 yükleniyor)",
+    "Büyük harf 'KODFUTURE' kullanımına izin var mı?"
+  ]
+}
