@@ -40,7 +40,7 @@ ChatGPT'nin GitHub erişimi yalnızca mevcut ortak depoyla sınırlıdır. Nejde
   - Açık zemin `#F5F7FA`
   - Nötr gri `#8A99B0`
 - Sarı metin yalnızca lacivert zemin üzerinde kullanılır. Beyaz/açık zeminde “future” mavi olabilir; sarı metin kullanılmaz.
-- Önerilen fontlar: başlık Space Grotesk veya Sora; gövde Inter; kod/alt bant JetBrains Mono. Türkçe karakter desteği kontrol edilir.
+- Font önerileri Space Grotesk/Sora (başlık), Inter (gövde), JetBrains Mono (kod/alt bant) yalnızca öneridir; mevcut video kimliğindeki Montserrat Nejdet açıkça onaylayana kadar korunur.
 - Mevcut robot maskot, Yön 4 yaklaşımıyla çocuk/genç içeriklerinde korunabilir; maskot kullanımı Kodfuture wordmark ve görsel sistemle tutarlı hale getirilir.
 - Resmi Python logosu veya Python yılanı Kodfuture logosuna eklenmez. Üçüncü taraf marka işaretleri taklit edilmez.
 - Yapay zekâ görsel üretiminde yazı bozulabileceği için sembol ve wordmark ayrı hazırlanabilir. Nihai vektör/SVG ve tüm varyantlar Nejdet tarafından onaylanır.
@@ -78,8 +78,8 @@ Kodfuture için ayrı Supabase projesi kullanılır. `nejdettut.com` Supabase pr
 - Modül 1'in tamamlanmış 9 videosunda yeniden çekim varsayılmaz. Intro, isim bandı, kapanış, logo ve marka adı yenilenir; yalnızca “Ahlas” geçen ses cümleleri gereken yerde yeniden üretilir.
 - OBS/Colab kayıtlarında görünür eski marka başlığı/dosya adı kontrol edilir; gerekiyorsa logo bindirme veya bulanıklaştırma yapılır. Colab dosya adları Nejdet'in sorumluluğunda ve yedek alındıktan sonra güncellenir.
 - Video açıklamaları, etiketler, thumbnail, kanal adı, sosyal bağlantılar ve CTA `Kodfuture` / `@KodfutureTR` / doğrulanmış `kodfuture.com` ile güncellenir.
-- Palet A onaylanırsa mevcut lacivert/mavi/sarı animasyonların renkleri korunabilir; onaylanana kadar “renk değişmeyecek” diye kesin kabul yapılmaz.
-- Büyük medya Git'e eklenmez; onaylı Drive alanında tutulur.
+- Palet A nihai olarak onaylanırsa animasyon renkleri `#0B1F3A / #1E6FFF / #FFC93C` değerlerine güncellenir; düzen ve hareket değişmez. Onay gelene kadar mevcut renkler korunur.
+- Büyük medya Git'e eklenmez; Nejdet'in açacağı onaylı `Kodfuture Ortak` Drive alanında tutulur. Klasör açılana kadar Nejdet'in yapılacaklarındadır.
 
 ## 7. Lansman ve kilometre taşları
 
@@ -92,7 +92,33 @@ Lansman **22 Mart 2027** olarak kalır. Öncelik sırası:
 
 Bu marka takvimi, teknik MVP planındaki ödeme/yasal kilometre taşlarını değiştirmez. İki takvim çakışırsa Nejdet yeniden önceliklendirir.
 
-## 8. Onay ve güvenlik akışı
+## 8. Haberleşme ve görev takibi
+
+- Ortak kararlar yalnızca KARARLAR.md dosyasına, Nejdet'in açık onayı ve tarih ile eklenir.
+- Güncel iş durumu her oturum sonunda DURUM.md içinde güncellenir: yapılanlar, açık işler, sorumlu ve sıradaki adım.
+- Issue/PR etiketleri uygun olduğunda chatgpt, claude, nejdet-onay, inceleme ve acil olarak kullanılır.
+- PR açıklamasında kapsam, test ve geri dönüş planı bulunur; Nejdet'in açık onayı olmadan merge yapılmaz.
+- Büyük medya, öğrenci kişisel verisi, parola ve API anahtarı issue/PR yorumlarına eklenmez.
+
+## 9. Bağlayıcı takvim ve yasal/ödeme kontrol kapıları
+
+| Tarih | Kontrol / teslim |
+|---|---|
+| 7 Aralık 2026 | Onaylı Faz 1 planını güncelleyen PR merge edilmişse uygulama iskeleti başlar. |
+| 20 Aralık 2026 | Test Supabase projesi Nejdet tarafından açılmış; içerik şeması hazır olmalıdır. |
+| 15 Ocak 2027 | Nejdet yan faaliyet ve fikrî mülkiyet sözleşme maddelerini kontrol eder. |
+| 31 Ocak 2027 | Mali müşavir/vergi hazırlığı netleştirilir; ücretli video sağlayıcısı seçilir. Ödeme sağlayıcısı seçimi bu tarihten sonra yapılır. |
+| 14 Şubat 2027 | Seçilen ödeme sağlayıcısına başvuru/entegrasyon hazırlığı (başvuru koşulları uygunsa). |
+| 28 Şubat 2027 | KVKK, çerez, mesafeli satış, ön bilgilendirme ve iade/iptal metinleri uzman kontrolünden geçer. |
+| Mart başı 2027 | Canlı Supabase projesi ücretli planda açılır. |
+| 7 Mart 2027 | Test ödeme/iade ve fatura akışı kabul kapısı. |
+| 14 Mart 2027 | Python video içeriklerinin tamamlanması için son tarih. |
+| 15–21 Mart 2027 | Uçtan uca test ve lansman adayı kontrolü. |
+| 22 Mart 2027 | Lansman; Nejdet'in ayrıca açık “yayına al” onayı gerekir. |
+
+Ön kayıt formu yalnızca gerekli alanları toplar; pazarlama izni ayrı ve isteğe bağlıdır. Hukuki dayanak uzmanla belirlenir. Lansmanda ödev teslim formu yoktur.
+
+## 10. Onay ve güvenlik akışı
 
 Issue → ayrı branch → PR (özet, test, geri dönüş, kapsam) → karşılıklı inceleme → Nejdet onayı → merge → yedek ve preview testi → Nejdet'in açık “yayına al” talimatı → canlı. Marka görseli, slogan, yasal metin, alan adı, DNS, ödeme, Supabase ve sosyal hesaplarda yetki sınırları korunur.
 

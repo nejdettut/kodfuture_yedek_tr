@@ -185,6 +185,8 @@ Teslim paketindeki `yorumlar.json` 49 kayıt içeriyor; 44 kayıtta `anasayfada_
 
 ## 10. İçerik katmanı önerisi
 
+> Bu bölümdeki içerik akışı `KOORDINASYON/PLAN_FAZ1.md` §4 ile değiştirildi. Güncel akışta Claude içerikleri doğrudan `content/` altına PR ile ekler; `TESLIM/` canlı içerik için ara kuyruk değildir.
+
 Claude'un video, ders metni ve açıklama ekleyebilmesi için uygulama koduna dokunması gerekmemeli.
 
 Önerilen yapı:

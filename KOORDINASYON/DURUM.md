@@ -7,7 +7,7 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 - Slogan: **Gelecek bugünden başlar.**
 - Hedef sosyal kullanıcı adı: **@KodfutureTR**
 - Hedef ana site: `kodfuture.com` · LMS: `atolye.kodfuture.com`
-- Marka raporu: Nejdet'in 29.11.2026 tarihli metni incelendi. Bu konuşmada ayrı bir Kodfuture PDF eki görünmüyor; sağlanan rapor metni esas alındı.
+- Marka raporu: Nejdet'in 29.11.2026 tarihli metni incelendi. Kaynak: Nejdet'in 29.11.2026 tarihli marka raporu (depoya eklenmedi).
 - Alan adı ve hesap sahipliği, GitHub repo rename ve DNS henüz bu çalışma kapsamında doğrulanmadı; yalnızca Nejdet işlem yapar.
 - Logo Yön 1 ve Palet A önerilen yönler; nihai görsel onay bekleniyor.
 - Ahlas AI ayrı proje; bu marka geçişinde değiştirilmez.
@@ -16,15 +16,17 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 |---|---|---|---|
 | Nejdet | Kodfuture marka adını ve sloganını belirledi | Domain/hesap satın alma kanıtları; GitHub repo rename; logo/palet nihai onayı; marka vekili kontrolü | 29–30 Kasım hesap/domain; 1–7 Aralık logo yönü |
 | Claude | Kodfuture geçiş yönergesi hazırlandı | Nejdet'in logo/palet onayı ve varlık dosyaları | Animasyonlar, Modül 1 video marka revizyonları, thumbnail/açıklamalar, nejdettut.com kartı |
-| ChatGPT | Marka yönergesi ve koordinasyon dokümanları için PR hazırlığı | PR incelemesi; repo rename sonrası erişim teyidi; Faz 1 planının açık onayı | PR inceleme; onay sonrası yalnızca web/LMS kodu |
+| ChatGPT | Faz 1 planı ve Claude inceleme düzeltmeleri için PR #8 açıldı | PR #8 Claude incelemesi ve Nejdet'in merge kararı; repo rename sonrası erişim teyidi | PR #8 merge edilirse 7 Aralık'ta yalnızca web/LMS iskeleti |
 
 ## Teknik PR durumu
-- PR #4: GitHub API kontrolünde hâlâ açık ve merge edilmemiş görünüyordu (29.11.2026 kontrolü). Nejdet'in merge işlemi tamamlanınca durum yenilenmeli.
-- PR #6: Faz 1 planı ve Bölüm 10 içerik akışı düzeltmesi; açık, inceleme ve Nejdet'in açık plan onayı bekleniyor.
+- PR #3, #4, #6 ve #7: 29.11.2026 itibarıyla merge edildi.
+- PR #8 (açık): Faz 1 planının onaylı kararlarla güncellenmesi ve Claude'un PR #3, #6, #7 inceleme notlarının takip düzeltmeleri.
+- Faz 1 kodlaması bu PR merge edilmeden başlamaz; merge sonrası 7 Aralık 2026'da iskelet başlayabilir.
 - Bu marka geçişi PR'ı yalnızca koordinasyon/marka yönergesi dokümanlarını günceller; web/LMS uygulama kodu, DNS, Supabase, Vercel veya canlı sistem değiştirmez.
-- Faz 1 kodlaması, PLAN_FAZ1.md açıkça onaylanana kadar başlamaz.
+- Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı; PR #8 merge edilmeden kodlama başlamaz.
 
 ## İçerik ve video
+- **Video yayın tarihleri yalnızca Nejdet tarafından belirlenir.** PR #7'deki 15 Aralık'a erteleme önerisi uygulanmadı; mevcut yayın takviminde değişiklik yapılmadı.
 - Modül 1: 7 bölüm + modül girişi + tanıtım videosu (rapordaki kapsam); yeni intro, isim bandı, kapanış ve logo ile yeniden render planı.
 - “Ahlas” geçen ses cümleleri yalnızca gerekli yerlerde yeniden üretilir; tüm videoların yeniden çekilmesi varsayılmaz.
 - Colab/OBS dosya başlıkları ve dosya adları kontrol edilir; dosya yeniden adlandırma Nejdet onayı ve yedek sonrası.
@@ -37,5 +39,6 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 - [ ] Logo Yön 1 ve Palet A nihai olarak onaylandı mı?
 - [ ] Marka vekili 41. sınıf ve ilgili sınıflar için son kontrol yaptı mı?
 - [ ] Ahlas AI adı ayrı projede korunuyor mu? (Bu PR karar vermez; değişiklik yapılmaz.)
-- [ ] PR #4 gerçekten merge edildi mi?
-- [ ] PR #6 Claude incelemesi ve Nejdet'in plan onayı tamamlandı mı?
+- [x] PR #3, #4, #6 ve #7 merge edildi.
+- [x] PLAN_FAZ1.md Nejdet tarafından 29.11.2026'da onaylandı.
+- [ ] PR #8 Claude incelemesi ve Nejdet'in merge onayı tamamlandı mı?

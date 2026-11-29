@@ -2,11 +2,23 @@
 
 | Tarih | Karar |
 |---|---|
+| 29.11.2026 | **Faz 1 planı açıkça onaylandı.** Bu tarihte Nejdet planı onayladı. Kararları içeren PR main'e merge edilmeden kodlama başlamaz; merge sonrasında iskelet 7 Aralık 2026'da başlayabilir. |
+| 29.11.2026 | **Mimari onayı:** tek GitHub deposu, iki bağımsız Next.js uygulaması ve iki ayrı Vercel projesi. |
+| 29.11.2026 | **Teknoloji onayı:** Next.js App Router + TypeScript + Tailwind CSS + pnpm workspace. |
+| 29.11.2026 | **Supabase takvimi:** Test Supabase projesini Nejdet 20 Aralık 2026'ya kadar açacak. Canlı Supabase projesi Mart 2027 başında ücretli planda açılacak. |
+| 29.11.2026 | **Ödeme sağlayıcısı:** seçim 31 Ocak 2027'den sonra yapılacak. |
+| 29.11.2026 | **Eski veri:** Ahlas dönemindeki ön kayıt verisi Kodfuture'a taşınmayacak. |
+| 29.11.2026 | **Referans LMS kontrolü:** nejdettutcom-lms deposunun mevcut Atölye ile ilişkisini Nejdet kendisi kontrol edecek. Bu kontrol Faz 1 planının ön koşulu değildir. |
+| 29.11.2026 | **Ücretli video barındırma:** Vimeo, Bunny Stream ve Cloudflare Stream aylık maliyet/özellik açısından karşılaştırılacak; seçim için son tarih 31 Ocak 2027. |
+| 29.11.2026 | **Lansman kapsamı:** 22 Mart 2027 lansmanında ödev teslim formu/ödev yükleme akışı olmayacak. |
+| 29.11.2026 | **İçerik akışı:** İçerik şeması 20 Aralık 2026'ya kadar hazır olacak. Claude her modül tamamlandıkça içeriği doğrudan content/ altına ayrı PR ile ekleyecek. |
 | 29.11.2026 | Eğitim markasının adı **Kodfuture** olarak değişti. Eski marka adı Ahlas Eğitim Atölyeleri aktif eğitim markası olarak kullanılmayacak. |
 | 29.11.2026 | Slogan **“Gelecek bugünden başlar.”** |
 | 29.11.2026 | Marka yazımı tek kelime **Kodfuture**; boşluk yok, büyük F yok. Sosyal platformlarda hedef kullanıcı adı **@KodfutureTR**. Hesapların açılması ayrıca Nejdet tarafından doğrulanır. |
 | 29.11.2026 | Lansman ve satış tarihi **22 Mart 2027** olarak korunur. |
 | 29.11.2026 | Yeni hedef ana alan adı **kodfuture.com**, LMS **atolye.kodfuture.com**. Satın alma, sahiplik, DNS ve canlı geçiş yalnızca Nejdet tarafından yapılır/doğrulanır. |
+| 28.11.2026 | Hedef ana alan adı `ahlasegitim.com` olarak düşünülmüştü. (29.11'de Kodfuture kararıyla geçersiz) |
+| 28.11.2026 | LMS hedefi `atolye.ahlasegitim.com` olarak düşünülmüştü. (29.11'de Kodfuture kararıyla geçersiz) |
 | 29.11.2026 | `ahlasegitim.com` satın alınmayacak; önceki domain planı geçersiz. |
 | 29.11.2026 | GitHub repo için hedef ad `nejdettut/kodfuture`; rename işlemini Nejdet yapar. Rename doğrulanana kadar mevcut depo kullanılır. |
 | 29.11.2026 | Logo yönü 1 (İleri Ok Parantezi) ve Palet A (Gece Mavisi + Sinyal Sarısı) önerilen tasarım tercihidir; nihai görsel onay Nejdet'e aittir. |

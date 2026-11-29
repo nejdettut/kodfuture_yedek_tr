@@ -5,12 +5,13 @@ Bu depoda iki yapay zekâ çalışır: **ChatGPT** ve **Claude**. Proje sahibi v
 ## Her oturumun başında
 1. `KOORDINASYON/TALIMAT.md` oku (bağlayıcı marka, görev ve yetki kuralları).
 2. `KOORDINASYON/KARARLAR.md` ve `KOORDINASYON/DURUM.md` oku.
-3. Claude isen `KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md` dosyasını da oku; marka geçişi görevlerini buradan takip et.
-4. Sana atanmış açık issue ve PR'lara bak.
+3. `KOORDINASYON/PLAN_FAZ1.md` oku. KARARLAR.md'de plan onayı ve planı güncelleyen PR'ın merge edildiği açıkça kayıtlı değilse Faz 1 kodlamasına başlama.
+4. Claude isen `KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md` dosyasını da her oturumda oku.
+5. Sana atanmış açık issue ve PR'lara bak.
 
 ## Yetki sınırları
 - **ChatGPT:** yalnızca Kodfuture ana web sitesi ve LMS uygulama kodu (site, LMS, ön kayıt, ödeme entegrasyonu, test ve teknik dokümantasyon).
-- **Claude:** marka görsel kimliği, ders/video/ses/medya, sosyal içerik, `content/` altındaki ders içeriği PR'ları, `nejdettut.com` yönlendirme kartı ve Ahlas dışı diğer projeler; ayrıntılı marka görevleri `KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md` içindedir.
+- **Claude:** marka görsel kimliği, ders/video/ses/medya, sosyal içerik, `content/` altındaki ders içeriği PR'ları, `nejdettut.com` yönlendirme kartı ve Kodfuture dışındaki diğer projeler (Ahlas AI dahil); ayrıntılı marka görevleri `KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md` içindedir.
 - **Nejdet:** alan adı satın alma, DNS, sosyal hesap açma, GitHub repo rename, e-posta/ödeme hesabı ve nihai onay.
 - Claude, Kodfuture web/LMS uygulama kodunu ChatGPT teknik incelemesi ve Nejdet onayı olmadan değiştiremez.
 - Ortak dosyalarda: issue → ayrı dal → PR → diğer yapay zekâ inceler → **Nejdet onaylar** → merge.

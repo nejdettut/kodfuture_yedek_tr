@@ -26,7 +26,7 @@ Nejdet'in raporundaki tercih edilen adaylar:
 - Palet A: Gece Mavisi + Sinyal Sarısı.
 - Renkler: lacivert `#0B1F3A`, elektrik mavisi `#1E6FFF`, sinyal sarısı `#FFC93C`, açık zemin `#F5F7FA`, nötr `#8A99B0`.
 - Açık zeminde sarı metin kullanma; sarı yalnızca lacivert zemin üzerinde. Beyaz zeminde “future” elektrik mavisi olabilir.
-- Font önerileri: Space Grotesk veya Sora (başlık), Inter (gövde), JetBrains Mono (kod/alt bant); Türkçe karakterleri test et.
+- Font önerileri Space Grotesk/Sora (başlık), Inter (gövde), JetBrains Mono (kod/alt bant) olarak kalır; mevcut video kimliğindeki Montserrat, Nejdet onay verene kadar korunur.
 - Robot maskot çocuk/genç içeriklerinde Kodfuture rozetiyle korunabilir.
 - Python yılanı/resmi Python logosunu Kodfuture logosuna koyma.
 - Bu logo/palet adayları, Nejdet nihai görsel onay verene kadar **öneri** statüsündedir. Onay almadan tüm varlıkları geri dönülmez biçimde yeniden üretme.
