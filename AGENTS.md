@@ -17,11 +17,12 @@ Proje sahibi ve nihai onay yetkilisi **Nejdet TUT**'tur. Aktif eğitim markası 
 - **Nejdet:** alan adı, DNS, Vercel, Supabase, ödeme ve sosyal hesaplar; nihai marka onayı; video yayın tarihleri; canlıya alma onayı.
 
 ## Değişiklik akışı
-1. Issue (gerekirse) → ayrı dal (`claude/...`) → PR (kapsam, test, geri dönüş).
+1. `main` dalına doğrudan yazılmaz. Issue (gerekirse) → ayrı dal (`claude/...`) → PR (kapsam, test, geri dönüş).
 2. CI (typecheck + build) yeşil olmalı.
 3. İnceleme: ChatGPT'nin PR yorumu **veya** Claude'un işi görmemiş bağımsız bir inceleme ajanıyla yaptığı kontrol. Bulgular PR'da yanıtlanır.
 4. **Merge:** Claude, 1–3 tamamsa kod, içerik ve doküman PR'larını merge edebilir (Nejdet'in 29.11.2026 yetkisi).
-5. **Nejdet'in açık onayı olmadan yapılmayanlar:** canlıya alma / production deploy; ödeme akışı ve yasal metinlerin yayını; nihai logo, maskot ve renk varlıklarının "final" ilan edilmesi; video yayın tarihleri; alan adı, DNS, hesap, Vercel ve Supabase işlemleri.
+5. **Nejdet'in açık onayı olmadan yapılmayanlar:** canlıya alma / production deploy; ders içeriğinin doğruluk ve yayın uygunluğu onayı (Nejdet onaylamadan `content/` dersi yayımlanmış sayılmaz); ödeme akışı ve yasal metinlerin yayını; nihai logo, maskot ve renk varlıklarının "final" ilan edilmesi; video yayın tarihleri; alan adı, DNS, GitHub repo rename, sosyal hesap açma, hesap, Vercel ve Supabase işlemleri.
+6. Ödeme, kimlik doğrulama ve kişisel veri işleyen kod PR'larında bağımsız ajan yetmez; ChatGPT incelemesi de alınır.
 
 ## Marka kuralları
 - Marka adı yalnızca **Kodfuture** (tek kelime, büyük F yok). Slogan: **Gelecek bugünden başlar.**
@@ -32,6 +33,8 @@ Proje sahibi ve nihai onay yetkilisi **Nejdet TUT**'tur. Aktif eğitim markası 
 - Şifre, API anahtarı ve `.env` içeriği depoya veya sohbete yazılmaz.
 - Öğrenci yorumu, başarı oranı, öğrenci sayısı, fiyat ve süre uydurulmaz.
 - Büyük medya dosyaları (mp4, wav, webm) depoya konmaz.
+- Doğrulanmamış bilgi kesin bilgi gibi yazılmaz.
+- Marka tarama raporu hukuki görüş değildir.
 
 ## Oturum sonunda
-`KOORDINASYON/DURUM.md` dosyasını güncelle (ne yapıldı, ne bekliyor, sıradaki iş).
+`KOORDINASYON/DURUM.md` dosyasını PR içinde güncelle (ne yapıldı, ne bekliyor, sıradaki iş).

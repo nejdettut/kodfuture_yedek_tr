@@ -1,7 +1,7 @@
 # Faz 1 Planı — 22 Mart 2027 MVP
 
 **Tarih:** 29.11.2026  
-**Hazırlayan:** ChatGPT  
+**Hazırlayan:** ChatGPT (29.11'den itibaren bakım: Claude)  
 **Durum:** Nejdet tarafından 29.11.2026 tarihinde onaylandı — bu PR merge edilmeden kodlama başlamaz  
 **Kapsam:** Yalnızca `kodfuture.com` ve `atolye.kodfuture.com` için planlama. Bu PR uygulama kodu, veritabanı, hosting, DNS veya canlı sistem değişikliği içermez.
 
@@ -140,11 +140,11 @@ Bunlar lansman sonrası ayrı issue ve PR'larla önceliklendirilir; güvenlik, �
 
 Bölüm 10'daki eski “Claude TESLIM'e paket koyar → içe aktarma pipeline'ı paketi içeri alır” akışı **geçersizdir**. Ortak çalışma talimatının 2. ve 3. bölümlerine uygun doğru akış şöyledir:
 
-1. ChatGPT içerik katmanını ve şemalarını kurar; uygulama bileşenleri içerikten ayrı kalır.
+1. Claude içerik katmanını ve şemalarını kurar (29.11 rol değişikliği); uygulama bileşenleri içerikten ayrı kalır.
 2. Claude, ders/video/kurs içeriğini doğrudan `content/` altındaki tanımlı JSON ve Markdown/MDX dosyalarına ekler veya günceller.
 3. Claude bu içerik değişikliklerini ayrı branch ve PR olarak gönderir; PR açıklamasında eklenen/değişen kurs, modül ve dersler belirtilir.
 4. CI, JSON Schema/Zod doğrulamasını, zorunlu alanları, slug benzersizliğini, sıralamayı, erişim değerlerini ve video sağlayıcı/ID allowlist kurallarını kontrol eder.
-5. ChatGPT içerik PR'ını teknik olarak inceler; Nejdet ders doğruluğunu ve yayınlanma uygunluğunu onaylar. Onaydan sonra merge edilir.
+5. İçerik PR'ı ChatGPT veya bağımsız ajanla teknik olarak incelenir; Nejdet ders doğruluğunu ve yayınlanma uygunluğunu onaylar. Bu onaydan sonra merge edilir.
 6. Uygulama yalnızca merge edilmiş ve şemadan geçmiş içeriği okur. Ücretli/özel içeriğin korunması yine sunucu tarafı enrollment kontrolüyle yapılır.
 7. `KOORDINASYON/TESLIM/` yalnızca `content/` içine girmeyen teslimler içindir: tasarım önerisi, ses/video üretim notu, storyboard, kampanya paketi veya benzeri koordinasyon materyali. Bu klasör canlı içeriğin zorunlu aktarım kuyruğu değildir.
 

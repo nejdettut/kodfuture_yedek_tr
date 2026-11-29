@@ -19,17 +19,15 @@ Bu yönerge, Nejdet'in Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'n
 - Lansman tarihi **22 Mart 2027**; değiştirme.
 - Marka tarama raporu hukuki görüş değildir. Tescil garantisi veya “marka kesin müsait” ifadesi kullanma.
 
-## 2. Görsel kimlik — öneri ile onayı ayır
+## 2. Görsel kimlik — resmî kılavuz
 
-Nejdet'in raporundaki tercih edilen adaylar:
-- Logo Yön 1: İleri Ok Parantezi — kod parantezi ve ileri hareket fikrini birleştiren sağa bakan çift çizgili chevron, küçük imleç.
-- Palet A: Gece Mavisi + Sinyal Sarısı.
+- Logo ve maskot: yalnızca resmî “Kodfuture Marka Kılavuzu” SVG dosyaları. Yeniden çizilmez, yaklaşık versiyon üretilmez. Raporun “Yön 1” önerisi resmî SVG'lerle geçersizdir.
 - Renkler (resmî kılavuz, 29.11): lacivert `#0B1B45`, mavi `#1663F5`, sarı `#FBC20F`, açık zemin `#F5F7FB`. Eski Palet A geçersiz.
-- Açık zeminde sarı metin kullanma; sarı yalnızca lacivert zemin üzerinde. Beyaz zeminde “future” elektrik mavisi olabilir.
+- Açık zeminde sarı metin kullanma; sarı yalnızca lacivert zemin üzerinde. Beyaz zeminde “future” mavi (#1663F5) olabilir.
 - Tipografi (resmî kılavuz): Poppins; kod için JetBrains Mono. Hazır animasyonların geçişine Nejdet karar verir.
 - Robot maskot çocuk/genç içeriklerinde Kodfuture rozetiyle korunabilir.
 - Python yılanı/resmi Python logosunu Kodfuture logosuna koyma.
-- Bu logo/palet adayları, Nejdet nihai görsel onay verene kadar **öneri** statüsündedir. Onay almadan tüm varlıkları geri dönülmez biçimde yeniden üretme.
+- Resmî dosyalardan türetilen yeni varyantlar (sosyal profil, favicon vb.) Nejdet onayına kadar taslaktır; geri dönülmez biçimde toplu yeniden üretme.
 
 ## 3. İlk iş: envanter ve değişiklik planı
 
@@ -49,7 +47,7 @@ Nejdet'in raporundaki tercih edilen adaylar:
 - Beğen/yorum/abone çağrısı: kanal adı ve kullanıcı adı.
 - Kapanış: onaylı logo, doğrulanmış kodfuture.com, @KodfutureTR ve slogan.
 
-Palet A onaylanırsa mevcut lacivert/mavi/sarı animasyon renklerini koruyup yalnızca logo/yazı değişiklikleri yap. Palet onaylanmadıysa iki varyantı (mevcut palete sadık ve Palet A) karşılaştırmalı sun; tek taraflı final seçme.
+Mevcut animasyonlar zaten lacivert/mavi/sarı ailesinde; resmî tonlara (#0B1B45/#1663F5/#FBC20F) ve Poppins'e geçiş için önce bir önizleme render'ı sun. Geçişe Nejdet karar verir; tek taraflı final seçme.
 
 ## 5. Modül 1 video revizyonu
 
@@ -89,8 +87,8 @@ Bu kartı Claude hazırlar; site kodu ve deploy yetkisi kapsam dışıdır. Nejd
 
 Ayrı ayrı teslim et:
 1. Marka varlık envanteri ve eksik listesi.
-2. Logo yönü/palet için karşılaştırmalı tasarım sunumu.
-3. Onaylı logo paketinin yatay, dikey, sembol, tek renk, PNG ve SVG varyantları.
+2. Resmî SVG'lerden dışa aktarılan kullanım paketi (PNG boyutları, sosyal profil, favicon); logo çizilmez.
+3. Resmî renk/tipografi token'ları ve şablonlar.
 4. Animasyon güncellemeleri ve preview render'lar.
 5. Modül 1 dokuz video için değişiklik listesi, ses cümleleri ve render kontrolü.
 6. Thumbnail, video açıklamaları, etiketler ve sosyal medya takvimi.
@@ -100,4 +98,4 @@ Her teslimde dosya listesi, önizleme, yapılan değişiklik, test/kalite kontro
 
 ## 10. Yetki sınırı
 
-ChatGPT Kodfuture ana web sitesi ve LMS uygulama kodundan sorumludur. Claude marka görselleri, videolar, ses, sosyal medya içerikleri, RAG bilgi tabanı ve nejdettut.com kartı görevlerini yürütür. Ortak koordinasyon belgelerinde PR ile çalış; ana dala doğrudan yazma. Alan adı, DNS, GitHub repo rename, sosyal hesap açma, ödeme ve canlı yayın Nejdet'e aittir.
+29.11.2026'dan itibaren tüm üretim (web sitesi, LMS kodu, içerik, marka, video, ses, sosyal medya, RAG bilgi tabanı, nejdettut.com kartı) Claude'dadır; ChatGPT yalnızca PR inceler (AGENTS.md “Roller”). Ortak koordinasyon belgelerinde PR ile çalış; ana dala doğrudan yazma. Alan adı, DNS, GitHub repo rename, sosyal hesap açma, ödeme ve canlı yayın Nejdet'e aittir.

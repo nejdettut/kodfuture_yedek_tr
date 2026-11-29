@@ -2,10 +2,10 @@
 
 | Tarih | Karar |
 |---|---|
-| 29.11.2026 | **Rol değişikliği:** Kodfuture'un tüm üretim işi (web sitesi, LMS, içerik, video, marka) Claude'a geçti. ChatGPT yalnızca PR inceler; dosya değiştirmez, PR açmaz, merge etmez. |
+| 29.11.2026 | **Rol değişikliği:** Kodfuture'un tüm üretim işi (web sitesi, LMS, içerik, video, marka) Claude'a geçti. ChatGPT yalnızca PR inceler; dosya değiştirmez, PR açmaz, merge etmez. Kaynak: Nejdet'in sohbet talimatı “Her şeyi Claude yapar, ChatGPT yalnızca PR inceler. … tüm yetkiyi veriyorum”. |
 | 29.11.2026 | **Merge yetkisi:** Claude, CI yeşil ve inceleme (ChatGPT yorumu veya bağımsız inceleme ajanı) tamamsa kod, içerik ve doküman PR'larını merge edebilir. Canlıya alma, ödeme/yasal metin yayını, nihai marka varlığı ilanı, video yayın tarihleri ve alan adı/DNS/hesap/Vercel/Supabase işlemleri Nejdet'in açık onayına bağlıdır. |
 | 29.11.2026 | **Resmî renk ve tipografi (Kodfuture Marka Kılavuzu):** Lacivert #0B1B45, Mavi #1663F5, Sarı #FBC20F, Açık zemin #F5F7FB; Poppins, kod için JetBrains Mono. Palet A ve Space Grotesk/Inter önerileri geçersiz. Logo ve maskot yalnızca resmî SVG dosyalarından kullanılır. |
-| 29.11.2026 | **Faz 1 planı açıkça onaylandı.** Bu tarihte Nejdet planı onayladı. Kararları içeren PR main'e merge edilmeden kodlama başlamaz; merge sonrasında iskelet 7 Aralık 2026'da başlayabilir. |
+| 29.11.2026 | **Faz 1 planı açıkça onaylandı.** Bu tarihte Nejdet planı onayladı. Kararları içeren PR main'e merge edilmeden kodlama başlamaz; merge sonrasında iskelet 7 Aralık 2026'da başlayabilir. (PR #8 merge edildi; iskelet PR #9 ile erken başladı) |
 | 29.11.2026 | **Mimari onayı:** tek GitHub deposu, iki bağımsız Next.js uygulaması ve iki ayrı Vercel projesi. |
 | 29.11.2026 | **Teknoloji onayı:** Next.js App Router + TypeScript + Tailwind CSS + pnpm workspace. |
 | 29.11.2026 | **Supabase takvimi:** Test Supabase projesini Nejdet 20 Aralık 2026'ya kadar açacak. Canlı Supabase projesi Mart 2027 başında ücretli planda açılacak. |
@@ -24,7 +24,7 @@
 | 28.11.2026 | LMS hedefi `atolye.ahlasegitim.com` olarak düşünülmüştü. (29.11'de Kodfuture kararıyla geçersiz) |
 | 29.11.2026 | `ahlasegitim.com` satın alınmayacak; önceki domain planı geçersiz. |
 | 29.11.2026 | GitHub repo için hedef ad `nejdettut/kodfuture`; rename işlemini Nejdet yapar. Rename doğrulanana kadar mevcut depo kullanılır. |
-| 29.11.2026 | Logo yönü 1 (İleri Ok Parantezi) ve Palet A (Gece Mavisi + Sinyal Sarısı) önerilen tasarım tercihidir; nihai görsel onay Nejdet'e aittir. |
+| 29.11.2026 | Logo yönü 1 (İleri Ok Parantezi) ve Palet A (Gece Mavisi + Sinyal Sarısı) önerilen tasarım tercihidir; nihai görsel onay Nejdet'e aittir. (29.11 resmî marka kılavuzu ile geçersiz) |
 | 29.11.2026 | **Ahlas AI** bu eğitim markası değişikliğinin dışında; proje adı hakkında karar verilmedi, değiştirilmez. |
 | 28.11.2026 | Ahlas/Kodfuture için ayrı Supabase projesi kullanılır; kişisel site Supabase projesi kullanılmaz. |
 | 28.11.2026 | Ortak depo şu an `nejdettut/ahlasegitim`; repo rename Nejdet tarafından yapılana kadar bu depo koordinasyon merkezidir. |
@@ -32,4 +32,4 @@
 | 28.11.2026 | Modül başlıkları kesin: 2 Koşullar · 3 Döngüler · 4 Veri yapıları · 5 Fonksiyonlar · 6 Dosya ve hatalar · 7 OOP · 8 Uygulama ve final. |
 | 28.11.2026 | Yayın: Salı/Cuma 18:00 uzun video + tanıtım reels'i; Çarşamba ≤60 sn short; Cumartesi ≤3 dk gündem reels'i. İlk kısa video 1 Aralık. |
 | 28.11.2026 | Hedef kitle: öğretmenler, üniversite öğrencileri, yeni başlayan yetişkinler; çocuklar ayrı ürün. |
-| 28.11.2026 | ChatGPT yalnızca Kodfuture web/LMS kodu; Claude video, içerik, görsel kimlik ve diğer kapsamlar; ortak dosyada karşılıklı inceleme + Nejdet onayı. Gemini kullanılmaz. |
+| 28.11.2026 | ChatGPT yalnızca Kodfuture web/LMS kodu; Claude video, içerik, görsel kimlik ve diğer kapsamlar; ortak dosyada karşılıklı inceleme + Nejdet onayı. Gemini kullanılmaz. (29.11 rol değişikliği ile geçersiz; Gemini kuralı sürer) |

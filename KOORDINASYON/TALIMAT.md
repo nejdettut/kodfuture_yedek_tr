@@ -6,7 +6,7 @@
 **Marka yazımı:** Her zaman `Kodfuture` (tek kelime; boşluk yok; büyük F yok).  
 **Sosyal kullanıcı adı:** `@KodfutureTR` (hesapların gerçekten açıldığı ayrıca doğrulanmalıdır).
 
-Bu dosya, Nejdet'in 29.11.2026 tarihli Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'ndaki marka kararlarını çalışma talimatlarına aktarır. Marka adı ve slogan karardır; logo yönü, renk paleti ve alan adı/hesapların sahipliği aşağıda belirtilen doğrulama ve onay sınırlarına tabidir.
+Bu dosya, Nejdet'in 29.11.2026 tarihli Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'ndaki marka kararlarını çalışma talimatlarına aktarır. Marka adı ve slogan karardır; logo/maskot yalnızca resmî SVG dosyalarından kullanılır; renk ve tipografi resmî kılavuza göredir (KARARLAR 29.11); alan adı/hesapların sahipliği aşağıda belirtilen doğrulama ve onay sınırlarına tabidir.
 
 ## 1. Marka ve ürün sınırları
 
@@ -14,7 +14,7 @@ Bu dosya, Nejdet'in 29.11.2026 tarihli Kodfuture Görsel Kimlik ve İsim Değiş
 - Slogan: **“Gelecek bugünden başlar.”**
 - Lansman ve satış hedefi değişmedi: **22 Mart 2027**.
 - Tüm platformlarda hedef kullanıcı adı: **@KodfutureTR**. Kullanıcı adının müsait olduğu yönündeki tarama sonucu, hesabın açıldığı anlamına gelmez.
-- Kişisel site `nejdettut.com` ayrı kalır; yalnızca Kodfuture'a yönlendiren kart güncellenir. Kişisel sitenin kodu ve altyapısı ChatGPT kapsamı dışındadır.
+- Kişisel site `nejdettut.com` ayrı kalır; yalnızca Kodfuture'a yönlendiren kart güncellenir. Kişisel sitenin altyapısı (Supabase, Vercel) Nejdet'e aittir; kart değişikliği Nejdet onayıyla yayına alınır.
 - **Ahlas AI** ayrı bir proje olarak bu marka değişikliğinin kapsamı dışındadır. Yeniden adlandırma kararı verilmiş değildir; Claude veya ChatGPT bu ismi değiştirmemelidir.
 - Marka taraması bir veritabanı taramasıdır, hukuki görüş veya marka tescili değildir. Başvuru öncesi marka vekili kontrolü gerekir.
 
@@ -34,7 +34,7 @@ ChatGPT'nin GitHub erişiminin yalnızca okuma ve yorumla sınırlanması Nejdet
 
 - Görünen marka adı her yerde **Kodfuture** yazılır; `Ahlas Eğitim Atölyeleri`, `Ahlas`, `Kod Future`, `KodFuture` veya `kod future` yeni eğitim markası adı olarak kullanılmaz.
 - Logo wordmark'ında tek kelime `Kodfuture`; boşluk veya büyük F kullanılmaz.
-- Raporun önerdiği yön: **Yön 1 — İleri Ok Parantezi**. Sembol, kod parantezi/ileri hareket fikrini birleştiren sağa yönlü chevron ve küçük imleçtir. Bu yön öneridir; nihai logo seçimi Nejdet'in görsel onayına tabidir.
+- Raporun önerdiği yön: **Yön 1 — İleri Ok Parantezi**. Sembol, kod parantezi/ileri hareket fikrini birleştiren sağa yönlü chevron ve küçük imleçtir. Resmî kılavuz SVG'leri bu öneriyi geçersiz kılar; logo yeniden çizilmez.
 - **Resmî renk ve tipografi (Kodfuture Marka Kılavuzu, Nejdet 29.11.2026):**
   - Lacivert `#0B1B45`
   - Mavi `#1663F5`
@@ -89,7 +89,7 @@ Kodfuture için ayrı Supabase projesi kullanılır. `nejdettut.com` Supabase pr
 
 Lansman **22 Mart 2027** olarak kalır. Öncelik sırası:
 1. 29–30 Kasım: Nejdet alan adları ve kullanıcı adlarını satın alır/açar, kanıtları saklar; GitHub repo rename işlemini kendisi yapar.
-2. 1–7 Aralık: logo yönü ve palet seçimi; en az iki aday; SVG/PNG varyantları ve sosyal profil/kapak.
+2. 1–7 Aralık: resmî SVG'lerden PNG/sosyal profil/kapak dışa aktarımı (ZIP gelince); logo çizilmez.
 3. 8–14 Aralık: marka animasyonlarının güncellenmesi; marka vekili kontrolü ve uygun sınıflarda başvuru sürecinin yürütülmesi; kişisel site kartı.
 4. 15–28 Aralık: Modül 1'deki marka ses/görsel düzeltmeleri, 9 videonun yeniden render edilmesi, thumbnail ve açıklamalar.
 5. Ocak–Mart 2027: Kodfuture LMS, e-posta ve hukuki/ödeme hazırlıkları; 22 Mart lansmanı.
@@ -108,7 +108,7 @@ Bu marka takvimi, teknik MVP planındaki ödeme/yasal kilometre taşlarını de�
 
 | Tarih | Kontrol / teslim |
 |---|---|
-| 7 Aralık 2026 | Onaylı Faz 1 planını güncelleyen PR merge edilmişse uygulama iskeleti başlar. |
+| 7 Aralık 2026 | Uygulama iskeleti (29.11'de Claude devraldı, PR #9) tamamlanmış olur; sonraki iş içerik şeması. |
 | 20 Aralık 2026 | Test Supabase projesi Nejdet tarafından açılmış; içerik şeması hazır olmalıdır. |
 | 15 Ocak 2027 | Nejdet yan faaliyet ve fikrî mülkiyet sözleşme maddelerini kontrol eder. |
 | 31 Ocak 2027 | Mali müşavir/vergi hazırlığı netleştirilir; ücretli video sağlayıcısı seçilir. Ödeme sağlayıcısı seçimi bu tarihten sonra yapılır. |
