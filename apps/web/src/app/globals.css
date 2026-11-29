@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /* Kodfuture resmî renk ve tipografi token'ları (Marka Kılavuzu, KARARLAR 29.11.2026).
-   Türetilmiş tonlar "-turetilmis" notuyla işaretlidir; kılavuzda karşılığı onaylanınca güncellenir. */
+   Türetilmiş tonlar "türetilmiş" yorumuyla işaretlidir; kılavuzda karşılığı onaylanınca güncellenir. */
 @theme {
+  --color-*: initial; /* yalnızca marka token'ları üretilsin */
   --color-lacivert: #0b1b45;
   --color-mavi: #1663f5;
   --color-sari: #fbc20f;

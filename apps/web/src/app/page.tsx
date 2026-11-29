@@ -30,7 +30,7 @@ function StudentLink({ className = "" }: { className?: string }) {
     );
   }
   return (
-    <span className={`${className} cursor-default text-soluk`} aria-disabled="true">
+    <span className={`${className} cursor-default text-soluk`}>
       Öğrenci girişi <span className="text-xs">(yakında)</span>
     </span>
   );
@@ -50,12 +50,12 @@ export default function Home() {
           <StudentLink className="hover:text-mavi" />
         </nav>
         <div className="flex items-center gap-3">
-          <a href="#egitimler" className="hidden rounded-full bg-lacivert px-5 py-3 text-sm font-bold text-beyaz hover:bg-mavi sm:inline-flex">
-            Keşfet <span className="ml-1 text-sari">↗</span>
+          <a href="#egitimler" className="group hidden rounded-full bg-lacivert px-5 py-3 text-sm font-bold text-beyaz hover:bg-mavi sm:inline-flex">
+            Keşfet <span className="ml-1 text-sari group-hover:text-beyaz" aria-hidden="true">↗</span>
           </a>
           <details className="relative md:hidden">
-            <summary className="list-none rounded-full border border-cizgi bg-beyaz px-4 py-3 text-sm font-bold [&::-webkit-details-marker]:hidden" aria-label="Menüyü aç">
-              Menü ☰
+            <summary className="list-none rounded-full border border-cizgi bg-beyaz px-4 py-3 text-sm font-bold [&::-webkit-details-marker]:hidden">
+              Menü <span aria-hidden="true">☰</span>
             </summary>
             <nav className="absolute right-0 z-10 mt-2 flex w-56 flex-col gap-1 rounded-2xl border border-cizgi bg-beyaz p-3 text-sm font-semibold shadow-xl" aria-label="Mobil menü">
               {navLinks.map((l) => (
@@ -97,8 +97,8 @@ export default function Home() {
               <span className="text-xs text-beyaz/40" aria-hidden="true">● ● ●</span>
               <span className="font-mono text-xs text-beyaz/50">gelecek.py</span>
             </div>
-            <div className="py-10 font-mono text-sm leading-8 sm:text-base" aria-label="Örnek Python kodu">
-              <p className="text-beyaz/45"># fikirlerini gerçeğe dönüştür</p>
+            <figure className="m-0 py-10 font-mono text-sm leading-8 sm:text-base" aria-label="Örnek Python kodu">
+              <p className="text-mavi-acik"># fikirlerini gerçeğe dönüştür</p>
               <p>
                 gelecek = <span className="text-sari">"senin ellerinde"</span>
               </p>
@@ -109,7 +109,7 @@ export default function Home() {
               <p className="pl-6">üret()</p>
               <p className="pl-6">paylaş()</p>
               <p className="mt-6 text-sari">▶ Program başarıyla çalıştı.</p>
-            </div>
+            </figure>
             <div className="flex items-center justify-between rounded-2xl bg-beyaz/10 p-4 text-sm text-beyaz/75">
               <span>Sıradaki adım senin.</span>
               <b className="text-xl text-sari" aria-hidden="true">{"{ }"}</b>

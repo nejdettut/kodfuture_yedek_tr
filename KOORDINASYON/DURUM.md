@@ -1,6 +1,6 @@
 # DURUM — her oturum sonunda güncelle
 
-_Son güncelleme: 29.11.2026 · ChatGPT_
+_Son güncelleme: 29.11.2026 · Claude_
 
 ## Marka geçişi
 - Aktif eğitim markası: **Kodfuture**
@@ -21,7 +21,7 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 ## Teknik PR durumu
 - PR #3, #4, #6 ve #7: 29.11.2026 itibarıyla merge edildi.
 - PR #8: merge edildi (29.11.2026).
-- PR #9: ilk uygulama iskeleti açık PR olarak hazırlandı; merge kararı Nejdet'e aittir.
+- PR #9: ilk uygulama iskeleti açık PR olarak hazırlandı; Claude devraldı; marka düzeltmeleri yapıldı, CI yeşil, bağımsız inceleme tamam.
 - Bu marka geçişi PR'ı yalnızca koordinasyon/marka yönergesi dokümanlarını günceller; web/LMS uygulama kodu, DNS, Supabase, Vercel veya canlı sistem değiştirmez.
 - Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı; ilk iskelet kodlaması başladı.
 
@@ -50,6 +50,6 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 - [x] `feat/faz1-monorepo-iskelet` dalında iki Next.js uygulamasının ilk arayüz iskeleti oluşturuldu: `apps/web` ve `apps/lms`.
 - [x] pnpm workspace ve ortak `packages/content-schema` Zod şeması eklendi.
 - [x] GitHub Actions: pnpm install, typecheck ve Next.js build başarılı.
-- [ ] pnpm lockfile ayrı commit ile eklensin ve CI frozen-lockfile moduna geçirilsin.
+- [x] pnpm lockfile ayrı commit ile eklensin ve CI frozen-lockfile moduna geçirilsin.
 - [ ] Vercel bağlantısı/projeleri ve iki Preview URL'si doğrulansın; bu çalışma ortamında Vercel erişimi bulunmuyor.
 - Not: Bu PR'da Supabase, DNS, domain, Vercel proje ayarları veya canlı sistem değiştirilmedi. Video yayın tarihleri Nejdet'in yetkisindedir.
