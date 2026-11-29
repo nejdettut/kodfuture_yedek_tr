@@ -1,0 +1,135 @@
+/* Kodfuture Marka Kılavuzu — generated from tokens.json */
+:root, [data-theme="light"] {
+  --kod-lacivert: #0b1b45; /* Ana marka rengi. Logodaki "Kod", başlıklar, koyu zeminler. Beyaz üzerinde 16.7:1. */
+  --future-mavi: #1663f5; /* Logodaki "future", birincil buton dolgusu, bağlantılar (açık temada). Beyaz üzerinde 5.1:1; lacivert üzerinde metin olarak KULLANMA (3.3:1). */
+  --gelecek-sari: #fbc20f; /* Vurgu: ok (») motifi, rozet çerçevesi, ikon detayları. Lacivert üzerinde 10.2:1. Beyaz üzerinde metin olarak ASLA (1.6:1). */
+  --zemin: #ffffff; /* Sayfa ve slayt zemini. */
+  --zemin-alt: #f5f7fb; /* Kart, kutu, kod bloğu zemini. */
+  --blok-koyu: #0b1b45; /* Koyu bloklar ve bantlar; koyu temada zeminden ayrışsın diye bir ton açık. */
+  --murekkep: #0b1b45; /* Gövde ve başlık metni; zemin ve zemin-alt üzerinde. */
+  --murekkep-soluk: #4a5578; /* İkincil metin, slogan, açıklama; zemin ve zemin-alt üzerinde (≥6.8:1). */
+  --mavi-metin: #1663f5; /* Mavi metin ve bağlantı; koyu temada okunabilirlik için açılır (lacivert üzerinde 6.5:1). */
+  --sari-ustu: #0b1b45; /* Sarı dolgu üzerindeki metin ve ikon. Sarı üzerinde beyaz kullanma. */
+  --mavi-ustu: #ffffff; /* Mavi buton/dolgu üzerindeki metin (5.1:1). */
+  --cizgi: #dde3f0; /* Ayraç ve kart kenarlığı (dekoratif). */
+}
+[data-theme="dark"] {
+  --kod-lacivert: #0b1b45;
+  --future-mavi: #1663f5;
+  --gelecek-sari: #fbc20f;
+  --zemin: #0b1b45;
+  --zemin-alt: #13265c;
+  --blok-koyu: #1e3577;
+  --murekkep: #ffffff;
+  --murekkep-soluk: #b8c3e0;
+  --mavi-metin: #6fa0ff;
+  --sari-ustu: #0b1b45;
+  --mavi-ustu: #ffffff;
+  --cizgi: #2a3c73;
+}
+:root {
+  --space-1: 4px; /* İkon ile metin arası. */
+  --space-2: 8px; /* Sıkı öğe aralığı. */
+  --space-4: 16px; /* Kart iç boşluğu, buton yatay dolgu. */
+  --space-6: 24px; /* Bölüm içi bloklar arası. */
+  --space-8: 32px; /* Bölümler arası. */
+  --space-12: 48px; /* Sayfa kenar boşluğu, büyük ayrımlar. */
+  --radius-sm: 4px; /* Etiket, küçük rozet; K monogramındaki lacivert çubuğun köşesi. */
+  --radius-md: 12px; /* Buton, kart, görsel kutusu. */
+  --radius-lg: 24px; /* Büyük paneller, uygulama ikonu (160px'te 36px ≈ %22). */
+  --radius-pill: 999px; /* Hap butonlar, etiketler. */
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-vitrin: 700 56px/60px var(--font-sans);
+  --text-baslik-1: 700 40px/48px var(--font-sans);
+  --text-baslik-2: 600 28px/36px var(--font-sans);
+  --text-baslik-3: 600 20px/28px var(--font-sans);
+  --text-govde: 400 16px/26px var(--font-sans);
+  --text-slogan: 500 16px/24px var(--font-sans);
+  --text-kucuk: 400 14px/22px var(--font-sans);
+  --text-kod: 400 14px/22px var(--font-mono);
+}
+.vitrin {
+  font-family: var(--font-sans);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.baslik-1 {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.baslik-2 {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.baslik-3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.govde {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.slogan {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.kucuk {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.kod {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

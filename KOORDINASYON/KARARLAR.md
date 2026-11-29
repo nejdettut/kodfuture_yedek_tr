@@ -2,6 +2,9 @@
 
 | Tarih | Karar |
 |---|---|
+| 30.11.2026 | **Marka v3:** Resmî Kodfuture Marka Kılavuzu alındı (K amblemi + Kodfuture yazısı, 17 logo, 14 vektör + 28 3B maskot pozu). 29.11'deki K'li ara logo geçersiz. Dosyalar: `marka/`. |
+| 30.11.2026 | **Takvim:** 1 Aralık Salı yayını yapılmayacak; tüm videolar ve shortlar v3 logoyla yeniden üretilecek. Sıradaki video Cuma (4 Aralık) yüklenecek. Shortlarda maskot kullanılır. |
+| 30.11.2026 | **İş sırası:** 1) videolar ve shortlar, 2) sosyal medya hesapları, 3) web sitesi (sosyal hesaplar ve alan adı onaylanınca siteye gömülür). |
 | 29.11.2026 | **Logo:** Resmî logo paketi (`Kodfuture_Logo_Vektor.zip`) alındı. Yazılı logolarda yalnızca "K" harfi resmî K simgesiyle değiştirilir; geri kalan aynı kalır. Dosyalar: `marka/logo/`. |
 | 29.11.2026 | **Sosyal kullanıcı adı yazımı:** tüm platformlarda **@kodfuturetr** (küçük harf). |
 | 29.11.2026 | **Modül 1 videoları** yeni logo ile yeniden revize edilir; hedef: Salı 1 Aralık 2026'ya yetiştirmek (Nejdet). |

@@ -1,17 +1,20 @@
-# Kodfuture resmî logo dosyaları
+# Kodfuture marka dosyaları (v3 — 30.11.2026)
 
-Kaynak: Nejdet'in ilettiği `Kodfuture_Logo_Vektor.zip` (29.11.2026). Nejdet'in talimatıyla yazılı logolarda yalnızca "K" harfi resmî K simgesiyle (`kodfuture-k-ikon.svg`) değiştirildi; geri kalan her şey aynıdır.
+Kaynak: Nejdet'in ilettiği **Kodfuture Marka Kılavuzu** (30.11.2026). Bu sürüm 29.11'deki "K harfi değiştirilmiş" ara sürümün yerini alır.
+Kural: logolar yeniden çizilmez; yalnızca bu klasördeki dosyalar kullanılır.
 
-| Dosya | Kullanım |
+| Klasör | İçerik |
 |---|---|
-| `kodfuture-yatay.svg` | Ana logo + slogan, açık zemin |
-| `kodfuture-yatay-yalin.svg` | Slogansız; site başlığı, video köşe logosu |
-| `kodfuture-yatay-koyu-zemin.svg` | Lacivert zemin |
-| `kodfuture-yatay-tek-renk.svg` | Tek renk baskı |
-| `kodfuture-dikey.svg` | Kare/dikey alanlar |
-| `kodfuture-k-ikon.svg` | Simge |
-| `kodfuture-uygulama-ikonu.svg` | Profil fotoğrafı, favicon, uygulama ikonu |
-| `kodfuture-ok.svg` | Geçiş/vurgu ögesi |
-| `kodfuture-maskot-robot.svg` | Maskot |
+| `logo/` | 17 resmî SVG: yatay (sloganlı/yalın), koyu/mavi zemin, tek renk, dikey, kare, K amblemi, uygulama ikonu, profil (koyu/mavi/beyaz), maskotlu rozet, ok |
+| `maskot/` | Kılavuzdaki 14 pozluk vektör maskot seti (merhaba, harika, başardım, kutlama, düşünüyor, kod yazıyoruz …) |
+| `maskot-3b/` | 28 pozluk 3B robot maskot (SVG içinde gömülü PNG). Shortlarda kullanılır |
+| `kilavuz/` | Kılavuz metni (README.md), `tokens.css` / `tokens.json`, Poppins TTF |
 
-PNG/PDF/EPS sürümleri yeniden üretildi ve `Kodfuture_Logo_Vektor_v2.zip` içindedir (orijinal ZIP'teki eski K'li sürümler kullanılmaz) (depoya yalnızca SVG ve küçük PNG konur). Logolar yeniden çizilmez.
+Özet kurallar (ayrıntı: `kilavuz/README.md`):
+- Renkler: lacivert `#0B1B45`, mavi `#1663F5`, sarı `#FBC20F`, zemin `#F5F7FB`, soluk metin `#4A5578`.
+- Marka adı tek kelime: **Kodfuture**. Slogan: **Gelecek bugünden başlar.**
+- K amblemi: favicon, video filigranı (köşe logosu), slayt köşesi.
+- Profil fotoğrafı: `kodfuture-profil-*.svg` (@kodfuturetr).
+- Maskot logoya eşlik eder, logonun yerine geçmez.
+- Beyaz üzerinde sarı metin yok; sarı dolgu üstünde metin lacivert.
+- Logo çevresinde en az "K" yüksekliği kadar boşluk; yatay logo ekranda en az 160 px (yalın 100 px).
