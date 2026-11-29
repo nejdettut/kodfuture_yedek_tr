@@ -9,6 +9,7 @@
 ## Geri dönüş adımı
 
 ## Kontrol
-- [ ] Diğer yapay zekâ inceledi (ChatGPT ↔ Claude)
+- [ ] CI (typecheck + build) yeşil
+- [ ] İnceleme: ChatGPT yorumu / bağımsız inceleme ajanı
 - [ ] Gizli anahtar / kişisel veri yok
-- [ ] Nejdet onayı bekleniyor
+- [ ] Nejdet onayı gerekiyor mu? (canlı / ödeme / yasal / ders doğruluğu / nihai marka / video tarihi / DNS-hesap)

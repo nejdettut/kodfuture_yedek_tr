@@ -6,3 +6,5 @@ node_modules/
 *.mp4
 *.wav
 *.webm
+*.tsbuildinfo
+next-env.d.ts

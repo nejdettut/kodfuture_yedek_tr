@@ -18,6 +18,14 @@ Bu depo, Kodfuture ana web sitesi, LMS ve **Nejdet TUT · Claude · ChatGPT** ar
 2. [`KOORDINASYON/DURUM.md`](KOORDINASYON/DURUM.md) — mevcut durum ve bekleyen doğrulamalar
 3. [`KOORDINASYON/KARARLAR.md`](KOORDINASYON/KARARLAR.md) — Nejdet'in tarihli kararları
 4. [`KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md`](KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md) — Claude için uygulanabilir marka geçiş görevi
+5. [`KOORDINASYON/PLAN_FAZ1.md`](KOORDINASYON/PLAN_FAZ1.md) — onaylı teknik plan
+
+## Geliştirme
+Node.js 22 ve pnpm 10 gerekir. `pnpm install` ardından ana site için `pnpm dev:web`, LMS için ayrı terminalde `pnpm dev:lms` çalıştırın. İki uygulamayı aynı anda başlatırken LMS komutuna `-- --port 3001` ekleyin.
+
+- `apps/web`: ana web sitesi
+- `apps/lms`: öğrenci öğrenme alanı
+- `packages/content-schema`: kurs/modül/ders içerik şemaları
 
 ## Altın kural
-Nejdet'in açık onayı olmadan hiçbir değişiklik `main` dalına girmez, hiçbir şey canlıya alınmaz. Faz 1 kodlaması ayrıca `PLAN_FAZ1.md` açıkça onaylanmadan başlamaz.
+`main` dalına doğrudan yazılmaz; değişiklikler `AGENTS.md` “Değişiklik akışı”na göre PR, yeşil CI ve inceleme ile girer. Nejdet'in açık onayı olmadan hiçbir şey canlıya alınmaz; ödeme, yasal metin, nihai marka varlığı, video tarihleri ve hesap/DNS işlemleri Nejdet'e aittir.
