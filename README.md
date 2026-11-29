@@ -28,4 +28,4 @@ Node.js 22 ve pnpm 10 gerekir. `pnpm install` ardından ana site için `pnpm dev
 - `packages/content-schema`: kurs/modül/ders içerik şemaları
 
 ## Altın kural
-Nejdet'in açık onayı olmadan hiçbir değişiklik `main` dalına girmez, hiçbir şey canlıya alınmaz. Supabase, DNS, domain, Vercel proje ayarları ve dış hesaplarda işlem için ayrıca açık yetki gerekir. Video yayın tarihlerini yalnızca Nejdet belirler.
+`main` dalına doğrudan yazılmaz; değişiklikler `AGENTS.md` “Değişiklik akışı”na göre PR, yeşil CI ve inceleme ile girer. Nejdet'in açık onayı olmadan hiçbir şey canlıya alınmaz; ödeme, yasal metin, nihai marka varlığı, video tarihleri ve hesap/DNS işlemleri Nejdet'e aittir.
