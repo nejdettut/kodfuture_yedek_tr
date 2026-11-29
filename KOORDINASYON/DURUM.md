@@ -20,10 +20,10 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 
 ## Teknik PR durumu
 - PR #3, #4, #6 ve #7: 29.11.2026 itibarıyla merge edildi.
-- PR #8 (açık): Faz 1 planının onaylı kararlarla güncellenmesi ve Claude'un PR #3, #6, #7 inceleme notlarının takip düzeltmeleri.
-- Faz 1 kodlaması bu PR merge edilmeden başlamaz; merge sonrası 7 Aralık 2026'da iskelet başlayabilir.
+- PR #8: merge edildi (29.11.2026).
+- PR #9: ilk uygulama iskeleti açık PR olarak hazırlandı; merge kararı Nejdet'e aittir.
 - Bu marka geçişi PR'ı yalnızca koordinasyon/marka yönergesi dokümanlarını günceller; web/LMS uygulama kodu, DNS, Supabase, Vercel veya canlı sistem değiştirmez.
-- Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı; PR #8 merge edilmeden kodlama başlamaz.
+- Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı; ilk iskelet kodlaması başladı.
 
 ## İçerik ve video
 - **Video yayın tarihleri yalnızca Nejdet tarafından belirlenir.** PR #7'deki 15 Aralık'a erteleme önerisi uygulanmadı; mevcut yayın takviminde değişiklik yapılmadı.
@@ -41,13 +41,15 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 - [ ] Ahlas AI adı ayrı projede korunuyor mu? (Bu PR karar vermez; değişiklik yapılmaz.)
 - [x] PR #3, #4, #6 ve #7 merge edildi.
 - [x] PLAN_FAZ1.md Nejdet tarafından 29.11.2026'da onaylandı.
-- [ ] PR #8 Claude incelemesi ve Nejdet'in merge onayı tamamlandı mı?
+- [x] PR #8 merge edildi.
+- [ ] PR #9 gözden geçirilip Nejdet tarafından onaylansın.
 
 
 ## Faz 1 uygulama durumu — 29.11.2026
 - [x] PR #8 merge edildi; Faz 1 kodlaması için plan kapısı açıldı (merge commit: b0cc002).
 - [x] `feat/faz1-monorepo-iskelet` dalında iki Next.js uygulamasının ilk arayüz iskeleti oluşturuldu: `apps/web` ve `apps/lms`.
 - [x] pnpm workspace ve ortak `packages/content-schema` Zod şeması eklendi.
-- [ ] CI, pnpm lockfile, yerel build/typecheck doğrulaması ve Vercel Preview bağlantısı.
-- [ ] Nejdet'in tarayıcıda inceleyebileceği gerçek Preview URL'si; Vercel projeleri/erişimleri henüz doğrulanmadı.
+- [x] GitHub Actions: pnpm install, typecheck ve Next.js build başarılı.
+- [ ] pnpm lockfile ayrı commit ile eklensin ve CI frozen-lockfile moduna geçirilsin.
+- [ ] Vercel bağlantısı/projeleri ve iki Preview URL'si doğrulansın; bu çalışma ortamında Vercel erişimi bulunmuyor.
 - Not: Bu PR'da Supabase, DNS, domain, Vercel proje ayarları veya canlı sistem değiştirilmedi. Video yayın tarihleri Nejdet'in yetkisindedir.
