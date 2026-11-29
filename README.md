@@ -1,23 +1,13 @@
-# Kodfuture — Gelecek bugünden başlar.
+# Kodfuture
 
-**Yapay zekâ • Yazılım • Teknoloji**
+**Gelecek bugünden başlar.**
 
-Bu depo, Kodfuture ana web sitesi, LMS ve **Nejdet TUT · Claude · ChatGPT** arasındaki teknik koordinasyon merkezidir.
+Tek depoda iki bağımsız Next.js uygulaması ve ortak paketler.
 
-- Ana site hedefi: `https://kodfuture.com`
-- LMS hedefi: `https://atolye.kodfuture.com`
-- Marka: **Kodfuture**
-- Slogan: **Gelecek bugünden başlar.**
-- Sosyal kullanıcı adı hedefi: **@KodfutureTR**
-- Lansman hedefi: **22 Mart 2027**
+- `apps/web`: ana web sitesi
+- `apps/lms`: öğrenci öğrenme alanı
+- `packages/content-schema`: kurs/modül/ders içerik şemaları
 
-> Alan adları, sosyal hesaplar ve GitHub repo adı için raporlanan müsaitlik; satın alma/açılış/sahiplik kanıtı değildir. Nejdet doğrulayana kadar adresler hedef olarak değerlendirilir.
+Node.js 22 ve pnpm 10 gerekir. `pnpm install`, ardından `pnpm dev:web` ile ana siteyi başlatın. LMS'i ayrı terminalde `pnpm dev:lms` ile başlatın. İki uygulamayı aynı anda çalıştırmak için LMS komutuna `-- --port 3001` ekleyin.
 
-## Önce bunları oku
-1. [`KOORDINASYON/TALIMAT.md`](KOORDINASYON/TALIMAT.md) — marka, roller, yetki sınırları ve onay akışı
-2. [`KOORDINASYON/DURUM.md`](KOORDINASYON/DURUM.md) — mevcut durum ve bekleyen doğrulamalar
-3. [`KOORDINASYON/KARARLAR.md`](KOORDINASYON/KARARLAR.md) — Nejdet'in tarihli kararları
-4. [`KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md`](KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md) — Claude için uygulanabilir marka geçiş görevi
-
-## Altın kural
-Nejdet'in açık onayı olmadan hiçbir değişiklik `main` dalına girmez, hiçbir şey canlıya alınmaz. Faz 1 kodlaması ayrıca `PLAN_FAZ1.md` açıkça onaylanmadan başlamaz.
+Bu ilk arayüz iskeletidir. Kimlik doğrulama, Supabase, ön kayıt, ödeme ve gerçek ders erişim kontrolleri henüz eklenmemiştir. Gerçek öğrenci verisi girmeyin.
