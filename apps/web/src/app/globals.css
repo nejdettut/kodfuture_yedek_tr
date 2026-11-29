@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Kodfuture resmî renk ve tipografi token'ları (Marka Kılavuzu, KARARLAR 29.11.2026).
+   Türetilmiş tonlar "türetilmiş" yorumuyla işaretlidir; kılavuzda karşılığı onaylanınca güncellenir. */
+@theme {
+  --color-*: initial; /* yalnızca marka token'ları üretilsin */
+  --color-lacivert: #0b1b45;
+  --color-mavi: #1663f5;
+  --color-sari: #fbc20f;
+  --color-zemin: #f5f7fb;
+  --color-beyaz: #ffffff;
+  --color-soluk: #4a5578;      /* türetilmiş: gövde ikincil metin (lacivert tonu) */
+  --color-cizgi: #dde3f0;      /* türetilmiş: kenarlık */
+  --color-mavi-acik: #8fb3fb;  /* türetilmiş: lacivert zeminde okunur mavi (kod vurgusu) */
+  --color-sari-zemin: #fff4cf; /* türetilmiş: sarı rozet zemini */
+  --color-sari-koyu: #725300;  /* türetilmiş: sarı rozet metni */
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--color-zemin); color: var(--color-lacivert); font-family: var(--font-sans); }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--color-sari); color: var(--color-lacivert); }
+  :focus-visible { outline: 3px solid var(--color-mavi); outline-offset: 3px; border-radius: 6px; }
+}

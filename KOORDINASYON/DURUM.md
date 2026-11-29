@@ -23,9 +23,9 @@ _Son güncelleme: 29.11.2026 21:30 · Claude_
 ## Teknik PR durumu
 - PR #3, #4, #6 ve #7: 29.11.2026 itibarıyla merge edildi.
 - PR #8: merge edildi (Faz 1 planı onaylı).
-- PR #9: web/LMS iskeleti; Claude devraldı, marka ve erişilebilirlik düzeltmeleri yapıldı.
+- PR #9: ilk uygulama iskeleti açık PR olarak hazırlandı; Claude devraldı; marka düzeltmeleri yapıldı, CI yeşil, bağımsız inceleme tamam.
 - Bu marka geçişi PR'ı yalnızca koordinasyon/marka yönergesi dokümanlarını günceller; web/LMS uygulama kodu, DNS, Supabase, Vercel veya canlı sistem değiştirmez.
-- Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı.
+- Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı; ilk iskelet kodlaması başladı.
 
 ## İçerik ve video
 - **Video yayın tarihleri yalnızca Nejdet tarafından belirlenir.** PR #7'deki 15 Aralık'a erteleme önerisi uygulanmadı; mevcut yayın takviminde değişiklik yapılmadı.
@@ -44,3 +44,14 @@ _Son güncelleme: 29.11.2026 21:30 · Claude_
 - [x] PR #3, #4, #6 ve #7 merge edildi.
 - [x] PLAN_FAZ1.md Nejdet tarafından 29.11.2026'da onaylandı.
 - [x] PR #8 merge edildi.
+- [x] PR #9 bağımsız inceleme + yeşil CI ile Claude tarafından merge edildi (rol değişikliği yetkisi).
+
+
+## Faz 1 uygulama durumu — 29.11.2026
+- [x] PR #8 merge edildi; Faz 1 kodlaması için plan kapısı açıldı (merge commit: b0cc002).
+- [x] `feat/faz1-monorepo-iskelet` dalında iki Next.js uygulamasının ilk arayüz iskeleti oluşturuldu: `apps/web` ve `apps/lms`.
+- [x] pnpm workspace ve ortak `packages/content-schema` Zod şeması eklendi.
+- [x] GitHub Actions: pnpm install, typecheck ve Next.js build başarılı.
+- [x] pnpm lockfile ayrı commit ile eklensin ve CI frozen-lockfile moduna geçirilsin.
+- [ ] Vercel bağlantısı/projeleri ve iki Preview URL'si doğrulansın; bu çalışma ortamında Vercel erişimi bulunmuyor.
+- Not: Bu PR'da Supabase, DNS, domain, Vercel proje ayarları veya canlı sistem değiştirilmedi. Video yayın tarihleri Nejdet'in yetkisindedir.
