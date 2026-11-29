@@ -23,3 +23,6 @@ ahlasegitim.com ana sayfasının en altına, footer/iletişim bölümünün heme
 - Bu yüzden **ortalama puan ve "Google puanı" gösterilmez**, Google'a link verilmez. Yalnızca kişi sayısı (47) gösterilir.
 - Kurum adları sitede yazılmaz.
 - Başlık "Nejdet TUT'un önceki kursları" olarak kalır; "Ahlas öğrencileri" denmez. Ahlas'ın kendi yorumları kurslar başlayınca ayrı kaynakla eklenir.
+
+## Sayı notu
+- `yorumlar.json` 49 yorum içerir; bunlar **47 kişiye** aittir (Çiğdem A. ve İrem Burcu O. ikişer yorum yazmıştır). Rozet "47 öğrenci yorumu" der; bu doğrulanmıştır.
