@@ -42,3 +42,12 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 - [x] PR #3, #4, #6 ve #7 merge edildi.
 - [x] PLAN_FAZ1.md Nejdet tarafından 29.11.2026'da onaylandı.
 - [ ] PR #8 Claude incelemesi ve Nejdet'in merge onayı tamamlandı mı?
+
+
+## Faz 1 uygulama durumu — 29.11.2026
+- [x] PR #8 merge edildi; Faz 1 kodlaması için plan kapısı açıldı (merge commit: b0cc002).
+- [x] `feat/faz1-monorepo-iskelet` dalında iki Next.js uygulamasının ilk arayüz iskeleti oluşturuldu: `apps/web` ve `apps/lms`.
+- [x] pnpm workspace ve ortak `packages/content-schema` Zod şeması eklendi.
+- [ ] CI, pnpm lockfile, yerel build/typecheck doğrulaması ve Vercel Preview bağlantısı.
+- [ ] Nejdet'in tarayıcıda inceleyebileceği gerçek Preview URL'si; Vercel projeleri/erişimleri henüz doğrulanmadı.
+- Not: Bu PR'da Supabase, DNS, domain, Vercel proje ayarları veya canlı sistem değiştirilmedi. Video yayın tarihleri Nejdet'in yetkisindedir.
