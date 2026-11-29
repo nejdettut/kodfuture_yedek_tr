@@ -15,8 +15,9 @@ const navLinks = [
 // (sembol/nokta eklenmez). Teslimde bu bileşen resmî SVG ile değiştirilecek.
 function Wordmark() {
   return (
-    <a href="/" className="text-2xl font-extrabold tracking-tight text-lacivert" aria-label="Kodfuture ana sayfa">
-      Kodfuture
+    <a href="/" className="block" aria-label="Kodfuture ana sayfa">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/kodfuture-logo.svg" alt="Kodfuture" width={160} height={34} className="h-10 w-auto sm:h-12" />
     </a>
   );
 }

@@ -7,7 +7,7 @@ _Son güncelleme: 29.11.2026 21:30 · Claude_
 ## Marka geçişi
 - Aktif eğitim markası: **Kodfuture**
 - Slogan: **Gelecek bugünden başlar.**
-- Hedef sosyal kullanıcı adı: **@KodfutureTR**
+- Hedef sosyal kullanıcı adı: **@kodfuturetr**
 - Hedef ana site: `kodfuture.com` · LMS: `atolye.kodfuture.com`
 - Marka raporu: Nejdet'in 29.11.2026 tarihli metni incelendi. Kaynak: Nejdet'in 29.11.2026 tarihli marka raporu (depoya eklenmedi).
 - Alan adı ve hesap sahipliği, GitHub repo rename ve DNS henüz bu çalışma kapsamında doğrulanmadı; yalnızca Nejdet işlem yapar.
@@ -37,9 +37,11 @@ _Son güncelleme: 29.11.2026 21:30 · Claude_
 ## Açık sorular / doğrulamalar
 - [ ] `kodfuture.com`, `kodfuture.com.tr` ve `kodfuture.xyz` alan adlarının satın alındığı ve kayıt sahibinin Nejdet olduğu doğrulansın (KARARLAR 29.11: alan adı yapısı).
 - [ ] Yönlendirme alan adlarında (`.com.tr`, `.xyz`) e-posta sahteciliğine karşı MX kaydı olmasın; `v=spf1 -all` ve `DMARC p=reject` kayıtları eklensin (DNS işlemi Nejdet'te).
-- [ ] Instagram, YouTube, TikTok, X, GitHub, LinkedIn `@KodfutureTR` hesapları açıldı mı doğrulansın.
+- [ ] Instagram, YouTube, TikTok, X, GitHub, LinkedIn `@kodfuturetr` hesapları açıldı mı doğrulansın.
 - [ ] GitHub depo adı `nejdettut/kodfuture` olarak Nejdet tarafından değiştirildi mi doğrulansın.
-- [ ] Resmî “Kodfuture Marka Kılavuzu.zip” (logo/maskot SVG) depoya veya Claude'a iletildi mi?
+- [x] Resmî logo paketi alındı; K değişikliği yapıldı (`marka/logo/`).
+- [ ] Modül 1 videoları yeni logo ile yeniden render (hedef Salı 1 Aralık) — video klasörüne erişim gerekiyor.
+- [ ] Sosyal hesap adları @kodfuturetr olarak değiştirildi mi? (hesap işlemi Nejdet)
 - [ ] Marka vekili 41. sınıf ve ilgili sınıflar için son kontrol yaptı mı?
 - [ ] Ahlas AI adı ayrı projede korunuyor mu? (Bu PR karar vermez; değişiklik yapılmaz.)
 - [x] PR #3, #4, #6 ve #7 merge edildi.

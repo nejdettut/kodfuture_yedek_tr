@@ -2,6 +2,9 @@
 
 | Tarih | Karar |
 |---|---|
+| 29.11.2026 | **Logo:** Resmî logo paketi (`Kodfuture_Logo_Vektor.zip`) alındı. Yazılı logolarda yalnızca "K" harfi resmî K simgesiyle değiştirilir; geri kalan aynı kalır. Dosyalar: `marka/logo/`. |
+| 29.11.2026 | **Sosyal kullanıcı adı yazımı:** tüm platformlarda **@kodfuturetr** (küçük harf). |
+| 29.11.2026 | **Modül 1 videoları** yeni logo ile yeniden revize edilir; hedef: Salı 1 Aralık 2026'ya yetiştirmek (Nejdet). |
 | 29.11.2026 | **Alan adı yapısı:** `kodfuture.com` = web sitesi + e-posta (ana adres). `kodfuture.com.tr` = koruma + Türkiye aramaları, `kodfuture.com`'a 301 yönlendirme. `kodfuture.xyz` = yalnızca koruma, `kodfuture.com`'a 301 yönlendirme; e-posta için kullanılmaz. Satın alma, DNS ve yönlendirme ayarlarını yalnızca Nejdet yapar. |
 | 29.11.2026 | **Rol değişikliği:** Kodfuture'un tüm üretim işi (web sitesi, LMS, içerik, video, marka) Claude'a geçti. ChatGPT yalnızca PR inceler; dosya değiştirmez, PR açmaz, merge etmez. Kaynak: Nejdet'in sohbet talimatı “Her şeyi Claude yapar, ChatGPT yalnızca PR inceler. … tüm yetkiyi veriyorum”. |
 | 29.11.2026 | **Merge yetkisi:** Claude, CI yeşil ve inceleme (ChatGPT yorumu veya bağımsız inceleme ajanı) tamamsa kod, içerik ve doküman PR'larını merge edebilir. Canlıya alma, ödeme/yasal metin yayını, nihai marka varlığı ilanı, video yayın tarihleri ve alan adı/DNS/hesap/Vercel/Supabase işlemleri Nejdet'in açık onayına bağlıdır. |
@@ -18,7 +21,7 @@
 | 29.11.2026 | **İçerik akışı:** İçerik şeması 20 Aralık 2026'ya kadar hazır olacak. Claude her modül tamamlandıkça içeriği doğrudan content/ altına ayrı PR ile ekleyecek. |
 | 29.11.2026 | Eğitim markasının adı **Kodfuture** olarak değişti. Eski marka adı Ahlas Eğitim Atölyeleri aktif eğitim markası olarak kullanılmayacak. |
 | 29.11.2026 | Slogan **“Gelecek bugünden başlar.”** |
-| 29.11.2026 | Marka yazımı tek kelime **Kodfuture**; boşluk yok, büyük F yok. Sosyal platformlarda hedef kullanıcı adı **@KodfutureTR**. Hesapların açılması ayrıca Nejdet tarafından doğrulanır. |
+| 29.11.2026 | Marka yazımı tek kelime **Kodfuture**; boşluk yok, büyük F yok. Sosyal platformlarda hedef kullanıcı adı **@kodfuturetr**. Hesapların açılması ayrıca Nejdet tarafından doğrulanır. |
 | 29.11.2026 | Lansman ve satış tarihi **22 Mart 2027** olarak korunur. |
 | 29.11.2026 | Yeni hedef ana alan adı **kodfuture.com**, LMS **atolye.kodfuture.com**. Satın alma, sahiplik, DNS ve canlı geçiş yalnızca Nejdet tarafından yapılır/doğrulanır. |
 | 28.11.2026 | Hedef ana alan adı `ahlasegitim.com` olarak düşünülmüştü. (29.11'de Kodfuture kararıyla geçersiz) |

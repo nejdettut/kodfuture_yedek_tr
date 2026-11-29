@@ -3,7 +3,7 @@
 **Görev tarihi:** 29 Kasım 2026  
 **Marka:** Kodfuture  
 **Slogan:** Gelecek bugünden başlar.  
-**Kullanıcı adı:** @KodfutureTR  
+**Kullanıcı adı:** @kodfuturetr  
 **Lansman:** 22 Mart 2027
 
 Bu yönerge, Nejdet'in Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'nu uygulanabilir görevlere dönüştürür. Önce depo ve teslim klasörlerini incele; ardından yalnızca kendi yetki alanındaki işleri ayrı PR/teslimler halinde hazırla. Hiçbir şeyi canlıya alma, hesap/alan adı satın alma veya DNS değiştirme.
@@ -13,7 +13,7 @@ Bu yönerge, Nejdet'in Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'n
 - Eğitim markasının aktif adı **Kodfuture**. Eski “Ahlas Eğitim Atölyeleri” adını yeni eğitim markası olarak kullanma.
 - Slogan tam olarak: **“Gelecek bugünden başlar.”**
 - Wordmark tek kelime **Kodfuture**: boşluk yok, büyük F yok.
-- Sosyal kullanıcı adı: **@KodfutureTR**. Hesapların gerçekten açıldığı doğrulanmadan “hesaplarımız yayında” yazma.
+- Sosyal kullanıcı adı: **@kodfuturetr**. Hesapların gerçekten açıldığı doğrulanmadan “hesaplarımız yayında” yazma.
 - Hedef adresler: `kodfuture.com`, `atolye.kodfuture.com`, `info@kodfuture.com`. Nejdet satın alıp sahipliği doğrulamadan bu adresleri canlı bağlantı olarak kullanma.
 - **Ahlas AI** ayrı projedir. İsmini değiştirme, dosya/klasörlerini yeniden adlandırma.
 - Lansman tarihi **22 Mart 2027**; değiştirme.
@@ -43,9 +43,9 @@ Bu yönerge, Nejdet'in Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'n
 - Ders başlangıcı: logo ve marka adı.
 - Konu geçişi: onaylı sembol.
 - Bilgi kutuları: köşe logosu/marka adı.
-- İsim bandı: Kodfuture ve @KodfutureTR.
+- İsim bandı: Kodfuture ve @kodfuturetr.
 - Beğen/yorum/abone çağrısı: kanal adı ve kullanıcı adı.
-- Kapanış: onaylı logo, doğrulanmış kodfuture.com, @KodfutureTR ve slogan.
+- Kapanış: onaylı logo, doğrulanmış kodfuture.com, @kodfuturetr ve slogan.
 
 Mevcut animasyonlar zaten lacivert/mavi/sarı ailesinde; resmî tonlara (#0B1B45/#1663F5/#FBC20F) ve Poppins'e geçiş için önce bir önizleme render'ı sun. Geçişe Nejdet karar verir; tek taraflı final seçme.
 
@@ -61,7 +61,7 @@ Rapor kapsamı: 7 bölüm + modül girişi + tanıtım videosu (toplam 9 video).
 
 ## 6. Sosyal içerik ve kanal
 
-- Hedef hesap adı @KodfutureTR.
+- Hedef hesap adı @kodfuturetr.
 - 1 Aralık haftası yayın takvimi değişmiyor. Logo hazır değilse yalnızca yazılı “Kodfuture” wordmark kullan; hatalı/AI bozuk logo kullanma.
 - Profil fotoğrafı 800×800; YouTube kapak görseli platformun güncel ölçüsünde; favicon 512×512 kare.
 - Açıklamalarda yalnızca doğrulanmış alan adı ve hesap bağlantılarını kullan.

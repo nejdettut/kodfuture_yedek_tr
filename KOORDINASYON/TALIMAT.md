@@ -4,7 +4,7 @@
 **Marka:** Kodfuture  
 **Slogan:** Gelecek bugünden başlar.  
 **Marka yazımı:** Her zaman `Kodfuture` (tek kelime; boşluk yok; büyük F yok).  
-**Sosyal kullanıcı adı:** `@KodfutureTR` (hesapların gerçekten açıldığı ayrıca doğrulanmalıdır).
+**Sosyal kullanıcı adı:** `@kodfuturetr` (hesapların gerçekten açıldığı ayrıca doğrulanmalıdır).
 
 Bu dosya, Nejdet'in 29.11.2026 tarihli Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'ndaki marka kararlarını çalışma talimatlarına aktarır. Marka adı ve slogan karardır; logo/maskot yalnızca resmî SVG dosyalarından kullanılır; renk ve tipografi resmî kılavuza göredir (KARARLAR 29.11); alan adı/hesapların sahipliği aşağıda belirtilen doğrulama ve onay sınırlarına tabidir.
 
@@ -13,7 +13,7 @@ Bu dosya, Nejdet'in 29.11.2026 tarihli Kodfuture Görsel Kimlik ve İsim Değiş
 - Eğitim markasının önceki adı **Ahlas Eğitim Atölyeleri** idi; yeni aktif marka **Kodfuture**'dur.
 - Slogan: **“Gelecek bugünden başlar.”**
 - Lansman ve satış hedefi değişmedi: **22 Mart 2027**.
-- Tüm platformlarda hedef kullanıcı adı: **@KodfutureTR**. Kullanıcı adının müsait olduğu yönündeki tarama sonucu, hesabın açıldığı anlamına gelmez.
+- Tüm platformlarda hedef kullanıcı adı: **@kodfuturetr**. Kullanıcı adının müsait olduğu yönündeki tarama sonucu, hesabın açıldığı anlamına gelmez.
 - Kişisel site `nejdettut.com` ayrı kalır; yalnızca Kodfuture'a yönlendiren kart güncellenir. Kişisel sitenin altyapısı (Supabase, Vercel) Nejdet'e aittir; kart değişikliği Nejdet onayıyla yayına alınır.
 - **Ahlas AI** ayrı bir proje olarak bu marka değişikliğinin kapsamı dışındadır. Yeniden adlandırma kararı verilmiş değildir; Claude veya ChatGPT bu ismi değiştirmemelidir.
 - Marka taraması bir veritabanı taramasıdır, hukuki görüş veya marka tescili değildir. Başvuru öncesi marka vekili kontrolü gerekir.
@@ -56,7 +56,7 @@ ChatGPT'nin GitHub erişiminin yalnızca okuma ve yorumla sınırlanması Nejdet
 - Ana site: `https://kodfuture.com`
 - LMS: `https://atolye.kodfuture.com` (alternatif `ogren.kodfuture.com`, yalnızca Nejdet kararıyla)
 - E-posta: `info@kodfuture.com`
-- Sosyal hesap adı: `@KodfutureTR`
+- Sosyal hesap adı: `@kodfuturetr`
 
 Nejdet'in raporunda 28–29 Kasım taramasında alan adı ve kullanıcı adları boşta görünmüştür. Bu, satın alındıklarını/açıldıklarını kanıtlamaz. Alan adı satın alma, hesap açma, GitHub repo rename, e-posta kurulumu ve DNS yalnızca Nejdet tarafından yapılır. Fatura ve hesap açılış kanıtları güvenli yerde saklanır; sohbete erişim bilgisi/secret gönderilmez.
 
@@ -81,7 +81,7 @@ Kodfuture için ayrı Supabase projesi kullanılır. `nejdettut.com` Supabase pr
 - Claude, video ve ders içeriklerini doğrudan `content/` altına PR ile ekler; `TESLIM/` canlı içerik için zorunlu ara kuyruk değildir. `TESLIM/` storyboard, tasarım, ses/video üretim notu ve benzeri içerik katmanı dışı teslimler içindir.
 - Modül 1'in tamamlanmış 9 videosunda yeniden çekim varsayılmaz. Intro, isim bandı, kapanış, logo ve marka adı yenilenir; yalnızca “Ahlas” geçen ses cümleleri gereken yerde yeniden üretilir.
 - OBS/Colab kayıtlarında görünür eski marka başlığı/dosya adı kontrol edilir; gerekiyorsa logo bindirme veya bulanıklaştırma yapılır. Colab dosya adları Nejdet'in sorumluluğunda ve yedek alındıktan sonra güncellenir.
-- Video açıklamaları, etiketler, thumbnail, kanal adı, sosyal bağlantılar ve CTA `Kodfuture` / `@KodfutureTR` / doğrulanmış `kodfuture.com` ile güncellenir.
+- Video açıklamaları, etiketler, thumbnail, kanal adı, sosyal bağlantılar ve CTA `Kodfuture` / `@kodfuturetr` / doğrulanmış `kodfuture.com` ile güncellenir.
 - Nejdet onaylarsa animasyon renkleri resmî kılavuz değerlerine (`#0B1B45 / #1663F5 / #FBC20F`) ve Poppins'e güncellenir; düzen ve hareket değişmez. Karar gelene kadar mevcut animasyonlar korunur.
 - Büyük medya Git'e eklenmez; Nejdet'in açacağı onaylı `Kodfuture Ortak` Drive alanında tutulur. Klasör açılana kadar Nejdet'in yapılacaklarındadır.
 
