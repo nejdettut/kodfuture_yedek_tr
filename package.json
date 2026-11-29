@@ -1,0 +1,1 @@
+{"name":"kodfuture","private":true,"packageManager":"pnpm@10.0.0","scripts":{"dev:web":"pnpm --filter @kodfuture/web dev","dev:lms":"pnpm --filter @kodfuture/lms dev","build":"pnpm -r --if-present build","typecheck":"pnpm -r --if-present typecheck"}}
