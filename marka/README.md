@@ -14,4 +14,4 @@ Kaynak: Nejdet'in ilettiği `Kodfuture_Logo_Vektor.zip` (29.11.2026). Nejdet'in 
 | `kodfuture-ok.svg` | Geçiş/vurgu ögesi |
 | `kodfuture-maskot-robot.svg` | Maskot |
 
-PNG/PDF/EPS sürümleri teslim ZIP'indedir (depoya yalnızca SVG ve küçük PNG konur). Logolar yeniden çizilmez.
+PNG/PDF/EPS sürümleri yeniden üretildi ve `Kodfuture_Logo_Vektor_v2.zip` içindedir (orijinal ZIP'teki eski K'li sürümler kullanılmaz) (depoya yalnızca SVG ve küçük PNG konur). Logolar yeniden çizilmez.
