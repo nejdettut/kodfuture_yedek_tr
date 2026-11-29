@@ -8,4 +8,5 @@ labels: ''
 **Dosyalar:**
 **Beklenen çıktı:**
 **Kabul ölçütü:**
-**Sorumlu:** chatgpt / claude / nejdet
+**Sorumlu:** claude / nejdet
+**Nejdet onayı gerekiyor mu?:**

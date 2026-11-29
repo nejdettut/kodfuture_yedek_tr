@@ -1,6 +1,8 @@
 # DURUM — her oturum sonunda güncelle
 
-_Son güncelleme: 29.11.2026 · ChatGPT_
+_Son güncelleme: 29.11.2026 21:30 · Claude_
+
+**Rol değişikliği (29.11):** Tüm üretim işi Claude'da; ChatGPT yalnızca PR inceler. Nejdet'in yapacağı: ChatGPT'nin GitHub erişimini yalnızca okuma/yorum olacak şekilde sınırlamak.
 
 ## Marka geçişi
 - Aktif eğitim markası: **Kodfuture**
@@ -9,21 +11,21 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 - Hedef ana site: `kodfuture.com` · LMS: `atolye.kodfuture.com`
 - Marka raporu: Nejdet'in 29.11.2026 tarihli metni incelendi. Kaynak: Nejdet'in 29.11.2026 tarihli marka raporu (depoya eklenmedi).
 - Alan adı ve hesap sahipliği, GitHub repo rename ve DNS henüz bu çalışma kapsamında doğrulanmadı; yalnızca Nejdet işlem yapar.
-- Logo Yön 1 ve Palet A önerilen yönler; nihai görsel onay bekleniyor.
+- Resmî renk/tipografi kararlaştırıldı (KARARLAR 29.11). Logo ve maskot için resmî “Kodfuture Marka Kılavuzu.zip” SVG dosyaları bekleniyor.
 - Ahlas AI ayrı proje; bu marka geçişinde değiştirilmez.
 
 | Kim | Şu an | Bekleyen | Sıradaki |
 |---|---|---|---|
-| Nejdet | Kodfuture marka adını ve sloganını belirledi | Domain/hesap satın alma kanıtları; GitHub repo rename; logo/palet nihai onayı; marka vekili kontrolü | 29–30 Kasım hesap/domain; 1–7 Aralık logo yönü |
-| Claude | Kodfuture geçiş yönergesi hazırlandı | Nejdet'in logo/palet onayı ve varlık dosyaları | Animasyonlar, Modül 1 video marka revizyonları, thumbnail/açıklamalar, nejdettut.com kartı |
-| ChatGPT | Faz 1 planı ve Claude inceleme düzeltmeleri için PR #8 açıldı | PR #8 Claude incelemesi ve Nejdet'in merge kararı; repo rename sonrası erişim teyidi | PR #8 merge edilirse 7 Aralık'ta yalnızca web/LMS iskeleti |
+| Nejdet | Marka, alan adı yapısı ve rol değişikliği kararları verildi | Domain/hesap satın alma kanıtları; GitHub repo rename; resmî kılavuz ZIP'i; ChatGPT erişimini okuma/yorum yapmak; Modül 1 yayın tarihi; marka vekili kontrolü | Supabase test projesi (20 Aralık'a kadar) |
+| Claude | Tüm üretim: web/LMS iskeleti (PR #9), marka paketi (PR #10), koordinasyon | Resmî SVG'ler; video dosyalarına bilgisayar klasör erişimi | İçerik şeması, animasyon geçiş önizlemesi, Modül 1 marka revizyonları, nejdettut.com kartı |
+| ChatGPT | Yalnızca PR incelemesi (29.11'den itibaren) | Erişimin okuma/yorum olarak sınırlanması | Açık PR'lara inceleme yorumu |
 
 ## Teknik PR durumu
 - PR #3, #4, #6 ve #7: 29.11.2026 itibarıyla merge edildi.
-- PR #8 (açık): Faz 1 planının onaylı kararlarla güncellenmesi ve Claude'un PR #3, #6, #7 inceleme notlarının takip düzeltmeleri.
-- Faz 1 kodlaması bu PR merge edilmeden başlamaz; merge sonrası 7 Aralık 2026'da iskelet başlayabilir.
+- PR #8: merge edildi (Faz 1 planı onaylı).
+- PR #9: web/LMS iskeleti; Claude devraldı, marka ve erişilebilirlik düzeltmeleri yapıldı.
 - Bu marka geçişi PR'ı yalnızca koordinasyon/marka yönergesi dokümanlarını günceller; web/LMS uygulama kodu, DNS, Supabase, Vercel veya canlı sistem değiştirmez.
-- Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı; PR #8 merge edilmeden kodlama başlamaz.
+- Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı.
 
 ## İçerik ve video
 - **Video yayın tarihleri yalnızca Nejdet tarafından belirlenir.** PR #7'deki 15 Aralık'a erteleme önerisi uygulanmadı; mevcut yayın takviminde değişiklik yapılmadı.
@@ -36,9 +38,9 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 - [ ] `kodfuture.com`, `kodfuture.net`, `kodfuture.com.tr` alan adlarının satın alındığı doğrulansın.
 - [ ] Instagram, YouTube, TikTok, X, GitHub, LinkedIn `@KodfutureTR` hesapları açıldı mı doğrulansın.
 - [ ] GitHub depo adı `nejdettut/kodfuture` olarak Nejdet tarafından değiştirildi mi doğrulansın.
-- [ ] Logo Yön 1 ve Palet A nihai olarak onaylandı mı?
+- [ ] Resmî “Kodfuture Marka Kılavuzu.zip” (logo/maskot SVG) depoya veya Claude'a iletildi mi?
 - [ ] Marka vekili 41. sınıf ve ilgili sınıflar için son kontrol yaptı mı?
 - [ ] Ahlas AI adı ayrı projede korunuyor mu? (Bu PR karar vermez; değişiklik yapılmaz.)
 - [x] PR #3, #4, #6 ve #7 merge edildi.
 - [x] PLAN_FAZ1.md Nejdet tarafından 29.11.2026'da onaylandı.
-- [ ] PR #8 Claude incelemesi ve Nejdet'in merge onayı tamamlandı mı?
+- [x] PR #8 merge edildi.
