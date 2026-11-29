@@ -2,6 +2,7 @@
 
 | Tarih | Karar |
 |---|---|
+| 29.11.2026 | **Alan adı yapısı:** `kodfuture.com` = web sitesi + e-posta (ana adres). `kodfuture.com.tr` = koruma + Türkiye aramaları, `kodfuture.com`'a 301 yönlendirme. `kodfuture.xyz` = yalnızca koruma, `kodfuture.com`'a 301 yönlendirme; e-posta için kullanılmaz. Satın alma, DNS ve yönlendirme ayarlarını yalnızca Nejdet yapar. |
 | 29.11.2026 | **Faz 1 planı açıkça onaylandı.** Bu tarihte Nejdet planı onayladı. Kararları içeren PR main'e merge edilmeden kodlama başlamaz; merge sonrasında iskelet 7 Aralık 2026'da başlayabilir. |
 | 29.11.2026 | **Mimari onayı:** tek GitHub deposu, iki bağımsız Next.js uygulaması ve iki ayrı Vercel projesi. |
 | 29.11.2026 | **Teknoloji onayı:** Next.js App Router + TypeScript + Tailwind CSS + pnpm workspace. |

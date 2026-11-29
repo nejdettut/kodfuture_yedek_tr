@@ -1,6 +1,6 @@
 # DURUM — her oturum sonunda güncelle
 
-_Son güncelleme: 29.11.2026 · ChatGPT_
+_Son güncelleme: 29.11.2026 21:15 · Claude_
 
 ## Marka geçişi
 - Aktif eğitim markası: **Kodfuture**
@@ -33,7 +33,8 @@ _Son güncelleme: 29.11.2026 · ChatGPT_
 - İçerik katmanına girecek ders/kurs dosyaları Claude tarafından doğrudan `content/` altında PR ile eklenir; `TESLIM/` yalnızca içerik dışı üretim/koordinasyon teslimleri içindir.
 
 ## Açık sorular / doğrulamalar
-- [ ] `kodfuture.com`, `kodfuture.net`, `kodfuture.com.tr` alan adlarının satın alındığı doğrulansın.
+- [ ] `kodfuture.com`, `kodfuture.com.tr` ve `kodfuture.xyz` alan adlarının satın alındığı ve kayıt sahibinin Nejdet olduğu doğrulansın (KARARLAR 29.11: alan adı yapısı).
+- [ ] Yönlendirme alan adlarında (`.com.tr`, `.xyz`) e-posta sahteciliğine karşı MX kaydı olmasın; `v=spf1 -all` ve `DMARC p=reject` kayıtları eklensin (DNS işlemi Nejdet'te).
 - [ ] Instagram, YouTube, TikTok, X, GitHub, LinkedIn `@KodfutureTR` hesapları açıldı mı doğrulansın.
 - [ ] GitHub depo adı `nejdettut/kodfuture` olarak Nejdet tarafından değiştirildi mi doğrulansın.
 - [ ] Logo Yön 1 ve Palet A nihai olarak onaylandı mı?
