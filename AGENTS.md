@@ -1,35 +1,37 @@
 # AGENTS.md — Bu depoda çalışan yapay zekâlar için kurallar
 
-Bu depoda iki yapay zekâ çalışır: **ChatGPT** ve **Claude**. Proje sahibi ve tek onay yetkilisi **Nejdet TUT**'tur. Aktif eğitim markası **Kodfuture**; sloganı **“Gelecek bugünden başlar.”**
+Proje sahibi ve nihai onay yetkilisi **Nejdet TUT**'tur. Aktif eğitim markası **Kodfuture**; sloganı **“Gelecek bugünden başlar.”**
+
+**29.11.2026 itibarıyla:** Tüm üretim işini **Claude** yapar (web sitesi, LMS, içerik, video, marka). **ChatGPT** yalnızca PR inceler; depoya kod yazmaz, PR açmaz, merge etmez.
 
 ## Her oturumun başında
 1. `KOORDINASYON/TALIMAT.md` oku (bağlayıcı marka, görev ve yetki kuralları).
 2. `KOORDINASYON/KARARLAR.md` ve `KOORDINASYON/DURUM.md` oku.
-3. `KOORDINASYON/PLAN_FAZ1.md` oku. KARARLAR.md'de plan onayı ve planı güncelleyen PR'ın merge edildiği açıkça kayıtlı değilse Faz 1 kodlamasına başlama.
-4. Claude isen `KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md` dosyasını da her oturumda oku.
-5. Sana atanmış açık issue ve PR'lara bak.
+3. `KOORDINASYON/PLAN_FAZ1.md` oku (onaylı; KARARLAR 29.11).
+4. Claude isen `KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md` dosyasını da oku.
+5. Açık issue ve PR'lara bak.
 
-## Yetki sınırları
-- **ChatGPT:** yalnızca Kodfuture ana web sitesi ve LMS uygulama kodu (site, LMS, ön kayıt, ödeme entegrasyonu, test ve teknik dokümantasyon).
-- **Claude:** marka görsel kimliği, ders/video/ses/medya, sosyal içerik, `content/` altındaki ders içeriği PR'ları, `nejdettut.com` yönlendirme kartı ve Kodfuture dışındaki diğer projeler (Ahlas AI dahil); ayrıntılı marka görevleri `KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md` içindedir.
-- **Nejdet:** alan adı satın alma, DNS, sosyal hesap açma, GitHub repo rename, e-posta/ödeme hesabı ve nihai onay.
-- Claude, Kodfuture web/LMS uygulama kodunu ChatGPT teknik incelemesi ve Nejdet onayı olmadan değiştiremez.
-- Ortak dosyalarda: issue → ayrı dal → PR → diğer yapay zekâ inceler → **Nejdet onaylar** → merge.
-- `main` dalına doğrudan yazılmaz. Hiçbir şey Nejdet'in açık onayı olmadan canlıya alınmaz.
+## Roller
+- **Claude (üretici):** Kodfuture web sitesi ve LMS kodu, `content/` ders içeriği, marka varlıkları, ders videoları, ses, sosyal medya içerikleri, `nejdettut.com` yönlendirme kartı ve Kodfuture dışındaki diğer projeler (Ahlas AI dahil; adı değiştirilmez).
+- **ChatGPT (incelemeci):** Açılan PR'ları okur, bulgularını PR yorumu olarak yazar. Dosya değiştirmez, dal/PR açmaz, merge etmez.
+- **Nejdet:** alan adı, DNS, Vercel, Supabase, ödeme ve sosyal hesaplar; nihai marka onayı; video yayın tarihleri; canlıya alma onayı.
+
+## Değişiklik akışı
+1. Issue (gerekirse) → ayrı dal (`claude/...`) → PR (kapsam, test, geri dönüş).
+2. CI (typecheck + build) yeşil olmalı.
+3. İnceleme: ChatGPT'nin PR yorumu **veya** Claude'un işi görmemiş bağımsız bir inceleme ajanıyla yaptığı kontrol. Bulgular PR'da yanıtlanır.
+4. **Merge:** Claude, 1–3 tamamsa kod, içerik ve doküman PR'larını merge edebilir (Nejdet'in 29.11.2026 yetkisi).
+5. **Nejdet'in açık onayı olmadan yapılmayanlar:** canlıya alma / production deploy; ödeme akışı ve yasal metinlerin yayını; nihai logo, maskot ve renk varlıklarının "final" ilan edilmesi; video yayın tarihleri; alan adı, DNS, hesap, Vercel ve Supabase işlemleri.
 
 ## Marka kuralları
-- Marka adı yalnızca **Kodfuture** yazılır (tek kelime, büyük F yok).
-- Slogan: **Gelecek bugünden başlar.**
-- Sosyal kullanıcı adı hedefi: **@KodfutureTR**; hesap sahipliği Nejdet doğrulayana kadar açılmış sayılmaz.
-- **Ahlas AI** ayrı projedir; ismi/klasörleri bu eğitim markası değişikliğiyle değiştirilmez.
-- Logo Yön 1 ve Palet A öneridir; Nejdet nihai görsel onayı vermeden final varlık sayılmaz.
-- Marka taraması hukuki görüş veya tescil garantisi değildir.
+- Marka adı yalnızca **Kodfuture** (tek kelime, büyük F yok). Slogan: **Gelecek bugünden başlar.**
+- Sosyal kullanıcı adı hedefi **@KodfutureTR**; Nejdet doğrulayana kadar açılmış sayılmaz.
+- Resmî renk ve tipografi: TALIMAT §3. Logo yeniden çizilmez; yalnızca resmî SVG dosyaları kullanılır.
 
 ## Yasaklar
-- Şifre, API anahtarı, `.env` içeriği depoya veya sohbete yazılmaz.
-- Öğrenci yorumu, başarı oranı, öğrenci sayısı, fiyat, süre uydurulmaz; doğrulanmamış bilgi kesin bilgi gibi yazılmaz.
-- Büyük medya dosyaları (mp4, wav, webm) depoya konmaz; onaylı Kodfuture ortak Drive alanı kullanılır.
-- Domain/DNS/repo rename/sosyal hesap işlemi yapmaya veya canlıya almaya çalışma.
+- Şifre, API anahtarı ve `.env` içeriği depoya veya sohbete yazılmaz.
+- Öğrenci yorumu, başarı oranı, öğrenci sayısı, fiyat ve süre uydurulmaz.
+- Büyük medya dosyaları (mp4, wav, webm) depoya konmaz.
 
 ## Oturum sonunda
-`KOORDINASYON/DURUM.md` dosyasını PR içinde güncelle (ne yapıldı, ne bekliyor, sıradaki iş).
+`KOORDINASYON/DURUM.md` dosyasını güncelle (ne yapıldı, ne bekliyor, sıradaki iş).

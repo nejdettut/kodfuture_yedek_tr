@@ -3,6 +3,9 @@
 | Tarih | Karar |
 |---|---|
 | 29.11.2026 | **Alan adı yapısı:** `kodfuture.com` = web sitesi + e-posta (ana adres). `kodfuture.com.tr` = koruma + Türkiye aramaları, `kodfuture.com`'a 301 yönlendirme. `kodfuture.xyz` = yalnızca koruma, `kodfuture.com`'a 301 yönlendirme; e-posta için kullanılmaz. Satın alma, DNS ve yönlendirme ayarlarını yalnızca Nejdet yapar. |
+| 29.11.2026 | **Rol değişikliği:** Kodfuture'un tüm üretim işi (web sitesi, LMS, içerik, video, marka) Claude'a geçti. ChatGPT yalnızca PR inceler; dosya değiştirmez, PR açmaz, merge etmez. |
+| 29.11.2026 | **Merge yetkisi:** Claude, CI yeşil ve inceleme (ChatGPT yorumu veya bağımsız inceleme ajanı) tamamsa kod, içerik ve doküman PR'larını merge edebilir. Canlıya alma, ödeme/yasal metin yayını, nihai marka varlığı ilanı, video yayın tarihleri ve alan adı/DNS/hesap/Vercel/Supabase işlemleri Nejdet'in açık onayına bağlıdır. |
+| 29.11.2026 | **Resmî renk ve tipografi (Kodfuture Marka Kılavuzu):** Lacivert #0B1B45, Mavi #1663F5, Sarı #FBC20F, Açık zemin #F5F7FB; Poppins, kod için JetBrains Mono. Palet A ve Space Grotesk/Inter önerileri geçersiz. Logo ve maskot yalnızca resmî SVG dosyalarından kullanılır. |
 | 29.11.2026 | **Faz 1 planı açıkça onaylandı.** Bu tarihte Nejdet planı onayladı. Kararları içeren PR main'e merge edilmeden kodlama başlamaz; merge sonrasında iskelet 7 Aralık 2026'da başlayabilir. |
 | 29.11.2026 | **Mimari onayı:** tek GitHub deposu, iki bağımsız Next.js uygulaması ve iki ayrı Vercel projesi. |
 | 29.11.2026 | **Teknoloji onayı:** Next.js App Router + TypeScript + Tailwind CSS + pnpm workspace. |

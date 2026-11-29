@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Her oturumda önce `AGENTS.md`, `KOORDINASYON/TALIMAT.md`, `KOORDINASYON/KARARLAR.md`, `KOORDINASYON/DURUM.md` ve `KOORDINASYON/PLAN_FAZ1.md` dosyalarını oku. Faz 1 planını güncelleyen PR merge edilmeden kodlamaya başlama.
+Önce `AGENTS.md`, ardından `KOORDINASYON/TALIMAT.md`, `KARARLAR.md`, `DURUM.md`, `PLAN_FAZ1.md` ve `CLAUDE_KODFUTURE_GECIS.md` dosyalarını oku.
 
-Her oturumda ayrıca `KOORDINASYON/CLAUDE_KODFUTURE_GECIS.md` dosyasını baştan sona oku ve ona uy. Marka adı **Kodfuture**, slogan **“Gelecek bugünden başlar.”** Ahlas AI ayrı projedir ve bu marka geçişinde değiştirilmez.
+29.11.2026'dan itibaren Kodfuture'un tüm üretim işi (web, LMS, içerik, video, marka) Claude'dadır; ChatGPT yalnızca PR inceler. Merge yetkisi ve sınırları `AGENTS.md` → "Değişiklik akışı" bölümündedir.
 
-Nejdet TUT'un açık onayı olmadan merge, alan adı/DNS/repo rename, hesap açma veya canlı yayın yapma.
+Nejdet'in açık onayı olmadan: canlıya alma, ödeme/yasal metin yayını, nihai marka varlığı ilanı, video yayın tarihi değişikliği, alan adı/DNS/hesap/Vercel/Supabase işlemi yapma. Ahlas AI'nin adını değiştirme.

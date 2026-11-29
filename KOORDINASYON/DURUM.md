@@ -1,6 +1,8 @@
 # DURUM — her oturum sonunda güncelle
 
-_Son güncelleme: 29.11.2026 21:15 · Claude_
+_Son güncelleme: 29.11.2026 21:30 · Claude_
+
+**Rol değişikliği (29.11):** Tüm üretim işi Claude'da; ChatGPT yalnızca PR inceler. Nejdet'in yapacağı: ChatGPT'nin GitHub erişimini yalnızca okuma/yorum olacak şekilde sınırlamak.
 
 ## Marka geçişi
 - Aktif eğitim markası: **Kodfuture**
