@@ -1,2 +1,160 @@
-const steps=[["01","Kodlama","Temel programlama becerilerini adım adım geliştir."],["02","Yapay zekâ","Yeni nesil araçları anlayarak ve üreterek kullan."],["03","Uygulama","Öğrendiklerini gerçek projelere dönüştür."]];
-export default function Home(){return <main className="min-h-screen overflow-hidden"><header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10"><a href="/" className="text-2xl font-black tracking-tight">Kodfuture<span className="text-[#1663f5]">.</span></a><nav className="hidden gap-8 text-sm font-semibold md:flex"><a href="#yaklasim">Yaklaşımımız</a><a href="#egitimler">Eğitimler</a><a href="https://atolye.kodfuture.com">Öğrenci girişi ↗</a></nav><a href="#egitimler" className="rounded-full bg-[#0b1b45] px-5 py-3 text-sm font-bold text-white">Keşfet <span className="text-[#fbc20f]">↗</span></a></header><section className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-16 lg:grid-cols-2 lg:items-center lg:px-10 lg:pt-24"><div><div className="mb-7 inline-flex rounded-full border border-[#dbe3ee] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-[#1663f5]">● Öğren · Üret · Geleceği kur</div><h1 className="max-w-3xl text-5xl font-black leading-[1.04] tracking-[-.055em] sm:text-6xl lg:text-7xl">Gelecek <span className="text-[#1663f5]">bugünden</span> başlar.</h1><p className="mt-7 max-w-xl text-lg leading-8 text-[#4a5578]">Teknolojiyi yalnızca tüketme. Kodlamayı öğren, yapay zekâyı keşfet ve kendi fikirlerini çalışan projelere dönüştür.</p><div className="mt-9 flex flex-wrap gap-3"><a href="#egitimler" className="rounded-full bg-[#fbc20f] px-7 py-4 font-extrabold text-[#0b1b45]">Eğitimleri keşfet ↗</a><a href="#yaklasim" className="rounded-full border border-[#cbd5e1] bg-white px-7 py-4 font-bold">Nasıl öğreniyoruz?</a></div><div className="mt-14 border-t border-[#dce3ec] pt-6 text-sm text-[#4a5578]"><b className="text-[#0b1b45]">KODFUTURE</b>　·　Merakla başla, üreterek ilerle.</div></div><div className="relative mx-auto w-full max-w-xl"><div className="absolute -inset-5 rounded-[3rem] bg-[#1663f5]/10 blur-2xl"/><div className="relative rounded-[2rem] bg-[#0b1b45] p-7 text-white shadow-2xl sm:p-10"><div className="flex justify-between border-b border-white/10 pb-5"><span className="text-xs text-white/40">● ● ●</span><span className="font-mono text-xs text-white/45">gelecek.py</span></div><div className="py-10 font-mono text-sm leading-8 sm:text-base"><p className="text-white/40"># fikirlerini gerçeğe dönüştür</p><p><span className="text-purple-300">gelecek</span> = <span className="text-[#fbc20f]">"senin ellerinde"</span></p><p><span className="text-purple-300">while</span> merak:</p><p className="pl-6 text-sky-300">öğren()</p><p className="pl-6 text-sky-300">üret()</p><p className="pl-6 text-sky-300">paylaş()</p><p className="mt-6 text-green-300">▶ Program başarıyla çalıştı.</p></div><div className="rounded-2xl bg-white/10 p-4 text-sm text-white/70">Sıradaki adım senin. <b className="float-right text-xl text-[#fbc20f]">{"{ }"}</b></div></div><div className="absolute -bottom-5 -right-2 rounded-2xl bg-[#fbc20f] px-5 py-4 font-black text-[#0b1b45] shadow-xl">BUILD YOUR FUTURE ↗</div></div></section><section id="yaklasim" className="bg-white py-20"><div className="mx-auto max-w-7xl px-6 lg:px-10"><p className="text-xs font-black uppercase tracking-[.2em] text-[#1663f5]">Kodfuture yaklaşımı</p><div className="mt-4 grid gap-8 md:grid-cols-2 md:items-end"><h2 className="text-4xl font-black tracking-tight sm:text-5xl">Bilgiyi beceriye, fikri projeye dönüştür.</h2><p className="text-lg leading-8 text-[#4a5578]">Öğrenme sürecini anlaşılır adımlara böler; deneyerek, yanılarak ve yeniden üreterek ilerlemeyi merkeze alırız.</p></div><div className="mt-12 grid gap-4 md:grid-cols-3">{steps.map(([n,t,d])=><article key={n} className="rounded-3xl border border-[#e4eaf1] bg-[#f8fafc] p-7"><span className="font-mono text-sm font-bold text-[#1663f5]">{n} /</span><h3 className="mt-8 text-2xl font-black">{t}</h3><p className="mt-3 leading-7 text-[#4a5578]">{d}</p></article>)}</div></div></section><section id="egitimler" className="mx-auto max-w-7xl px-6 py-20 lg:px-10"><div className="rounded-[2rem] bg-[#0b1b45] p-8 text-white sm:p-12"><p className="text-xs font-black uppercase tracking-[.2em] text-[#fbc20f]">İlk öğrenme yolculuğu</p><h2 className="mt-5 text-4xl font-black sm:text-5xl">Python ile üretmeye başla.</h2><p className="mt-4 max-w-2xl leading-7 text-white/65">Temel programlama kavramlarından kendi küçük projelerine uzanan öğrenme yolculuğu üzerinde çalışıyoruz.</p><p className="mt-8 border-t border-white/15 pt-5 text-xs text-white/45">Eğitim süresi, fiyatı ve açılış tarihi kesinleştiğinde duyurulacaktır.</p></div></section><footer className="border-t border-[#dce3ec] bg-white px-6 py-8 text-center text-sm text-[#4a5578]">Kodfuture · Gelecek bugünden başlar. · © {new Date().getFullYear()}</footer></main>}
+import { LMS_URL } from "@/lib/site";
+
+const steps = [
+  ["01", "Kodlama", "Temel programlama becerilerini adım adım geliştir."],
+  ["02", "Yapay zekâ", "Yeni nesil araçları anlayarak ve üreterek kullan."],
+  ["03", "Uygulama", "Öğrendiklerini gerçek projelere dönüştür."],
+] as const;
+
+const navLinks = [
+  { href: "#yaklasim", label: "Yaklaşımımız" },
+  { href: "#egitimler", label: "Eğitimler" },
+];
+
+// Resmî SVG logo marka kılavuzundan teslim edilene kadar yalnızca yazılı marka adı kullanılır
+// (sembol/nokta eklenmez). Teslimde bu bileşen resmî SVG ile değiştirilecek.
+function Wordmark() {
+  return (
+    <a href="/" className="text-2xl font-extrabold tracking-tight text-lacivert" aria-label="Kodfuture ana sayfa">
+      Kodfuture
+    </a>
+  );
+}
+
+function StudentLink({ className = "" }: { className?: string }) {
+  if (LMS_URL) {
+    return (
+      <a href={LMS_URL} className={className}>
+        Öğrenci girişi ↗
+      </a>
+    );
+  }
+  return (
+    <span className={`${className} cursor-default text-soluk`} aria-disabled="true">
+      Öğrenci girişi <span className="text-xs">(yakında)</span>
+    </span>
+  );
+}
+
+export default function Home() {
+  return (
+    <main className="min-h-screen overflow-hidden bg-zemin">
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+        <Wordmark />
+        <nav className="hidden gap-8 text-sm font-semibold md:flex" aria-label="Ana menü">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} className="hover:text-mavi">
+              {l.label}
+            </a>
+          ))}
+          <StudentLink className="hover:text-mavi" />
+        </nav>
+        <div className="flex items-center gap-3">
+          <a href="#egitimler" className="hidden rounded-full bg-lacivert px-5 py-3 text-sm font-bold text-beyaz hover:bg-mavi sm:inline-flex">
+            Keşfet <span className="ml-1 text-sari">↗</span>
+          </a>
+          <details className="relative md:hidden">
+            <summary className="list-none rounded-full border border-cizgi bg-beyaz px-4 py-3 text-sm font-bold [&::-webkit-details-marker]:hidden" aria-label="Menüyü aç">
+              Menü ☰
+            </summary>
+            <nav className="absolute right-0 z-10 mt-2 flex w-56 flex-col gap-1 rounded-2xl border border-cizgi bg-beyaz p-3 text-sm font-semibold shadow-xl" aria-label="Mobil menü">
+              {navLinks.map((l) => (
+                <a key={l.href} href={l.href} className="rounded-xl px-3 py-2 hover:bg-zemin">
+                  {l.label}
+                </a>
+              ))}
+              <StudentLink className="rounded-xl px-3 py-2 hover:bg-zemin" />
+            </nav>
+          </details>
+        </div>
+      </header>
+
+      <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-16 lg:grid-cols-2 lg:items-center lg:px-10 lg:pt-24">
+        <div>
+          <div className="mb-7 inline-flex rounded-full border border-cizgi bg-beyaz px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-mavi">
+            Python · Yapay zekâ · Bilişim
+          </div>
+          <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.04] tracking-[-.045em] sm:text-6xl lg:text-7xl">
+            Gelecek <span className="text-mavi">bugünden</span> başlar.
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-soluk">
+            Teknolojiyi yalnızca tüketme. Kodlamayı öğren, yapay zekâyı keşfet ve kendi fikirlerini çalışan projelere dönüştür.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#egitimler" className="rounded-full bg-sari px-7 py-4 font-bold text-lacivert hover:brightness-95">
+              Eğitimleri keşfet ↗
+            </a>
+            <a href="#yaklasim" className="rounded-full border border-cizgi bg-beyaz px-7 py-4 font-bold hover:border-mavi">
+              Nasıl öğreniyoruz?
+            </a>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-xl">
+          <div className="absolute -inset-5 rounded-[3rem] bg-mavi/10 blur-2xl" aria-hidden="true" />
+          <div className="relative rounded-[2rem] bg-lacivert p-7 text-beyaz shadow-2xl sm:p-10">
+            <div className="flex justify-between border-b border-beyaz/10 pb-5">
+              <span className="text-xs text-beyaz/40" aria-hidden="true">● ● ●</span>
+              <span className="font-mono text-xs text-beyaz/50">gelecek.py</span>
+            </div>
+            <div className="py-10 font-mono text-sm leading-8 sm:text-base" aria-label="Örnek Python kodu">
+              <p className="text-beyaz/45"># fikirlerini gerçeğe dönüştür</p>
+              <p>
+                gelecek = <span className="text-sari">"senin ellerinde"</span>
+              </p>
+              <p>
+                <span className="text-mavi-acik">while</span> merak:
+              </p>
+              <p className="pl-6">öğren()</p>
+              <p className="pl-6">üret()</p>
+              <p className="pl-6">paylaş()</p>
+              <p className="mt-6 text-sari">▶ Program başarıyla çalıştı.</p>
+            </div>
+            <div className="flex items-center justify-between rounded-2xl bg-beyaz/10 p-4 text-sm text-beyaz/75">
+              <span>Sıradaki adım senin.</span>
+              <b className="text-xl text-sari" aria-hidden="true">{"{ }"}</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="yaklasim" className="bg-beyaz py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">Kodfuture yaklaşımı</p>
+          <div className="mt-4 grid gap-8 md:grid-cols-2 md:items-end">
+            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Bilgiyi beceriye, fikri projeye dönüştür.</h2>
+            <p className="text-lg leading-8 text-soluk">
+              Öğrenme sürecini anlaşılır adımlara böler; deneyerek, yanılarak ve yeniden üreterek ilerlemeyi merkeze alırız.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {steps.map(([n, t, d]) => (
+              <article key={n} className="rounded-3xl border border-cizgi bg-zemin p-7">
+                <span className="font-mono text-sm font-bold text-mavi">{n} /</span>
+                <h3 className="mt-8 text-2xl font-bold">{t}</h3>
+                <p className="mt-3 leading-7 text-soluk">{d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="egitimler" className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+        <div className="rounded-[2rem] bg-lacivert p-8 text-beyaz sm:p-12">
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-sari">İlk öğrenme yolculuğu</p>
+          <h2 className="mt-5 text-4xl font-extrabold sm:text-5xl">Python ile üretmeye başla.</h2>
+          <p className="mt-4 max-w-2xl leading-7 text-beyaz/70">
+            Temel programlama kavramlarından kendi küçük projelerine uzanan öğrenme yolculuğu üzerinde çalışıyoruz.
+          </p>
+          <p className="mt-8 border-t border-beyaz/15 pt-5 text-xs text-beyaz/55">
+            Eğitim süresi, fiyatı ve açılış tarihi kesinleştiğinde duyurulacaktır.
+          </p>
+        </div>
+      </section>
+
+      <footer className="border-t border-cizgi bg-beyaz px-6 py-8 text-center text-sm text-soluk">
+        Kodfuture · Gelecek bugünden başlar. · © {new Date().getFullYear()}
+      </footer>
+    </main>
+  );
+}
