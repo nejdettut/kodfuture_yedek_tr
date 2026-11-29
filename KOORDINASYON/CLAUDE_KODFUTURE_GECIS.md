@@ -24,9 +24,9 @@ Bu yönerge, Nejdet'in Kodfuture Görsel Kimlik ve İsim Değişikliği Raporu'n
 Nejdet'in raporundaki tercih edilen adaylar:
 - Logo Yön 1: İleri Ok Parantezi — kod parantezi ve ileri hareket fikrini birleştiren sağa bakan çift çizgili chevron, küçük imleç.
 - Palet A: Gece Mavisi + Sinyal Sarısı.
-- Renkler: lacivert `#0B1F3A`, elektrik mavisi `#1E6FFF`, sinyal sarısı `#FFC93C`, açık zemin `#F5F7FA`, nötr `#8A99B0`.
+- Renkler (resmî kılavuz, 29.11): lacivert `#0B1B45`, mavi `#1663F5`, sarı `#FBC20F`, açık zemin `#F5F7FB`. Eski Palet A geçersiz.
 - Açık zeminde sarı metin kullanma; sarı yalnızca lacivert zemin üzerinde. Beyaz zeminde “future” elektrik mavisi olabilir.
-- Font önerileri Space Grotesk/Sora (başlık), Inter (gövde), JetBrains Mono (kod/alt bant) olarak kalır; mevcut video kimliğindeki Montserrat, Nejdet onay verene kadar korunur.
+- Tipografi (resmî kılavuz): Poppins; kod için JetBrains Mono. Hazır animasyonların geçişine Nejdet karar verir.
 - Robot maskot çocuk/genç içeriklerinde Kodfuture rozetiyle korunabilir.
 - Python yılanı/resmi Python logosunu Kodfuture logosuna koyma.
 - Bu logo/palet adayları, Nejdet nihai görsel onay verene kadar **öneri** statüsündedir. Onay almadan tüm varlıkları geri dönülmez biçimde yeniden üretme.
