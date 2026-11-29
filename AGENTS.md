@@ -26,7 +26,7 @@ Proje sahibi ve nihai onay yetkilisi **Nejdet TUT**'tur. Aktif eğitim markası 
 
 ## Marka kuralları
 - Marka adı yalnızca **Kodfuture** (tek kelime, büyük F yok). Slogan: **Gelecek bugünden başlar.**
-- Sosyal kullanıcı adı hedefi **@KodfutureTR**; Nejdet doğrulayana kadar açılmış sayılmaz.
+- Sosyal kullanıcı adı hedefi **@kodfuturetr**; Nejdet doğrulayana kadar açılmış sayılmaz.
 - Resmî renk ve tipografi: TALIMAT §3. Logo yeniden çizilmez; yalnızca resmî SVG dosyaları kullanılır.
 
 ## Yasaklar

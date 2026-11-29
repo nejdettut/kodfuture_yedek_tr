@@ -33,5 +33,5 @@ Kapak, thumbnail ve ekran metinleri için. En fazla 5 kelime; Türkçe karakterl
 - Algoritmadan koda
 
 ## CTA (yalnızca hesap ve alan adı doğrulandıktan sonra)
-- Takipte kal: @KodfutureTR
+- Takipte kal: @kodfuturetr
 - Tüm dersler: kodfuture.com

@@ -11,12 +11,11 @@ const navLinks = [
   { href: "#egitimler", label: "Eğitimler" },
 ];
 
-// Resmî SVG logo marka kılavuzundan teslim edilene kadar yalnızca yazılı marka adı kullanılır
-// (sembol/nokta eklenmez). Teslimde bu bileşen resmî SVG ile değiştirilecek.
+// Resmî logo: marka/logo/kodfuture-yatay-yalin.svg kopyası (public/kodfuture-logo.svg).
 function Wordmark() {
   return (
-    <a href="/" className="text-2xl font-extrabold tracking-tight text-lacivert" aria-label="Kodfuture ana sayfa">
-      Kodfuture
+    <a href="/" className="block" aria-label="Kodfuture ana sayfa">
+      <img src="/kodfuture-logo.svg" alt="Kodfuture" width={201} height={40} className="h-10 w-auto sm:h-12" />
     </a>
   );
 }

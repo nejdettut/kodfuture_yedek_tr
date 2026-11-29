@@ -4,9 +4,10 @@ export default function LmsHome() {
   return (
     <main className="min-h-screen bg-zemin px-6 py-8 sm:px-10">
       <header className="mx-auto flex max-w-6xl items-center justify-between">
-        {/* Resmî SVG logo teslim edilene kadar yalnızca yazılı marka adı. */}
-        <a href="/" className="flex items-baseline gap-2 text-2xl font-extrabold tracking-tight" aria-label="Kodfuture Atölye ana sayfa">
-          Kodfuture <span className="text-sm font-semibold tracking-normal text-soluk">Atölye</span>
+        {/* Resmî logo: marka/logo/kodfuture-yatay-yalin.svg kopyası. */}
+        <a href="/" className="flex items-center gap-2" aria-label="Kodfuture Atölye ana sayfa">
+          <img src="/kodfuture-logo.svg" alt="Kodfuture" width={201} height={40} className="h-10 w-auto" />
+          <span className="text-sm font-semibold tracking-normal text-soluk">Atölye</span>
         </a>
         {SITE_URL ? (
           <a href={SITE_URL} className="text-sm font-bold text-mavi hover:underline">

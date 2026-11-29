@@ -1,7 +1,7 @@
 # Kodfuture — İlk 8 sosyal medya paylaşımı (taslak)
 
 **Durum:** Taslak; Nejdet'in onayını bekliyor. **Yayın tarihleri bu belgede yok.** Tarihlere Nejdet karar verir; sıralama yalnızca öneridir.
-**Kurallar:** Marka adı her zaman "Kodfuture"; slogan "Gelecek bugünden başlar."; @KodfutureTR hesapları açıldığı doğrulanmadan metinde "takip et" çağrısı kullanılmaz (aşağıda `[HESAP]` ile işaretli); kodfuture.com doğrulanmadan link verilmez (`[LINK]`). Fiyat, öğrenci sayısı, başarı oranı yok.
+**Kurallar:** Marka adı her zaman "Kodfuture"; slogan "Gelecek bugünden başlar."; @kodfuturetr hesapları açıldığı doğrulanmadan metinde "takip et" çağrısı kullanılmaz (aşağıda `[HESAP]` ile işaretli); kodfuture.com doğrulanmadan link verilmez (`[LINK]`). Fiyat, öğrenci sayısı, başarı oranı yok.
 **Görseller:** Resmî logo, maskot pozları ve şablonlar marka kılavuzu dosyaları gelince hazırlanacak. "Maskot pozu" sütunu hangi pozun kullanılacağını gösterir.
 **Format:** Reels/Shorts 1080×1920 (dikey); karusel 1080×1350.
 
@@ -106,5 +106,5 @@
 - [ ] Açıklama metinleri uygun (emoji yoğunluğu dahil)
 - [ ] Etiket seti uygun
 - [ ] Yayın tarihleri: Nejdet belirleyecek
-- [ ] @KodfutureTR hesapları açıldı → `[HESAP]` çağrıları açılabilir
+- [ ] @kodfuturetr hesapları açıldı → `[HESAP]` çağrıları açılabilir
 - [ ] kodfuture.com doğrulandı → `[LINK]` alanları doldurulabilir

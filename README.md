@@ -8,7 +8,7 @@ Bu depo, Kodfuture ana web sitesi, LMS ve **Nejdet TUT · Claude · ChatGPT** ar
 - LMS hedefi: `https://atolye.kodfuture.com`
 - Marka: **Kodfuture**
 - Slogan: **Gelecek bugünden başlar.**
-- Sosyal kullanıcı adı hedefi: **@KodfutureTR**
+- Sosyal kullanıcı adı hedefi: **@kodfuturetr**
 - Lansman hedefi: **22 Mart 2027**
 
 > Alan adları, sosyal hesaplar ve GitHub repo adı için raporlanan müsaitlik; satın alma/açılış/sahiplik kanıtı değildir. Nejdet doğrulayana kadar adresler hedef olarak değerlendirilir.

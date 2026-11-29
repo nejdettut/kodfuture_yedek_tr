@@ -1,30 +1,30 @@
 # DURUM — her oturum sonunda güncelle
 
-_Son güncelleme: 29.11.2026 21:30 · Claude_
+_Son güncelleme: 29.11.2026 22:00 · Claude_
 
 **Rol değişikliği (29.11):** Tüm üretim işi Claude'da; ChatGPT yalnızca PR inceler. Nejdet'in yapacağı: ChatGPT'nin GitHub erişimini yalnızca okuma/yorum olacak şekilde sınırlamak.
 
 ## Marka geçişi
 - Aktif eğitim markası: **Kodfuture**
 - Slogan: **Gelecek bugünden başlar.**
-- Hedef sosyal kullanıcı adı: **@KodfutureTR**
+- Hedef sosyal kullanıcı adı: **@kodfuturetr**
 - Hedef ana site: `kodfuture.com` · LMS: `atolye.kodfuture.com`
 - Marka raporu: Nejdet'in 29.11.2026 tarihli metni incelendi. Kaynak: Nejdet'in 29.11.2026 tarihli marka raporu (depoya eklenmedi).
 - Alan adı ve hesap sahipliği, GitHub repo rename ve DNS henüz bu çalışma kapsamında doğrulanmadı; yalnızca Nejdet işlem yapar.
-- Resmî renk/tipografi kararlaştırıldı (KARARLAR 29.11). Logo ve maskot için resmî “Kodfuture Marka Kılavuzu.zip” SVG dosyaları bekleniyor.
+- Resmî renk/tipografi kararlaştırıldı (KARARLAR 29.11). Resmî logo paketi alındı; yazılı logolarda K harfi K simgesiyle değiştirildi (`marka/logo/`, güncel paket `Kodfuture_Logo_Vektor_v2.zip`).
 - Ahlas AI ayrı proje; bu marka geçişinde değiştirilmez.
 
 | Kim | Şu an | Bekleyen | Sıradaki |
 |---|---|---|---|
-| Nejdet | Marka, alan adı yapısı ve rol değişikliği kararları verildi | Domain/hesap satın alma kanıtları; GitHub repo rename; resmî kılavuz ZIP'i; ChatGPT erişimini okuma/yorum yapmak; Modül 1 yayın tarihi; marka vekili kontrolü | Supabase test projesi (20 Aralık'a kadar) |
-| Claude | Tüm üretim: web/LMS iskeleti (PR #9), marka paketi (PR #10), koordinasyon | Resmî SVG'ler; video dosyalarına bilgisayar klasör erişimi | İçerik şeması, animasyon geçiş önizlemesi, Modül 1 marka revizyonları, nejdettut.com kartı |
+| Nejdet | Marka, alan adı yapısı ve rol değişikliği kararları verildi | Domain/hesap satın alma kanıtları; GitHub repo rename; video klasörü erişimi (Claude için); ChatGPT erişimini okuma/yorum yapmak; Modül 1 yayın tarihi; marka vekili kontrolü | Supabase test projesi (20 Aralık'a kadar) |
+| Claude | Tüm üretim: web/LMS iskeleti (PR #9), marka paketi (PR #10), koordinasyon | Video dosyalarına bilgisayar klasör erişimi | İçerik şeması, animasyon geçiş önizlemesi, Modül 1 marka revizyonları, nejdettut.com kartı |
 | ChatGPT | Yalnızca PR incelemesi (29.11'den itibaren) | Erişimin okuma/yorum olarak sınırlanması | Açık PR'lara inceleme yorumu |
 
 ## Teknik PR durumu
 - PR #3, #4, #6 ve #7: 29.11.2026 itibarıyla merge edildi.
 - PR #8: merge edildi (Faz 1 planı onaylı).
 - PR #9: ilk uygulama iskeleti açık PR olarak hazırlandı; Claude devraldı; marka düzeltmeleri yapıldı, CI yeşil, bağımsız inceleme tamam.
-- Bu marka geçişi PR'ı yalnızca koordinasyon/marka yönergesi dokümanlarını günceller; web/LMS uygulama kodu, DNS, Supabase, Vercel veya canlı sistem değiştirmez.
+- Hiçbir PR DNS, Supabase, Vercel veya canlı sistemi değiştirmez; web/LMS kodu yalnızca PR ile değişir.
 - Faz 1 planı Nejdet tarafından 29.11.2026'da onaylandı; ilk iskelet kodlaması başladı.
 
 ## İçerik ve video
@@ -37,9 +37,10 @@ _Son güncelleme: 29.11.2026 21:30 · Claude_
 ## Açık sorular / doğrulamalar
 - [ ] `kodfuture.com`, `kodfuture.com.tr` ve `kodfuture.xyz` alan adlarının satın alındığı ve kayıt sahibinin Nejdet olduğu doğrulansın (KARARLAR 29.11: alan adı yapısı).
 - [ ] Yönlendirme alan adlarında (`.com.tr`, `.xyz`) e-posta sahteciliğine karşı MX kaydı olmasın; `v=spf1 -all` ve `DMARC p=reject` kayıtları eklensin (DNS işlemi Nejdet'te).
-- [ ] Instagram, YouTube, TikTok, X, GitHub, LinkedIn `@KodfutureTR` hesapları açıldı mı doğrulansın.
+- [ ] Instagram, YouTube, TikTok, X, GitHub, LinkedIn hesapları açıldı mı ve kullanıcı adı `@kodfuturetr` mı doğrulansın (hesap işlemi Nejdet).
 - [ ] GitHub depo adı `nejdettut/kodfuture` olarak Nejdet tarafından değiştirildi mi doğrulansın.
-- [ ] Resmî “Kodfuture Marka Kılavuzu.zip” (logo/maskot SVG) depoya veya Claude'a iletildi mi?
+- [x] Resmî logo paketi alındı; K değişikliği yapıldı (`marka/logo/`).
+- [ ] Modül 1 videoları yeni logo ile yeniden render (hedef Salı 1 Aralık) — video klasörüne erişim gerekiyor.
 - [ ] Marka vekili 41. sınıf ve ilgili sınıflar için son kontrol yaptı mı?
 - [ ] Ahlas AI adı ayrı projede korunuyor mu? (Bu PR karar vermez; değişiklik yapılmaz.)
 - [x] PR #3, #4, #6 ve #7 merge edildi.
