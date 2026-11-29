@@ -1,49 +1,59 @@
 # Kodfuture üretim planı — marka v3 geçişi
 
-_Hazırlayan: Claude · 30.11.2026 · Karar sahibi: Nejdet_
+_Hazırlayan: Claude · güncelleme 30.11.2026 · Karar sahibi: Nejdet_
 
-**Sıra (Nejdet, 30.11):** 1) videolar ve shortlar → 2) sosyal medya → 3) web sitesi.
-**Takvim (Nejdet, 30.11):** 1 Aralık Salı yayını yok. Sıradaki video **Cuma 4 Aralık 18:00**.
-Kaynak dosyalar: `marka/` (logo, maskot, kılavuz). 29.11'deki K'li ara logo ve onunla üretilen videolar kullanılmaz.
+**Sıra (Nejdet):** 1) videolar ve shortlar → 2) sosyal medya → 3) web sitesi.
+**Marka:** yalnızca `marka/` (16 logo + 28 pozluk 3B robot maskot). Eski logo ve maskotlar kullanılmaz.
 
----
+## Haftalık yayın düzeni (Nejdet, 30.11)
 
-## Faz A — Videolar ve shortlar (30 Kasım – 4 Aralık)
+| Gün | Paylaşım |
+|---|---|
+| Pazartesi | — |
+| Salı 18:00 | Uzun yatay video (sıradaki bölüm) + aynı videonun shortu |
+| Çarşamba | Merak shortu — **56–59 sn** |
+| Perşembe | — |
+| Cuma 18:00 | Uzun yatay video (sıradaki bölüm) + aynı videonun shortu |
+| Cumartesi | Uzun short — **≤ 3 dk (hedef 2:50–2:58)**: günlük hayattaki bir şeyi Python'la ilişkilendiren video |
+| Pazar | — |
 
-| # | İş | Ne yapılacak | Kim | Bitiş |
-|---|---|---|---|---|
-| A1 | Animasyon paketi v3 | Intro: K amblemi kurulur → Kodfuture yazısı → slogan, köşede maskot "merhaba". Ders başlangıcı (9) ve konu geçişleri (45) yeni yatay-yalın koyu zemin logosuyla. Köşe filigranı: K amblemi (kılavuz kuralı). Kapanış: profil logosu + maskot + eğitmen kartı. Bilgi kutuları, isim bandı, beğen/abone: resmî renkler; kutulara uygun maskot pozu (ipucu → fikrim var, dikkat → şaşkın, kodlama zamanı → kod yazıyoruz, test et → düşünüyor) | Claude | 1 Ara Salı |
-| A2 | 9 uzun video | Tanıtım, Modül 1 giriş, Bölüm 1–7 yeni paketle yeniden montaj (kayıtlar ve sesler aynı; giriş cümlesi "Kodfuture" sesiyle) | Claude | 1 Ara Salı |
-| A3 | Kapaklar | 15 YouTube kapağı v3 logo + maskot ile | Claude | 2 Ara Çarşamba |
-| A4 | Shortlar | 9 bölüm shortu: maskot (3B set) açılış/kapanış kartında ve köşede. 4 merak shortu: çizgi maskot yerine resmî maskot pozları | Claude | 2 Ara Çarşamba |
-| A5 | Kalite kontrol | Her videodan kare paftası, ses seviyesi, altyazı, süre; giriş cümlesi ses birleşimini dinleme | Claude + Nejdet onayı | 3 Ara Perşembe |
-| A6 | YouTube'a yükleme | Planlı Bölüm 2–7'nin eski sürümleri silinir (Nejdet onayıyla), yenileri `youtube_yukle.py` ile yüklenir (Windows'ta Nejdet çalıştırır). Yayındaki 3 video için karar Nejdet'te | Nejdet + Claude | 3 Ara Perşembe |
-| A7 | Cuma yayını | Sıradaki video 4 Aralık 18:00 | — | 4 Ara Cuma |
+Haftada 2 uzun video + 4 short. Shortlarda maskot kullanılır.
 
-## Faz B — Sosyal medya (5 – 11 Aralık)
+## Takvim
 
-| # | İş | Not |
+| Tarih | Uzun video | Short |
 |---|---|---|
-| B1 | YouTube kanalı | Kanal adı Kodfuture, @kodfuturetr hazır. Profil fotoğrafı ve kapak v3'e (`kodfuture-profil-koyu.svg`, mavi zemin kapak) çevrilecek; video filigranı = K amblemi |
-| B2 | Instagram @kodfuturetr | Nejdet tarayıcıda giriş yapar; kullanıcı adı, profil, bio, öne çıkanlar Claude |
-| B3 | TikTok, X, LinkedIn | Hesap açma/doğrulama Nejdet; profil ve bio metinleri Claude |
-| B4 | İçerik takvimi | Salı/Cuma 18:00 uzun video + teaser, Çarşamba ≤60 sn short, Cumartesi trend reels |
+| Salı 1 Ara | Tanıtım (yeniden yükleme) | Tanıtım shortu (yeniden) |
+| Çar 2 Ara | Modül 1 giriş (yeniden yükleme) | Modül 1 giriş shortu (yeniden) + merak |
+| Per 3 Ara | Bölüm 1 (yeniden yükleme) | Bölüm 1 shortu (yeniden) |
+| **Cuma 4 Ara** | **Bölüm 2** | Bölüm 2 shortu |
+| Cmt 5 Ara | — | Günlük hayat × Python #1 (≈ 3 dk) |
+| Salı 8 Ara | Bölüm 3 | Bölüm 3 shortu |
+| Çar 9 Ara | — | Merak #2 |
+| Cuma 11 Ara | Bölüm 4 | Bölüm 4 shortu |
+| Cmt 12 Ara | — | Günlük hayat × Python #2 |
+| Salı 15 / Cuma 18 / Salı 22 Ara | Bölüm 5 / 6 / 7 | ilgili shortlar |
 
-## Faz C — Web sitesi (alan adı ve hesaplar doğrulanınca)
+Yeniden yükleme haftası (1–3 Aralık) tek seferlik istisnadır; Perşembe paylaşımı yalnızca bu hafta.
 
-| # | İş | Not |
+## Faz A — Videolar ve shortlar
+
+| # | İş | Bitiş |
 |---|---|---|
-| C1 | Site ve LMS v3 marka | Logo ve favicon v3'e çevrildi (30.11) |
-| C2 | Sosyal hesap ve YouTube gömme | Hesaplar ve alan adı doğrulanınca |
-| C3 | İçerik şeması, LMS, Supabase test | 20 Aralık'a kadar Supabase test projesi (Nejdet) |
-| C4 | Canlıya alma | Yalnızca Nejdet onayıyla |
+| A1 | v3 animasyon paketi: intro (K amblemi + Kodfuture + slogan + maskot), ders başlangıcı (9), konu geçişleri (45), köşe filigranı = K amblemi, kapanış (profil logosu + maskot), bilgi kutuları/isim bandı/beğen-abone resmî renklerde, kutularda uygun maskot pozu | 30 Kas |
+| A2 | Tanıtım videosu + shortu (Salı yayını) | 30 Kas gece |
+| A3 | Modül 1 giriş, Bölüm 1, Bölüm 2 + shortları | 1 Ara |
+| A4 | Bölüm 3–7 + shortları; 15 YouTube kapağı | 2 Ara |
+| A5 | 4 merak shortu: içerik aynı, maskot 3B robot pozlarıyla; yeni merak shortları 56–59 sn | 1–2 Ara |
+| A6 | Cumartesi serisi "Günlük hayat × Python": konu listesi + ilk 2 senaryo (≈ 2:55) | 3 Ara |
+| A7 | YouTube: yayındaki 3 video ve tüm shortlar silinip yeniden yüklenir (silme Nejdet onayıyla); planlı Bölüm 2–7 yeni dosyalarla değiştirilir | 1–4 Ara |
 
----
+## Faz B — Sosyal medya (5–11 Aralık)
+YouTube profil/kapak/filigran v3; Instagram @kodfuturetr (Nejdet giriş yapar); TikTok, X, LinkedIn profil ve bio; takvimin otomatik planlanması.
 
-## Nejdet'in vermesi gereken kararlar
+## Faz C — Web sitesi
+Alan adı ve hesaplar doğrulanınca sosyal hesaplar ve YouTube videoları siteye gömülür; LMS; canlıya alma yalnızca Nejdet onayıyla.
 
-1. **Maskot stili:** Kılavuzdaki 14 pozluk vektör set (sarı kulaklı) ile ayrı gönderilen 28 pozluk 3B set (mavi kulaklı) birbirinden farklı. Öneri: videolarda ve kapaklarda vektör set, shortlarda 3B set — ya da tek set.
-2. **Cuma hangi video:** Öneri Bölüm 2. Sonraki planlı tarihler kaydırılsın mı?
-3. **Yayındaki 3 video** (tanıtım, Modül 1 giriş, Bölüm 1): yeniden yüklensin mi (izlenme/yorum sıfırlanır) yoksa yalnızca kapak ve açıklama mı değişsin?
-4. **ElevenLabs kredisi:** giriş cümleleri şu an birleştirme ile; temiz ses için kredi yüklenmeli.
-5. **Hedef kitle:** kılavuz "çocuklara ve gençlere" diyor; 28.11 kararı öğretmen, üniversite öğrencisi ve yetişkin. Kılavuz metni düzeltilsin mi?
+## Açık konular
+1. ElevenLabs kredisi bitti (70 kredi). Cumartesi videoları ve yeni merak shortları seslendirme ister → kredi yüklenmeli.
+2. Kılavuz metni hedef kitleyi "çocuk ve gençler" diye yazıyor; karar öğretmen, üniversite öğrencisi, yetişkin.

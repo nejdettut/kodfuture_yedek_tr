@@ -2,6 +2,9 @@
 
 | Tarih | Karar |
 |---|---|
+| 30.11.2026 | **Maskot:** Tek geçerli maskot 28 pozluk 3B robot (mavi kulaklı). 14 pozluk vektör set ve maskotlu rozet her yerden kaldırıldı; masaüstündeki eski logo/maskot dosyaları `Masaüstü\_silinecek` klasörüne taşındı (Nejdet siler). Güncel set: `Masaüstü\Kodfuture_Marka`. |
+| 30.11.2026 | **Haftalık yayın düzeni:** Salı ve Cuma 18:00 uzun yatay video (sırayla) + aynı günlerde o videonun shortu. Çarşamba merak shortu (56–59 sn). Cumartesi en uzun short (≤ 3 dk; hedef 2:50–2:58): günlük hayatta kullanılan şeyleri Python'la ilişkilendiren video. Pazartesi, Perşembe, Pazar paylaşım yok. Haftada 4 short + 2 uzun video. |
+| 30.11.2026 | **Yeniden yükleme:** Yayındaki 3 uzun video ve tüm shortlar v3 marka ile yeniden yüklenecek: Salı 1 Ara Tanıtım, Çarşamba 2 Ara Modül 1 giriş, Perşembe 3 Ara Bölüm 1 (shortlarıyla). Cuma 4 Ara Bölüm 2 ile düzenli takvim başlar. Mevcut merak shortlarının içeriği değişmez; yalnızca maskot uygun 3B pozla değişir. |
 | 30.11.2026 | **Marka v3:** Resmî Kodfuture Marka Kılavuzu alındı (K amblemi + Kodfuture yazısı, 17 logo, 14 vektör + 28 3B maskot pozu). 29.11'deki K'li ara logo geçersiz. Dosyalar: `marka/`. |
 | 30.11.2026 | **Takvim:** 1 Aralık Salı yayını yapılmayacak; tüm videolar ve shortlar v3 logoyla yeniden üretilecek. Sıradaki video Cuma (4 Aralık) yüklenecek. Shortlarda maskot kullanılır. |
 | 30.11.2026 | **İş sırası:** 1) videolar ve shortlar, 2) sosyal medya hesapları, 3) web sitesi (sosyal hesaplar ve alan adı onaylanınca siteye gömülür). |

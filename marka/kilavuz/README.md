@@ -1,3 +1,5 @@
+> **Not (30.11.2026, Nejdet):** Geçerli maskot yalnızca `marka/maskot-3b/` klasöründeki 28 pozluk 3B robottur. Bu kılavuzdaki 14 pozluk vektör maskot ve maskotlu rozet kullanılmaz.
+
 # Kodfuture: Marka Kılavuzu
 
 **Kodfuture**, çocuklara ve gençlere kodlama, robotik ve yapay zekâ öğreten bir eğitim markası. Slogan: **"Gelecek bugünden başlar."**
@@ -21,7 +23,6 @@ Kimlik üç parçalı bir sistem: **yatay logo** (ana imza), **K amblemi** (laci
 | K amblemi | `kodfuture-k-ikon.svg` | Favicon, video filigranı, slayt köşesi |
 | Uygulama ikonu | `kodfuture-uygulama-ikonu.svg` | Mobil uygulama, PWA |
 | Profil fotoğrafı | `kodfuture-profil-koyu.svg`, `-mavi.svg`, `-beyaz.svg` | Instagram, YouTube, X, LinkedIn (@kodfuturetr) |
-| Maskotlu rozet | `kodfuture-rozet-maskot.svg` | Çocuk materyalleri, sticker, kanal kapağı köşesi |
 | Ok (») | `kodfuture-ok.svg` | Grafik öğe: madde işareti, geçiş animasyonu |
 
 Kullanmadan önce `Logolar` grubundaki vektör dosyaları alın. `Taslaklar` grubu yalnızca yapay zekâ ile üretilmiş orijinal referanslardır; baskıya ya da web'e gönderilmez.
