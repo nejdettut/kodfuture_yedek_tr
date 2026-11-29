@@ -2,6 +2,7 @@
 
 | Tarih | Karar |
 |---|---|
+| 29.11.2026 | **Alan adı yapısı:** `kodfuture.com` = web sitesi + e-posta (ana adres). `kodfuture.com.tr` = koruma + Türkiye aramaları, `kodfuture.com`'a 301 yönlendirme. `kodfuture.xyz` = yalnızca koruma, `kodfuture.com`'a 301 yönlendirme; e-posta için kullanılmaz. Satın alma, DNS ve yönlendirme ayarlarını yalnızca Nejdet yapar. |
 | 29.11.2026 | **Rol değişikliği:** Kodfuture'un tüm üretim işi (web sitesi, LMS, içerik, video, marka) Claude'a geçti. ChatGPT yalnızca PR inceler; dosya değiştirmez, PR açmaz, merge etmez. Kaynak: Nejdet'in sohbet talimatı “Her şeyi Claude yapar, ChatGPT yalnızca PR inceler. … tüm yetkiyi veriyorum”. |
 | 29.11.2026 | **Merge yetkisi:** Claude, CI yeşil ve inceleme (ChatGPT yorumu veya bağımsız inceleme ajanı) tamamsa kod, içerik ve doküman PR'larını merge edebilir. Canlıya alma, ödeme/yasal metin yayını, nihai marka varlığı ilanı, video yayın tarihleri ve alan adı/DNS/hesap/Vercel/Supabase işlemleri Nejdet'in açık onayına bağlıdır. |
 | 29.11.2026 | **Resmî renk ve tipografi (Kodfuture Marka Kılavuzu):** Lacivert #0B1B45, Mavi #1663F5, Sarı #FBC20F, Açık zemin #F5F7FB; Poppins, kod için JetBrains Mono. Palet A ve Space Grotesk/Inter önerileri geçersiz. Logo ve maskot yalnızca resmî SVG dosyalarından kullanılır. |
