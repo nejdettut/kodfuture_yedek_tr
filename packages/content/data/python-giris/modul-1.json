@@ -4,7 +4,7 @@
   "bolum": 0,
   "title": "Modül 1 Giriş: Python'a Giriş ve Temeller",
   "goal": "Modül 1'in hedeflerini ve 7 bölümlük yol haritasını tanıyacak, Colab defterini hazırlayacaksın.",
-  "youtubeVideoId": "",
+  "youtubeVideoId": "qWA1eIYDWlY",
   "videoYayin": "2026-12-02T18:00:00+03:00",
   "blocks": [
    {
@@ -24,7 +24,7 @@
   "bolum": 1,
   "title": "Bölüm 1 · Programlama, Python ve Çalışma Ortamı",
   "goal": "Bir programın nasıl çalıştığını, programlama dilinin ne işe yaradığını ve neden Python öğrendiğimizi anlayacaksın.",
-  "youtubeVideoId": "",
+  "youtubeVideoId": "0gbxtjvdoRw",
   "videoYayin": "2026-12-03T18:00:00+03:00",
   "blocks": [
    {
@@ -112,7 +112,7 @@
   "bolum": 2,
   "title": "Bölüm 2 · Algoritma ve Akış Diyagramı",
   "goal": "Bir problemi sıralı ve net adımlarla (algoritma) yazacak, akış diyagramını tanıyacak ve ilk algoritmanı koda çevireceksin.",
-  "youtubeVideoId": "",
+  "youtubeVideoId": "4tIilTij0dQ",
   "videoYayin": "2026-12-04T18:00:00+03:00",
   "blocks": [
    {
@@ -201,7 +201,7 @@
   "bolum": 3,
   "title": "Bölüm 3 · İlk Kodlar: print(), Yorum Satırları ve Hata Okuma",
   "goal": "print() ile metin ve sayı yazdıracak, sep, end, \\n ve \\t kullanacak, kodunu yorum satırlarıyla açıklayacaksın.",
-  "youtubeVideoId": "",
+  "youtubeVideoId": "SAS907mT8bs",
   "videoYayin": "2026-12-08T18:00:00+03:00",
   "blocks": [
    {
@@ -363,7 +363,7 @@
   "bolum": 4,
   "title": "Bölüm 4 · Değişkenler ve Veri Tipleri",
   "goal": "Değişken oluşturacak, dört temel veri tipini tanıyacak ve int(), float(), str() ile tür dönüşümü yapacaksın.",
-  "youtubeVideoId": "",
+  "youtubeVideoId": "Z7CwthWyVlQ",
   "videoYayin": "2026-12-11T18:00:00+03:00",
   "blocks": [
    {
