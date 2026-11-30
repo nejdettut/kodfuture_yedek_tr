@@ -36,3 +36,6 @@ LMS derlemesinde tarayıcıda Python çalıştıran Pyodide dosyaları npm paket
 
 ## Altın kural
 `main` dalına doğrudan yazılmaz; değişiklikler `AGENTS.md` “Değişiklik akışı”na göre PR, yeşil CI ve inceleme ile girer. Nejdet'in açık onayı olmadan hiçbir şey canlıya alınmaz; ödeme, yasal metin, nihai marka varlığı, video tarihleri ve hesap/DNS işlemleri Nejdet'e aittir.
+
+### Test önizlemesi (canlı değil)
+`KF_ONIZLEME=1` ile statik dışa aktarma yapılır, `scripts/onizleme/donustur.py` çıktıyı Claude yapıtı önizlemesine çevirir (göreli yollar; ders alanı `atolye/` altında). Önizlemede "Çalıştır" Brython ile çalışır; gerçek sitede Pyodide (CPython) kullanılır.
