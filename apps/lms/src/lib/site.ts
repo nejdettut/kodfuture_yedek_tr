@@ -1,2 +1,2 @@
-// Canlı adresler yalnızca ortam değişkeniyle verilir (TALIMAT §4).
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim() || null;
+// Adresler @kodfuture/content içindeki SITE nesnesinden gelir (Nejdet, 30.11.2026).
+export { SITE } from "@kodfuture/content";

@@ -1,0 +1,763 @@
+[
+ {
+  "slug": "modul-1-giris",
+  "bolum": 0,
+  "title": "Modül 1 Giriş: Python'a Giriş ve Temeller",
+  "goal": "Modül 1'in hedeflerini ve 7 bölümlük yol haritasını tanıyacak, Colab defterini hazırlayacaksın.",
+  "youtubeVideoId": "",
+  "videoYayin": "2026-12-02T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_01_Python_Giris_ve_Temeller.ipynb",
+    "title": "Modül 1 defteri",
+    "note": "Bu ve sonraki ücretsiz derslerin tüm alıştırmaları bu Jupyter defterinde. İndir, Colab'a ya da Jupyter'e yükle; kod hücrelerini videoyla birlikte doldur."
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Süre:** 14 ders saati\n\n**Bu modülün sonunda şunları yapabileceksin:**\n\n* Bir programın nasıl çalıştığını **girdi → işlem → çıktı** mantığıyla açıklamak\n* Bir problemi **algoritma** ve **akış diyagramı** ile adım adım planlamak\n* **Google Colab**'da kod yazıp çalıştırmak ve hata mesajlarını okumak\n* **Değişken** oluşturmak, veri tiplerini tanımak ve dönüştürmek\n* Kullanıcıdan veri almak (`input`) ve sonucu düzgün biçimde yazdırmak (**f-string**)\n* Aritmetik, atama, karşılaştırma ve mantıksal **operatörleri** kullanmak\n\n| Bölüm | Konu |\n|---|---|\n| 1 | Programlama, Python ve Çalışma Ortamı |\n| 2 | Algoritma ve Akış Diyagramı |\n| 3 | İlk Kodlar: print(), Yorum Satırları ve Hata Okuma |\n| 4 | Değişkenler ve Veri Tipleri |\n| 5 | input() ve f-string ile Çıktı Biçimlendirme |\n| 6 | Operatörler |\n| 7 | Modül 1 Uygulamaları ve Ödev 1 |\n\nBaşlamadan önce **Modül 1 defterini** indir ve Colab'a yükle; her bölümde kod hücrelerini videoyla birlikte dolduracağız."
+   }
+  ]
+ },
+ {
+  "slug": "merhaba-python",
+  "bolum": 1,
+  "title": "Bölüm 1 · Programlama, Python ve Çalışma Ortamı",
+  "goal": "Bir programın nasıl çalıştığını, programlama dilinin ne işe yaradığını ve neden Python öğrendiğimizi anlayacaksın.",
+  "youtubeVideoId": "",
+  "videoYayin": "2026-12-03T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_01_Python_Giris_ve_Temeller.ipynb",
+    "title": "Modül 1 defteri",
+    "note": "Bu ve sonraki ücretsiz derslerin tüm alıştırmaları bu Jupyter defterinde. İndir, Colab'a ya da Jupyter'e yükle; kod hücrelerini videoyla birlikte doldur."
+   },
+   {
+    "type": "text",
+    "text": "Bilgisayar çok hızlıdır ama **kendi başına düşünemez**. Ne yapacağını ona adım adım biz söyleriz. Her program üç adımdan oluşur: **girdi → işlem → çıktı**."
+   },
+   {
+    "type": "text",
+    "text": "Hesap makinesinde `25 + 17` yazarsın (girdi), makine toplar (işlem), ekranda `42` görünür (çıktı). ATM'de kart ve şifre girdi, şifre kontrolü işlem, para ve fiş çıktıdır. Navigasyonda adres girdi, en kısa yolun hesaplanması işlem, rota çıktıdır."
+   },
+   {
+    "type": "tip",
+    "title": "Programlama dili = tarif",
+    "text": "Bilgisayar yalnızca 0 ve 1'leri anlar. Programlama dili, bizim yazdığımızı bilgisayarın anlayacağı hâle getiren ortak dildir. Yemek tarifi gibi: tarif ne kadar net yazılırsa yemek o kadar doğru çıkar."
+   },
+   {
+    "type": "text",
+    "text": "Python **yorumlanan** bir dildir: yorumlayıcı kodu satır satır okur ve hemen çalıştırır, bir konferanstaki simultane tercüman gibi. Hatalı bir satıra gelince orada durur ve sana bir mesaj verir."
+   },
+   {
+    "type": "text",
+    "text": "Python 1991'de Guido van Rossum tarafından geliştirildi. Okunuşu neredeyse İngilizce bir cümle gibidir, az kodla çok iş yapar. Yapay zekâ, veri analizi, web, otomasyon ve bilimsel çalışmalarda yaygın olarak kullanılır."
+   },
+   {
+    "type": "code",
+    "code": "print(\"Merhaba Python!\")",
+    "note": "İlk satırın! Çalıştır'a bas, sonra tırnak içindeki yazıyı değiştirip tekrar dene."
+   },
+   {
+    "type": "code",
+    "code": "import this",
+    "note": "Python'un kendi felsefesi. \"Basit olan karmaşık olandan iyidir\" gibi ilkeleri bu kurs boyunca biz de izleyeceğiz."
+   },
+   {
+    "type": "exercise",
+    "prompt": "Telefonundaki bir uygulamayı seç (ör. hava durumu). Girdisini, işlemini ve çıktısını yorum satırı olarak yaz, sonra uygulamanın adını ekrana yazdır.",
+    "starter": "# Girdi: \n# İşlem: \n# Çıktı: \n",
+    "hint": "Hava durumu: konum (girdi) → verinin sunucudan alınıp işlenmesi (işlem) → sıcaklık ve ikon (çıktı). Sonra print(\"Hava durumu\")"
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "Hesap makinesinde ekranda 42 yazması hangi adımdır?",
+      "options": [
+       "Girdi",
+       "İşlem",
+       "Çıktı"
+      ],
+      "answer": 2,
+      "explanation": "Sonucun gösterilmesi çıktıdır."
+     },
+     {
+      "question": "Kodu satır satır okuyup çalıştıran nedir?",
+      "options": [
+       "Editör",
+       "Yorumlayıcı",
+       "Klavye"
+      ],
+      "answer": 1,
+      "explanation": "Python yorumlayıcısı kodu satır satır okur ve hemen çalıştırır."
+     },
+     {
+      "question": "Python hangi yıl geliştirildi?",
+      "options": [
+       "1991",
+       "2005",
+       "2015"
+      ],
+      "answer": 0,
+      "explanation": "Python 1991'de Guido van Rossum tarafından geliştirildi."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "algoritma",
+  "bolum": 2,
+  "title": "Bölüm 2 · Algoritma ve Akış Diyagramı",
+  "goal": "Bir problemi sıralı ve net adımlarla (algoritma) yazacak, akış diyagramını tanıyacak ve ilk algoritmanı koda çevireceksin.",
+  "youtubeVideoId": "",
+  "videoYayin": "2026-12-04T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "**Algoritma**, bir problemi çözmek için izlenen sıralı ve net adımlardır. İyi bir algoritma **net**, **sıralı** ve **sonlu** olmalı ve bir **sonuç** üretmelidir."
+   },
+   {
+    "type": "heading",
+    "text": "Çay demleme algoritması"
+   },
+   {
+    "type": "text",
+    "text": "1) Başla 2) Çaydanlığın altına su koy 3) Ocağı yak 4) Su kaynayana kadar bekle 5) Demliğe çay koy 6) Kaynayan suyu demliğe dök 7) 15 dakika demlenmeye bırak 8) Bitir."
+   },
+   {
+    "type": "tip",
+    "title": "Düşün",
+    "text": "5. ve 6. adımın yerini değiştirirsek ne olur? \"Su kaynayana kadar bekle\" adımını silersek? Bilgisayar adımları **harfiyen** uygular; atladığın adımı tahmin etmez."
+   },
+   {
+    "type": "text",
+    "text": "ATM algoritmasında iki yeni şey var: **karar** (\"Şifre doğru mu?\") ve **tekrar** (\"Yanlışsa şifreyi tekrar sor\"). Bunları kurda `if` ve `while` ile yazacağız."
+   },
+   {
+    "type": "heading",
+    "text": "Akış diyagramı"
+   },
+   {
+    "type": "text",
+    "text": "Algoritmanın şekillerle gösterilmiş hâline **akış diyagramı** denir. Oval: başla/bitir. Paralelkenar: girdi/çıktı. Dikdörtgen: işlem. Eşkenar dörtgen: karar (evet/hayır). Ok: akış yönü."
+   },
+   {
+    "type": "heading",
+    "text": "Algoritmadan koda"
+   },
+   {
+    "type": "code",
+    "code": "# BAŞLA\na = 25                  # Girdi\nb = 17                  # Girdi\ntoplam = a + b          # İşlem\nprint(toplam)           # Çıktı\n# BİTİR",
+    "note": "Her satırı şimdi anlaman gerekmiyor. Algoritmadaki her adımın bir satıra dönüştüğüne dikkat et."
+   },
+   {
+    "type": "exercise",
+    "prompt": "Kargo ücreti algoritmasını yorum satırlarıyla yaz: sipariş tutarı 500 TL ve üzerindeyse kargo ücretsiz, değilse 60 TL kargo eklenir.",
+    "starter": "# 1) Başla\n# 2) \n",
+    "hint": "Başla → tutarı al → tutar >= 500 mü? → Evet: kargo = 0 / Hayır: kargo = 60 → toplam = tutar + kargo → toplamı yaz → Bitir"
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "Akış diyagramında karar hangi şekille gösterilir?",
+      "options": [
+       "Oval",
+       "Dikdörtgen",
+       "Eşkenar dörtgen"
+      ],
+      "answer": 2,
+      "explanation": "Karar (evet/hayır) eşkenar dörtgenle gösterilir; ondan en az iki ok çıkar."
+     },
+     {
+      "question": "Hangisi iyi bir algoritmanın özelliği değildir?",
+      "options": [
+       "Sıralı olması",
+       "Sonsuz olması",
+       "Net olması"
+      ],
+      "answer": 1,
+      "explanation": "Algoritma sonlu olmalı, bir noktada bitmelidir."
+     },
+     {
+      "question": "Akış diyagramı nedir?",
+      "options": [
+       "Algoritmanın şekillerle gösterilmesi",
+       "Bir programlama dili",
+       "Hata mesajı"
+      ],
+      "answer": 0,
+      "explanation": "Aynı adımların standart şekillerle çizimidir."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ilk-kod",
+  "bolum": 3,
+  "title": "Bölüm 3 · İlk Kodlar: print(), Yorum Satırları ve Hata Okuma",
+  "goal": "print() ile metin ve sayı yazdıracak, sep, end, \\n ve \\t kullanacak, kodunu yorum satırlarıyla açıklayacaksın.",
+  "youtubeVideoId": "",
+  "videoYayin": "2026-12-08T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "`print()` parantez içine yazılan bilgiyi **ekrana yazdırır**. Metinler tırnak içinde yazılır; sayılar tırnaksız yazılır ve Python onları **hesaplar**."
+   },
+   {
+    "type": "code",
+    "code": "print(\"Merhaba Dünya!\")\nprint(2026)\nprint(10 + 5)\nprint(\"10 + 5\")    # Tırnak içinde olduğu için hesaplanmaz"
+   },
+   {
+    "type": "text",
+    "text": "Virgülle ayrılan bilgiler aralarına boşluk konarak yazdırılır. `sep` değerlerin **arasına**, `end` satırın **sonuna** ne konacağını belirler."
+   },
+   {
+    "type": "code",
+    "code": "print(\"Adım:\", \"Elif\")\nprint(15, 11, 2026, sep=\"/\")\nprint(\"Yükleniyor\", end=\"\")\nprint(\".\", end=\"\")\nprint(\".\")\nprint(\"Tamamlandı!\")"
+   },
+   {
+    "type": "text",
+    "text": "`\\n` alt satıra geçer, `\\t` sekme boşluğu bırakır. Üç tırnak (`\"\"\"`) ile birden çok satırı tek seferde yazdırabilirsin."
+   },
+   {
+    "type": "code",
+    "code": "print(\"Ürün\\tAdet\\tFiyat\")\nprint(\"Ekmek\\t2\\t20 TL\")\nprint(\"\"\"\n====== KAFE PYTHON ======\n1. Çay ........ 20 TL\n2. Kahve ...... 60 TL\n3. Limonata ... 50 TL\n=========================\n\"\"\")"
+   },
+   {
+    "type": "tip",
+    "title": "Yorum satırı",
+    "text": "`#` işaretinden sonrasını Python çalıştırmaz. Yorumlar kodu okuyan **insanlar** içindir. İyi yorum \"neden\"i anlatır: `stok = stok - 1  # satış yapıldı, stoktan düş`."
+   },
+   {
+    "type": "code",
+    "code": "# Bu program bir mağazanın açılış mesajını yazdırır\nprint(\"Hoş geldiniz!\")   # Satır sonuna da yorum yazılabilir\n# print(\"Bu satır çalışmaz\")"
+   },
+   {
+    "type": "exercise",
+    "prompt": "Kendini 3 satırda tanıt (ad, şehir, Python'u neden öğrendiğin). Sonra `sep` ile `08:30:00` yazdır ve `end` ile aynı satıra \"Alarm kuruldu ✅\" ekle.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "print(\"08\", \"30\", \"00\", sep=\":\", end=\" \")\nprint(\"Alarm kuruldu ✅\")"
+   },
+   {
+    "type": "tip",
+    "title": "Defterin hazır",
+    "text": "Bu dersin alıştırmaları 1. derste indirdiğin **Modül 1 defterinde**. Colab'da açmak için: colab.research.google.com → Dosya → Not defteri yükle."
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "print(\"10 + 5\") ekrana ne yazar?",
+      "options": [
+       "15",
+       "10 + 5",
+       "Hata verir"
+      ],
+      "answer": 1,
+      "explanation": "Tırnak içinde olduğu için metin olarak yazar."
+     },
+     {
+      "question": "sep ne işe yarar?",
+      "options": [
+       "Satırın sonuna ekler",
+       "Değerlerin arasına konacak karakteri belirler",
+       "Satırı siler"
+      ],
+      "answer": 1,
+      "explanation": "sep araya, end sona eklenecek karakteri belirler."
+     },
+     {
+      "question": "# ile başlayan satıra ne olur?",
+      "options": [
+       "Çalıştırılmaz",
+       "İki kez çalışır",
+       "Hata verir"
+      ],
+      "answer": 0,
+      "explanation": "Yorum satırları atlanır."
+     }
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "Hatadan Korkma: Hata Mesajını Oku"
+   },
+   {
+    "type": "text",
+    "text": "Programcılar **sürekli** hata alır. İyi programcıyı ayıran, hatayı hızlı okuyup çözebilmesidir. Hata mesajı düşman değil, **yol gösterici**dir."
+   },
+   {
+    "type": "tip",
+    "title": "3 soruluk okuma yöntemi",
+    "text": "Mesajı **en alt satırdan** oku: 1) Hatanın türü ne? 2) Hangi satırda? 3) Ne demek istiyor?"
+   },
+   {
+    "type": "text",
+    "text": "`SyntaxError`: yazım kuralı hatası (eksik tırnak, parantez). `NameError`: tanımsız isim (yanlış yazılmış komut). `TypeError`: uyumsuz türler (metin + sayı). `IndentationError`: satır başında gereksiz boşluk."
+   },
+   {
+    "type": "code",
+    "code": "pirnt(\"Merhaba\")",
+    "note": "Bilerek hata verdiriyoruz. Mesajın en alt satırını oku: hangi hata türü?"
+   },
+   {
+    "type": "code",
+    "code": "print(\"Merhaba)",
+    "note": "Kapanış tırnağı eksik."
+   },
+   {
+    "type": "code",
+    "code": "print(\"Yaşım: \" + 25)",
+    "note": "Metinle sayı + ile birleşmez. Çözümünü bir sonraki derste göreceğiz."
+   },
+   {
+    "type": "exercise",
+    "prompt": "Hata avı: aşağıdaki kodda 3 hata var. Çalıştır, mesajları okuyarak tek tek düzelt.",
+    "starter": "print(\"Market Fişi)\nPrint(\"Ekmek: 20 TL\")\nprint(\"Toplam: \" 20 + \" TL\")\n",
+    "hint": "Eksik tırnak (SyntaxError), büyük harfli Print (NameError), son satır: print(\"Toplam:\", 20, \"TL\")"
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "pirnt(\"Merhaba\") hangi hatayı verir?",
+      "options": [
+       "SyntaxError",
+       "NameError",
+       "TypeError"
+      ],
+      "answer": 1,
+      "explanation": "pirnt adında bir şey tanımlı değil."
+     },
+     {
+      "question": "Eksik tırnak hangi hatayı verir?",
+      "options": [
+       "SyntaxError",
+       "NameError",
+       "IndentationError"
+      ],
+      "answer": 0,
+      "explanation": "Yazım kuralı bozulduğu için SyntaxError."
+     },
+     {
+      "question": "Hata mesajını okumaya nereden başlarız?",
+      "options": [
+       "En üst satırdan",
+       "En alt satırdan",
+       "Ortadan"
+      ],
+      "answer": 1,
+      "explanation": "En altta hatanın türü ve açıklaması yazar."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "degiskenler",
+  "bolum": 4,
+  "title": "Bölüm 4 · Değişkenler ve Veri Tipleri",
+  "goal": "Değişken oluşturacak, dört temel veri tipini tanıyacak ve int(), float(), str() ile tür dönüşümü yapacaksın.",
+  "youtubeVideoId": "",
+  "videoYayin": "2026-12-11T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "Değişken, bir bilgiyi saklamak için kullandığımız **etiketli bir kutudur**. Taşınırken kolilere \"Mutfak\" yazarsın; koliyi açmadan içinde ne olduğunu bilirsin."
+   },
+   {
+    "type": "code",
+    "code": "urun = \"Kulaklık\"\nfiyat = 1250\nadet = 2\nprint(\"Ürün:\", urun)\nprint(\"Toplam:\", fiyat * adet, \"TL\")",
+    "note": "Buradaki = 'eşittir' değil: 'sağdaki değeri al, soldaki kutuya koy' demek."
+   },
+   {
+    "type": "tip",
+    "title": "İsim kuralları",
+    "text": "Harf veya `_` ile başlar, boşluk ve özel karakter içermez, `if`, `for` gibi Python kelimeleri olamaz. Büyük-küçük harf duyarlıdır. Anlamlı isim ver: `aylik_kira`, `kargo_ucreti`."
+   },
+   {
+    "type": "code",
+    "code": "sarj = 100\nprint(\"Sabah:\", sarj)\nsarj = sarj - 30\nprint(\"Akşam:\", sarj)\n\nbardak1 = \"çay\"\nbardak2 = \"su\"\nbardak1, bardak2 = bardak2, bardak1\nprint(bardak1, bardak2)",
+    "note": "Yeni değer verince eski değer silinir. Python iki kutunun içini tek satırda değiştirebilir."
+   },
+   {
+    "type": "text",
+    "text": "Her değerin bir **tipi** vardır: `int` (tam sayı: yaş, adet), `float` (ondalıklı: fiyat, kilo), `str` (metin: isim, telefon), `bool` (True/False: üye mi?). Tipi `type()` ile öğrenirsin."
+   },
+   {
+    "type": "code",
+    "code": "telefon = \"05551234567\"\nprint(type(telefon))\nprint(type(849.90))\n\nyas = 25\nprint(\"Yaşım: \" + str(yas))   # Önceki dersteki hatanın çözümü\nprint(int(\"250\") + 50)\nprint(int(9.99), round(9.99))"
+   },
+   {
+    "type": "tip",
+    "title": "Telefon numarası neden metin?",
+    "text": "Üzerinde matematik yapmayacağın sayılar (telefon, TC kimlik no, posta kodu, plaka) **metin** olarak saklanır; yoksa baştaki sıfır kaybolur."
+   },
+   {
+    "type": "exercise",
+    "prompt": "Kimlik kartı: ad (str), doğum yılı (int), boy (float) ve ehliyet_var_mi (bool) değişkenleri oluştur, her birini tipiyle birlikte yazdır.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "print(ad, type(ad)) gibi her değişken için bir satır."
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "Telefon numarası hangi tipte saklanmalı?",
+      "options": [
+       "int",
+       "float",
+       "str"
+      ],
+      "answer": 2,
+      "explanation": "Matematik yapılmaz, baştaki sıfır korunmalı."
+     },
+     {
+      "question": "int(4.9) ne verir?",
+      "options": [
+       "5",
+       "4",
+       "4.9"
+      ],
+      "answer": 1,
+      "explanation": "Ondalık kısım yuvarlanmaz, atılır. Yuvarlamak için round()."
+     },
+     {
+      "question": "musteri adi = \"Ali\" neden hata verir?",
+      "options": [
+       "Adda boşluk var",
+       "Ali kısa",
+       "Tırnak yanlış"
+      ],
+      "answer": 0,
+      "explanation": "Değişken adında boşluk olamaz: musteri_adi."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "kullaniciyla-konus",
+  "bolum": 5,
+  "title": "Bölüm 5 · input() ve f-string ile Çıktı Biçimlendirme",
+  "goal": "input() ile kullanıcıdan bilgi alacak, sayıya dönüştürecek ve sonucu f-string ile düzgün biçimde yazdıracaksın.",
+  "youtubeVideoId": "",
+  "videoYayin": "2026-12-15T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "`input()` programı durdurur, kullanıcının yazıp Enter'a basmasını bekler ve yazılanı **metin** olarak geri verir. Çalıştırınca açılan kutuya cevabını yaz."
+   },
+   {
+    "type": "code",
+    "code": "ad = input(\"Adınız nedir? \")\nprint(\"Hoş geldin,\", ad)"
+   },
+   {
+    "type": "code",
+    "code": "sayi1 = input(\"Birinci sayı: \")\nsayi2 = input(\"İkinci sayı: \")\nprint(\"Toplam:\", sayi1 + sayi2)",
+    "note": "İki kez 50 yaz. Sonuç 100 değil 5050! İki metin yan yana eklendi."
+   },
+   {
+    "type": "code",
+    "code": "sayi1 = int(input(\"Birinci sayı: \"))\nsayi2 = int(input(\"İkinci sayı: \"))\nprint(\"Toplam:\", sayi1 + sayi2)",
+    "note": "int() ile sayıya çevirince doğru toplar."
+   },
+   {
+    "type": "heading",
+    "text": "f-string ile düzgün çıktı"
+   },
+   {
+    "type": "text",
+    "text": "Metnin önüne `f` koyup değişkenleri `{ }` içine yazarız. `:.2f` virgülden sonra 2 basamak, `:,` binlik ayıracı, `:.1%` yüzde gösterir."
+   },
+   {
+    "type": "code",
+    "code": "mesafe = float(input(\"Gidilecek mesafe (km): \"))\ntuketim = float(input(\"Araç 100 km'de kaç litre yakıyor? \"))\nlitre_fiyati = float(input(\"Yakıtın litre fiyatı (TL): \"))\n\nharcanan_litre = mesafe * tuketim / 100\nmasraf = harcanan_litre * litre_fiyati\n\nprint(\"-\" * 30)\nprint(f\"Harcanacak yakıt: {harcanan_litre:.2f} L\")\nprint(f\"Yol masrafı     : {masraf:,.2f} TL\")\nprint(\"-\" * 30)",
+    "note": "Yakıt masrafı hesaplayıcı: gerçek hayattan ilk programın."
+   },
+   {
+    "type": "exercise",
+    "prompt": "Hesabı bölüşme: hesap tutarını, kişi sayısını ve bahşiş yüzdesini al. Kişi başı ödenecek tutarı 2 ondalık basamakla yazdır.",
+    "starter": "hesap = float(input(\"Hesap tutarı (TL): \"))\n",
+    "hint": "toplam = hesap + hesap * bahsis_yuzde / 100 → kisi_basi = toplam / kisi → print(f\"Kişi başı: {kisi_basi:,.2f} TL\")"
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "input() hangi tipte veri döndürür?",
+      "options": [
+       "int",
+       "str",
+       "float"
+      ],
+      "answer": 1,
+      "explanation": "Kullanıcı ne yazarsa yazsın metin döner."
+     },
+     {
+      "question": "İki kez 50 girilince neden 5050 çıkar?",
+      "options": [
+       "Python yanlış toplar",
+       "İki metin yan yana eklenir",
+       "50 çok büyük"
+      ],
+      "answer": 1,
+      "explanation": "Metinler + ile birleşir; önce int() ile çevir."
+     },
+     {
+      "question": ":.2f ne yapar?",
+      "options": [
+       "Virgülden sonra 2 basamak gösterir",
+       "Sayıyı 2 ile çarpar",
+       "2 satır atlar"
+      ],
+      "answer": 0,
+      "explanation": "f-string biçimlendirmesi: 2 ondalık basamak."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "operatorler",
+  "bolum": 6,
+  "title": "Bölüm 6 · Operatörler",
+  "goal": "Bu derste: Aritmetik Operatörler, İşlem Önceliği, Atama Operatörleri.",
+  "youtubeVideoId": "",
+  "videoYayin": "2026-12-18T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_01_Python_Giris_ve_Temeller.ipynb",
+    "title": "Modül 1 defteri",
+    "note": "Bu ve sonraki ücretsiz derslerin tüm alıştırmaları bu Jupyter defterinde. İndir, Colab'a ya da Jupyter'e yükle; kod hücrelerini videoyla birlikte doldur."
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Süre:** 14 ders saati\n\n**Bu modülün sonunda şunları yapabileceksiniz:**\n\n* Bir programın nasıl çalıştığını **girdi → işlem → çıktı** mantığıyla açıklamak\n* Bir problemi **algoritma** ve **akış diyagramı** ile adım adım planlamak\n* Google Colab'da kod yazıp çalıştırmak ve **hata mesajlarını okumak**\n* Değişken oluşturmak, **veri tiplerini** tanımak ve dönüştürmek\n* Kullanıcıdan veri almak (`input`) ve sonucu düzgün biçimde yazdırmak (`f-string`)\n* Aritmetik, atama, karşılaştırma ve mantıksal **operatörleri** kullanmak\n\n| Bölüm | Konu | Ders |\n|---|---|---|\n| 1 | Programlama, Python ve Çalışma Ortamı | 2 |\n| 2 | Algoritma ve Akış Diyagramı | 2 |\n| 3 | İlk Kodlar: print(), Yorum Satırları ve Hata Okuma | 2 |\n| 4 | Değişkenler ve Veri Tipleri | 3 |\n| 5 | input() ve f-string ile Çıktı Biçimlendirme | 2 |\n| 6 | Operatörler | 2 |\n| 7 | Modül 1 Uygulamaları ve Ödev 1 | 1 |"
+   },
+   {
+    "type": "heading",
+    "text": "Aritmetik Operatörler"
+   },
+   {
+    "type": "markdown",
+    "markdown": "| Operatör | İşlem | Örnek | Sonuç |\n|---|---|---|---|\n| `+` | Toplama | `7 + 2` | `9` |\n| `-` | Çıkarma | `7 - 2` | `5` |\n| `*` | Çarpma | `7 * 2` | `14` |\n| `/` | Bölme (her zaman float) | `7 / 2` | `3.5` |\n| `//` | Tam bölme (bölüm) | `7 // 2` | `3` |\n| `%` | Mod (kalan) | `7 % 2` | `1` |\n| `**` | Üs alma | `7 ** 2` | `49` |"
+   },
+   {
+    "type": "code",
+    "code": "a = 17\nb = 5\nprint(\"Toplama   :\", a + b)\nprint(\"Çıkarma   :\", a - b)\nprint(\"Çarpma    :\", a * b)\nprint(\"Bölme     :\", a / b)\nprint(\"Tam bölme :\", a // b)\nprint(\"Kalan     :\", a % b)\nprint(\"Üs        :\", a ** 2)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 📦 **Günlük Hayattan: Koli Hesabı (`//` ve `%`)**\n\nBir depoda 230 ürün var, her koliye 12 ürün sığıyor. Kaç koli dolar, kaç ürün dışarıda kalır?"
+   },
+   {
+    "type": "code",
+    "code": "urun_sayisi = 230\nkoli_kapasitesi = 12\n\ndolu_koli = urun_sayisi // koli_kapasitesi\nartan_urun = urun_sayisi % koli_kapasitesi\n\nprint(f\"{dolu_koli} koli dolar, {artan_urun} ürün açıkta kalır.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### ⏱️ **Günlük Hayattan: Dakikayı Saate Çevirme**"
+   },
+   {
+    "type": "code",
+    "code": "film_suresi = 158   # dakika\nsaat = film_suresi // 60\ndakika = film_suresi % 60\nprint(f\"Film {saat} saat {dakika} dakika sürüyor.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 🔢 **Tek mi, Çift mi?**\n\nBir sayının 2'ye bölümünden kalan `0` ise çifttir. Bu kontrolü Modül 2'de `if` ile çok kullanacağız."
+   },
+   {
+    "type": "code",
+    "code": "print(14 % 2)   # 0 -> çift\nprint(15 % 2)   # 1 -> tek"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 💰 **Günlük Hayattan: Birikim ve Faiz (`**`)**\n\nBankaya yatırılan 100.000 TL, yıllık %40 faizle 3 yıl sonunda ne olur?\n\n`gelecek_deger = ana_para * (1 + faiz) ** yil`"
+   },
+   {
+    "type": "code",
+    "code": "ana_para = 100000\nfaiz = 0.40\nyil = 3\ngelecek_deger = ana_para * (1 + faiz) ** yil\nprint(f\"{yil} yıl sonra: {gelecek_deger:,.2f} TL\")"
+   },
+   {
+    "type": "heading",
+    "text": "İşlem Önceliği"
+   },
+   {
+    "type": "markdown",
+    "markdown": "Python matematikteki sırayı izler: **Parantez → Üs → Çarpma/Bölme → Toplama/Çıkarma**"
+   },
+   {
+    "type": "code",
+    "code": "print(2 + 3 * 4)       # önce çarpma\nprint((2 + 3) * 4)     # önce parantez\n\n# Günlük hayattan: 3 dersin ortalaması\nnot1, not2, not3 = 70, 85, 90\nyanlis_ortalama = not1 + not2 + not3 / 3\ndogru_ortalama = (not1 + not2 + not3) / 3\nprint(f\"Yanlış: {yanlis_ortalama:.2f}  Doğru: {dogru_ortalama:.2f}\")"
+   },
+   {
+    "type": "heading",
+    "text": "Atama Operatörleri"
+   },
+   {
+    "type": "markdown",
+    "markdown": "| Operatör | Uzun yazımı | Anlamı |\n|---|---|---|\n| `x += 5` | `x = x + 5` | 5 artır |\n| `x -= 5` | `x = x - 5` | 5 azalt |\n| `x *= 2` | `x = x * 2` | 2 ile çarp |\n| `x /= 2` | `x = x / 2` | 2'ye böl |\n| `x //= 2` | `x = x // 2` | tam böl |\n| `x %= 2` | `x = x % 2` | kalanı al |"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Banka hesabı hareketleri\nbakiye = 5000\nbakiye += 15000      # maaş yattı\nprint(\"Maaş sonrası :\", bakiye)\nbakiye -= 8500       # kira ödendi\nprint(\"Kira sonrası :\", bakiye)\nbakiye -= 2300       # market\nprint(\"Market sonrası:\", bakiye)"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Adım sayar\nadim = 0\nadim += 2500   # sabah\nadim += 4000   # öğle yürüyüşü\nadim += 3800   # akşam\nprint(f\"Bugün toplam {adim:,} adım attınız.\")"
+   },
+   {
+    "type": "heading",
+    "text": "Karşılaştırma Operatörleri"
+   },
+   {
+    "type": "markdown",
+    "markdown": "Karşılaştırmanın sonucu her zaman `True` ya da `False` olur.\n\n| Operatör | Anlamı | Örnek | Sonuç |\n|---|---|---|---|\n| `==` | Eşit mi? | `5 == 5` | `True` |\n| `!=` | Eşit değil mi? | `5 != 3` | `True` |\n| `>` | Büyük mü? | `5 > 3` | `True` |\n| `<` | Küçük mü? | `5 < 3` | `False` |\n| `>=` | Büyük veya eşit mi? | `5 >= 5` | `True` |\n| `<=` | Küçük veya eşit mi? | `4 <= 3` | `False` |\n\n> ⚠️ `=` atama yapar, `==` karşılaştırır. Bu ikisini karıştırmak en sık yapılan hatalardan biridir."
+   },
+   {
+    "type": "code",
+    "code": "sepet_tutari = 640\nprint(\"Ücretsiz kargo var mı?\", sepet_tutari >= 500)\n\nyas = 17\nprint(\"Ehliyet alabilir mi?\", yas >= 18)\n\ndogru_sifre = \"1234\"\ngirilen_sifre = \"1243\"\nprint(\"Şifre doğru mu?\", girilen_sifre == dogru_sifre)"
+   },
+   {
+    "type": "code",
+    "code": "# Metinler de karşılaştırılabilir (büyük-küçük harf duyarlıdır)\nprint(\"ankara\" == \"Ankara\")\nprint(\"elma\" < \"armut\")    # alfabetik sıralama"
+   },
+   {
+    "type": "heading",
+    "text": "Mantıksal Operatörler"
+   },
+   {
+    "type": "markdown",
+    "markdown": "Birden fazla koşulu birleştirmek için kullanılır.\n\n| Operatör | Anlamı | Ne zaman True? |\n|---|---|---|\n| `and` | ve | **İki koşul da** doğruysa |\n| `or` | veya | **En az biri** doğruysa |\n| `not` | değil | Sonucu **tersine** çevirir |\n\n### **Doğruluk Tablosu**\n\n| A | B | A and B | A or B |\n|---|---|---|---|\n| True | True | True | True |\n| True | False | False | True |\n| False | True | False | True |\n| False | False | False | False |\n\n### 🚗 **Günlük Hayattan: `and` — Araç Kiralama**\n\nAraç kiralayabilmek için **hem** 21 yaşından büyük olmak **hem de** en az 2 yıllık ehliyet gerekiyor."
+   },
+   {
+    "type": "code",
+    "code": "yas = 24\nehliyet_yili = 1\nprint(\"Araç kiralayabilir mi?\", yas >= 21 and ehliyet_yili >= 2)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 🎟️ **Günlük Hayattan: `or` — Müze İndirimi**\n\nÖğrenciler **veya** 65 yaş üstü kişiler indirimli girer."
+   },
+   {
+    "type": "code",
+    "code": "ogrenci_mi = False\nyas = 67\nprint(\"İndirimli giriş:\", ogrenci_mi or yas >= 65)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 🌧️ **Günlük Hayattan: `not`**"
+   },
+   {
+    "type": "code",
+    "code": "yagmur_yagiyor = True\nprint(\"Şemsiye gerekmez mi?\", not yagmur_yagiyor)\n\n# Birleşik örnek: Hafta sonu ve yağmur yoksa pikniğe gidilir\nhafta_sonu = True\nprint(\"Pikniğe gidilir mi?\", hafta_sonu and not yagmur_yagiyor)"
+   },
+   {
+    "type": "heading",
+    "text": "Pekiştirme Çalışmaları"
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 1 — Taksit hesabı:** 18.750 TL'lik bir telefon 9 taksitle alınıyor. Aylık taksiti 2 basamakla yazdırın. Taksitler tam sayı olsaydı (`//`) ilk 8 taksit kaç TL olur, son taksite kaç TL eklenir?",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "fiyat = 18750\ntaksit = 9\nprint(f\"Aylık taksit: {fiyat / taksit:,.2f} TL\")\n\ntam_taksit = fiyat // taksit\nkalan = fiyat % taksit\nprint(f\"İlk {taksit - 1} taksit: {tam_taksit} TL, son taksit: {tam_taksit + kalan} TL\")"
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 2 — Saniye çevirici:** Kullanıcının girdiği saniyeyi `saat:dakika:saniye` biçiminde yazdırın (ör. `3725` → `1 saat 2 dakika 5 saniye`).",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "toplam_saniye = int(input(\"Saniye: \"))\nsaat = toplam_saniye // 3600\ndakika = (toplam_saniye % 3600) // 60\nsaniye = toplam_saniye % 60\nprint(f\"{saat} saat {dakika} dakika {saniye} saniye\")"
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 3 — Burs şartı:** Bir burs için not ortalaması **70 ve üzeri** olmalı **ve** aile geliri **30.000 TL'nin altında** olmalı; **ya da** öğrenci **şehit/gazi yakını** olmalı. Değişkenleri kendiniz belirleyip bursu alıp alamayacağını `True/False` olarak yazdırın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "ortalama = 76\naile_geliri = 34000\nsehit_gazi_yakini = False\n\nburs_alir = (ortalama >= 70 and aile_geliri < 30000) or sehit_gazi_yakini\nprint(\"Burs alabilir mi?\", burs_alir)"
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 4 — Tahmin et, sonra çalıştır:**",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "print(10 // 3, 10 % 3, 10 / 3)\nprint(2 ** 3 ** 2)\nprint(5 > 3 and 2 > 4)\nprint(5 > 3 or 2 > 4)\nprint(not (5 == 5))\nx = 10\nx += 5\nx *= 2\nprint(x)"
+   },
+   {
+    "type": "heading",
+    "text": "Bölüm Soruları"
+   },
+   {
+    "type": "markdown",
+    "markdown": "1. `/` ile `//` operatörleri arasındaki fark nedir?\n2. Bir sayının 5'e tam bölünüp bölünmediğini hangi operatörle kontrol edersiniz?\n3. `=` ile `==` arasındaki fark nedir?\n4. `and` ile `or` arasındaki farkı bir günlük hayat örneğiyle açıklayın.\n5. `(ortalama >= 70 and gelir < 30000) or sehit_gazi_yakini` ifadesinde parantezi kaldırırsak sonuç değişir mi? Neden?"
+   },
+   {
+    "type": "reveal",
+    "title": "Cevapları göster",
+    "markdown": "1. `/` her zaman ondalıklı sonuç verir; `//` bölümün tam kısmını verir.\n2. `%` : `sayi % 5 == 0` ise tam bölünür.\n3. `=` değişkene değer atar; `==` iki değeri karşılaştırır ve True/False döndürür.\n4. Serbest: \"Kahve VE kek alırsan indirim\" (ikisi de şart) / \"Kahve VEYA çay alırsan bardak hediye\" (biri yeterli).\n5. Bu örnekte değişmez çünkü `and` önceliği `or`'dan yüksektir. Ancak okunabilirlik için parantez kullanmak iyi bir alışkanlıktır.\n\nPekiştirme 4 çıktıları: `3 1 3.3333333333333335`, `512` (üs sağdan sola: 3**2=9, 2**9), `False`, `True`, `False`, `30`"
+   }
+  ]
+ },
+ {
+  "slug": "uygulamalar-odev-1",
+  "bolum": 7,
+  "title": "Bölüm 7 · Modül 1 Uygulamaları ve Ödev 1",
+  "goal": "Bu derste: Uygulama 1 — Kafe Sipariş Fişi, Uygulama 2 — Sınav Puanı Hesaplayıcı, 📝 ÖDEV 1 — Aylık Bütçe Hesaplayıcı.",
+  "youtubeVideoId": "",
+  "videoYayin": "2026-12-22T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_01_Python_Giris_ve_Temeller.ipynb",
+    "title": "Modül 1 defteri",
+    "note": "Bu ve sonraki ücretsiz derslerin tüm alıştırmaları bu Jupyter defterinde. İndir, Colab'a ya da Jupyter'e yükle; kod hücrelerini videoyla birlikte doldur."
+   },
+   {
+    "type": "heading",
+    "text": "Uygulama 1 — Kafe Sipariş Fişi"
+   },
+   {
+    "type": "markdown",
+    "markdown": "Bir kafede müşteri kaç çay, kaç kahve ve kaç tatlı aldığını giriyor. Program:\n\n* Her ürünün ara toplamını hesaplasın (Çay 20 TL, Kahve 65 TL, Tatlı 90 TL)\n* %10 KDV eklesin\n* Düzgün hizalanmış bir fiş yazdırsın"
+   },
+   {
+    "type": "code",
+    "code": "CAY_FIYATI = 20\nKAHVE_FIYATI = 65\nTATLI_FIYATI = 90\nKDV_ORANI = 0.10\n\ncay = int(input(\"Kaç çay? \"))\nkahve = int(input(\"Kaç kahve? \"))\ntatli = int(input(\"Kaç tatlı? \"))\n\ncay_tutar = cay * CAY_FIYATI\nkahve_tutar = kahve * KAHVE_FIYATI\ntatli_tutar = tatli * TATLI_FIYATI\n\nara_toplam = cay_tutar + kahve_tutar + tatli_tutar\nkdv = ara_toplam * KDV_ORANI\ngenel_toplam = ara_toplam + kdv\n\nprint(\"=\" * 32)\nprint(f\"{'KAFE PYTHON':^32}\")\nprint(\"=\" * 32)\nprint(f\"{'Çay':<10}{cay:>5} x {CAY_FIYATI:>4}  {cay_tutar:>8.2f}\")\nprint(f\"{'Kahve':<10}{kahve:>5} x {KAHVE_FIYATI:>4}  {kahve_tutar:>8.2f}\")\nprint(f\"{'Tatlı':<10}{tatli:>5} x {TATLI_FIYATI:>4}  {tatli_tutar:>8.2f}\")\nprint(\"-\" * 32)\nprint(f\"{'Ara toplam':<22}{ara_toplam:>10.2f}\")\nprint(f\"{'KDV (%10)':<22}{kdv:>10.2f}\")\nprint(f\"{'GENEL TOPLAM':<22}{genel_toplam:>10.2f}\")\nprint(\"=\" * 32)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 **Yeni bir alışkanlık:** Program boyunca **değişmeyecek** değerleri (fiyatlar, oranlar) **BÜYÜK HARFLE** yazarız. Buna **sabit** denir. Fiyat değiştiğinde sadece en üstteki satırı değiştirmeniz yeterli olur."
+   },
+   {
+    "type": "heading",
+    "text": "Uygulama 2 — Sınav Puanı Hesaplayıcı"
+   },
+   {
+    "type": "markdown",
+    "markdown": "Bir sınavda 40 soru var. Her doğru 2,5 puan, **4 yanlış 1 doğruyu götürüyor**. Kullanıcıdan doğru ve yanlış sayısını alın; **net** sayısını, **puanı** ve **boş** soru sayısını yazdırın. Ayrıca puanın 50 ve üzeri olup olmadığını `True/False` olarak gösterin."
+   },
+   {
+    "type": "code",
+    "code": "SORU_SAYISI = 40\nSORU_PUANI = 2.5\n\ndogru = int(input(\"Doğru sayısı: \"))\nyanlis = int(input(\"Yanlış sayısı: \"))\n\nbos = SORU_SAYISI - dogru - yanlis\nnet = dogru - yanlis / 4\npuan = net * SORU_PUANI\n\nprint(f\"Boş   : {bos}\")\nprint(f\"Net   : {net:.2f}\")\nprint(f\"Puan  : {puan:.2f}\")\nprint(f\"Geçti mi? {puan >= 50}\")"
+   },
+   {
+    "type": "heading",
+    "text": "📝 ÖDEV 1 — Aylık Bütçe Hesaplayıcı"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Teslim:** Modül 2'nin ilk dersine kadar. Kendi kopyanızdaki bu hücrenin altına yazın veya ayrı bir Colab defteri olarak paylaşın.\n\n### **Senaryo**\n\nKendi aylık bütçenizi (ya da hayalî bir kişinin bütçesini) hesaplayan bir program yazın.\n\n### **İstenenler**\n\n1. Kullanıcıdan şunları `input()` ile alın:\n   * Adı\n   * Aylık net geliri\n   * Kira, faturalar, market, ulaşım ve eğlence harcamaları (5 ayrı kalem)\n2. Şunları hesaplayın:\n   * Toplam gider\n   * Kalan para (gelir − gider)\n   * Her harcamanın gelire oranı (yüzde olarak)\n   * Bu kalan para her ay biriktirilirse **1 yıl sonundaki birikim**\n3. Şunları `True/False` olarak gösterin:\n   * Bütçe açık veriyor mu? (gider > gelir)\n   * Kira, gelirin %30'undan fazla mı?\n   * Kalan para gelirin en az %20'si mi **ve** eğlence harcaması 3.000 TL'nin altında mı?\n4. Sonuçları **f-string**, **hizalama**, **binlik ayıracı** ve **2 ondalık basamak** kullanarak düzgün bir rapor şeklinde yazdırın.\n\n### **Kurallar**\n\n* Değişken isimleri anlamlı ve `snake_case` olmalı\n* Sabit değerler (ör. `%30` sınırı) büyük harfle tanımlanmalı\n* En az 3 açıklayıcı yorum satırı olmalı\n* `if` kullanmayın (henüz öğrenmedik); karşılaştırmaları `True/False` olarak yazdırın\n\n### **Örnek Çıktı**\n\n```\n========== AYLIK BÜTÇE RAPORU: ELIF ==========\nGelir                         45,000.00 TL\n----------------------------------------------\nKira               15,000.00 TL   (%33.3)\nFaturalar           3,200.00 TL   (%7.1)\nMarket              8,500.00 TL   (%18.9)\nUlaşım              2,400.00 TL   (%5.3)\nEğlence             2,000.00 TL   (%4.4)\n----------------------------------------------\nToplam gider                  31,100.00 TL\nKalan                         13,900.00 TL\n1 yıllık birikim             166,800.00 TL\n----------------------------------------------\nBütçe açık veriyor mu?        False\nKira gelirin %30'undan fazla? True\nSağlıklı tasarruf?            True\n==============================================\n```\n\n### **Değerlendirme Ölçütleri (100 puan)**\n\n| Ölçüt | Puan |\n|---|---|\n| Veriler doğru tiplere dönüştürülerek alınmış | 20 |\n| Tüm hesaplamalar doğru | 30 |\n| Mantıksal kontroller doğru (and / karşılaştırma) | 20 |\n| Çıktı f-string ile düzgün biçimlendirilmiş | 20 |\n| Kod okunabilirliği (isimlendirme, sabitler, yorumlar) | 10 |"
+   },
+   {
+    "type": "code",
+    "code": "# ÖDEV 1 — ÖRNEK ÇÖZÜM (Aylık Bütçe Hesaplayıcı)\n\nKIRA_SINIRI = 0.30          # kira gelirin en fazla %30'u olmalı\nTASARRUF_SINIRI = 0.20      # sağlıklı tasarruf için gelirin en az %20'si\nEGLENCE_SINIRI = 3000\n\n# 1) Girdiler\nad = input(\"Adınız: \")\ngelir = float(input(\"Aylık net gelir: \"))\nkira = float(input(\"Kira: \"))\nfatura = float(input(\"Faturalar: \"))\nmarket = float(input(\"Market: \"))\nulasim = float(input(\"Ulaşım: \"))\neglence = float(input(\"Eğlence: \"))\n\n# 2) Hesaplamalar\ntoplam_gider = kira + fatura + market + ulasim + eglence\nkalan = gelir - toplam_gider\nyillik_birikim = kalan * 12\n\n# 3) Kontroller\nacik_var_mi = toplam_gider > gelir\nkira_fazla_mi = kira > gelir * KIRA_SINIRI\nsaglikli_tasarruf = kalan >= gelir * TASARRUF_SINIRI and eglence < EGLENCE_SINIRI\n\n# 4) Rapor\nprint(f\"{' AYLIK BÜTÇE RAPORU: ' + ad.upper() + ' ':=^46}\")\nprint(f\"{'Gelir':<30}{gelir:>12,.2f} TL\")\nprint(\"-\" * 46)\nprint(f\"{'Kira':<15}{kira:>12,.2f} TL   (%{kira / gelir * 100:.1f})\")\nprint(f\"{'Faturalar':<15}{fatura:>12,.2f} TL   (%{fatura / gelir * 100:.1f})\")\nprint(f\"{'Market':<15}{market:>12,.2f} TL   (%{market / gelir * 100:.1f})\")\nprint(f\"{'Ulaşım':<15}{ulasim:>12,.2f} TL   (%{ulasim / gelir * 100:.1f})\")\nprint(f\"{'Eğlence':<15}{eglence:>12,.2f} TL   (%{eglence / gelir * 100:.1f})\")\nprint(\"-\" * 46)\nprint(f\"{'Toplam gider':<30}{toplam_gider:>12,.2f} TL\")\nprint(f\"{'Kalan':<30}{kalan:>12,.2f} TL\")\nprint(f\"{'1 yıllık birikim':<30}{yillik_birikim:>12,.2f} TL\")\nprint(\"-\" * 46)\nprint(f\"{'Bütçe açık veriyor mu?':<30}{acik_var_mi}\")\nprint(f\"{'Kira gelirin %30undan fazla?':<30}{kira_fazla_mi}\")\nprint(f\"{'Sağlıklı tasarruf?':<30}{saglikli_tasarruf}\")\nprint(\"=\" * 46)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "---\n## ✅ **MODÜL 1 ÖZETİ**\n\n| Konu | Hatırlatma |\n|---|---|\n| `print()` | `sep` arayı, `end` sonu belirler; `\\n` alt satır, `\\t` sekme |\n| Yorum | `#` sonrası çalışmaz |\n| Değişken | `isim = değer`, snake_case, anlamlı isim |\n| Veri tipleri | `int`, `float`, `str`, `bool` → `type()` ile öğrenilir |\n| Dönüşüm | `int()`, `float()`, `str()`, `round()` |\n| `input()` | **Her zaman str döndürür** → dönüştürmeyi unutma |\n| f-string | `f\"{x:,.2f}\"`, `{x:<10}`, `{x:.1%}` |\n| Operatörler | `// %  **`, `+= -=`, `== != >=`, `and or not` |\n\n**Sıradaki modül:** Bilgisayara **karar verdirmeyi** (`if`) ve işleri **tekrar ettirmeyi** (`for`, `while`) öğreneceğiz. ATM algoritmasını gerçekten çalışan bir programa dönüştüreceğiz! 🚀"
+   }
+  ]
+ }
+]

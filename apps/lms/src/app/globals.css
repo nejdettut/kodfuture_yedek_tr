@@ -25,3 +25,20 @@
   ::selection { background: var(--color-sari); color: var(--color-lacivert); }
   :focus-visible { outline: 3px solid var(--color-mavi); outline-offset: 3px; border-radius: 6px; }
 }
+
+/* Ders metni */
+@layer components {
+  .ders > p, .ders .md p { margin: 1rem 0; line-height: 1.85; font-size: 1.0625rem; }
+  .ders > h2 { margin: 2.5rem 0 .5rem; font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; }
+  .ders .md h3 { margin: 1.75rem 0 .5rem; font-size: 1.25rem; font-weight: 700; }
+  .ders .md ul, .ders .md ol { margin: 1rem 0; padding-left: 1.4rem; line-height: 1.8; }
+  .ders .md ul { list-style: disc; } .ders .md ol { list-style: decimal; }
+  .ders .md table { margin: 1.25rem 0; width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--color-beyaz); border-radius: 1rem; overflow: hidden; }
+  .ders .md th, .ders .md td { border: 1px solid var(--color-cizgi); padding: .55rem .8rem; text-align: left; }
+  .ders .md th { background: var(--color-zemin); font-weight: 700; }
+  .ders .md blockquote { margin: 1.25rem 0; border-left: 4px solid var(--color-mavi); padding: .25rem 1rem; color: var(--color-soluk); }
+  .ders .md pre { margin: 1rem 0; overflow-x: auto; border-radius: 1rem; background: var(--color-lacivert); color: var(--color-beyaz); padding: 1rem; font-family: var(--font-mono); font-size: .875rem; line-height: 1.6; }
+  .ders p code, .ders .md li code, .ders .md td code, .ders .md h3 code, .ders aside code { border-radius: .4rem; background: var(--color-zemin); padding: .1rem .35rem; font-family: var(--font-mono); font-size: .9em; }
+  .ders aside code { background: rgba(255,255,255,.6); }
+  .ders strong { font-weight: 700; }
+}

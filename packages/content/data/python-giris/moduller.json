@@ -1,0 +1,212 @@
+[
+ {
+  "slug": "modul-2",
+  "title": "Modül 2 · Karar ve Döngü Yapıları",
+  "topics": [
+   {
+    "slug": "modul-2-giris",
+    "title": "Modül 2 Giriş: Karar ve Döngü Yapıları"
+   },
+   {
+    "slug": "m2-b1-kosullu-ifadeler-if",
+    "title": "Bölüm 1 · Koşullu İfadeler: if – elif – else"
+   },
+   {
+    "slug": "m2-b2-for-dongusu-ve",
+    "title": "Bölüm 2 · for Döngüsü ve range()"
+   },
+   {
+    "slug": "m2-b3-while-break-continue",
+    "title": "Bölüm 3 · while, break, continue, pass"
+   },
+   {
+    "slug": "m2-b4-ic-ice-donguler",
+    "title": "Bölüm 4 · İç İçe Döngüler"
+   },
+   {
+    "slug": "m2-b5-modul-2-uygulamalari",
+    "title": "Bölüm 5 · Modül 2 Uygulamaları ve Ödev 2"
+   }
+  ]
+ },
+ {
+  "slug": "modul-3",
+  "title": "Modül 3 · Veri Yapıları ve Metin İşleme",
+  "topics": [
+   {
+    "slug": "modul-3-giris",
+    "title": "Modül 3 Giriş: Veri Yapıları ve Metin İşleme"
+   },
+   {
+    "slug": "m3-b1-listeler-list",
+    "title": "Bölüm 1 · Listeler (list)"
+   },
+   {
+    "slug": "m3-b2-tuple-ve-set",
+    "title": "Bölüm 2 · Tuple ve Set"
+   },
+   {
+    "slug": "m3-b3-sozlukler-dict",
+    "title": "Bölüm 3 · Sözlükler (dict)"
+   },
+   {
+    "slug": "m3-b4-string-metin-islemleri",
+    "title": "Bölüm 4 · String (Metin) İşlemleri"
+   },
+   {
+    "slug": "m3-b5-veri-yapisi-secimi",
+    "title": "Bölüm 5 · Veri Yapısı Seçimi, Proje ve Ödev 3"
+   }
+  ]
+ },
+ {
+  "slug": "modul-4",
+  "title": "Modül 4 · Fonksiyonlar ve Modüller",
+  "topics": [
+   {
+    "slug": "modul-4-giris",
+    "title": "Modül 4 Giriş: Fonksiyonlar ve Modüller"
+   },
+   {
+    "slug": "m4-b1-fonksiyonlar-parametreler-ve",
+    "title": "Bölüm 1 · Fonksiyonlar, Parametreler ve Argümanlar"
+   },
+   {
+    "slug": "m4-b2-return-kapsam-ve",
+    "title": "Bölüm 2 · return, Kapsam ve Docstring"
+   },
+   {
+    "slug": "m4-b3-args-kwargs-lambda",
+    "title": "Bölüm 3 · *args, **kwargs, lambda ve Comprehension"
+   },
+   {
+    "slug": "m4-b4-hazir-moduller-ve",
+    "title": "Bölüm 4 · Hazır Modüller ve Kendi Modülümüz"
+   },
+   {
+    "slug": "m4-b5-modul-4-projesi",
+    "title": "Bölüm 5 · Modül 4 Projesi ve Ödev 4"
+   }
+  ]
+ },
+ {
+  "slug": "modul-5",
+  "title": "Modül 5 · Hata Yönetimi ve Dosya İşlemleri",
+  "topics": [
+   {
+    "slug": "modul-5-giris",
+    "title": "Modül 5 Giriş: Hata Yönetimi ve Dosya İşlemleri"
+   },
+   {
+    "slug": "m5-b1-hata-turleri-ve",
+    "title": "Bölüm 1 · Hata Türleri ve try – except"
+   },
+   {
+    "slug": "m5-b2-else-finally-raise",
+    "title": "Bölüm 2 · else, finally, raise ve Güvenli Girdi"
+   },
+   {
+    "slug": "m5-b3-metin-dosyalari-txt",
+    "title": "Bölüm 3 · Metin Dosyaları (txt)"
+   },
+   {
+    "slug": "m5-b4-csv-dosyalari",
+    "title": "Bölüm 4 · CSV Dosyaları"
+   },
+   {
+    "slug": "m5-b5-json-proje-ve",
+    "title": "Bölüm 5 · JSON, Proje ve Ödev 5"
+   }
+  ]
+ },
+ {
+  "slug": "modul-6",
+  "title": "Modül 6 · Profesyonel Çalışma Ortamı ve Git",
+  "topics": [
+   {
+    "slug": "modul-6-giris",
+    "title": "Modül 6 Giriş: Profesyonel Çalışma Ortamı ve Git"
+   },
+   {
+    "slug": "m6-b1-notebook-tan-projeye",
+    "title": "Bölüm 1 · Notebook'tan Projeye: VS Code ve Terminal"
+   },
+   {
+    "slug": "m6-b2-sanal-ortam-venv",
+    "title": "Bölüm 2 · Sanal Ortam (venv), pip ve requirements.txt"
+   },
+   {
+    "slug": "m6-b3-moduler-proje-yapisi",
+    "title": "Bölüm 3 · Modüler Proje Yapısı ve import"
+   },
+   {
+    "slug": "m6-b4-git-ve-github",
+    "title": "Bölüm 4 · Git ve GitHub"
+   }
+  ]
+ },
+ {
+  "slug": "modul-7",
+  "title": "Modül 7 · Nesne Tabanlı Programlama (OOP)",
+  "topics": [
+   {
+    "slug": "modul-7-giris",
+    "title": "Modül 7 Giriş: Nesne Tabanlı Programlama (OOP)"
+   },
+   {
+    "slug": "m7-b1-neden-oop-sinif",
+    "title": "Bölüm 1 · Neden OOP? Sınıf ve Nesne"
+   },
+   {
+    "slug": "m7-b2-init-attribute-metot",
+    "title": "Bölüm 2 · __init__, Attribute, Metot ve self"
+   },
+   {
+    "slug": "m7-b3-sinif-degiskenleri-ve",
+    "title": "Bölüm 3 · Sınıf Değişkenleri ve Özel Metotlar"
+   },
+   {
+    "slug": "m7-b4-kapsulleme-encapsulation",
+    "title": "Bölüm 4 · Kapsülleme (Encapsulation)"
+   },
+   {
+    "slug": "m7-b5-kalitim-inheritance",
+    "title": "Bölüm 5 · Kalıtım (Inheritance)"
+   },
+   {
+    "slug": "m7-b6-cok-bicimlilik-ve",
+    "title": "Bölüm 6 · Çok Biçimlilik ve Bileşim"
+   },
+   {
+    "slug": "m7-b7-oop-projesi-ve",
+    "title": "Bölüm 7 · OOP Projesi ve Ödev 7"
+   }
+  ]
+ },
+ {
+  "slug": "modul-8",
+  "title": "Modül 8 · Streamlit, SQLite ve API",
+  "topics": [
+   {
+    "slug": "modul-8-giris",
+    "title": "Modül 8 Giriş: Streamlit, SQLite ve API"
+   },
+   {
+    "slug": "m8-b1-sqlite-ile-veritabani",
+    "title": "Bölüm 1 · SQLite ile Veritabanı"
+   },
+   {
+    "slug": "m8-b2-api-requests-ve",
+    "title": "Bölüm 2 · API, requests ve .env"
+   },
+   {
+    "slug": "m8-b3-streamlit-ile-web",
+    "title": "Bölüm 3 · Streamlit ile Web Arayüzü"
+   },
+   {
+    "slug": "m8-b4-proje-odev-8",
+    "title": "Bölüm 4 · Proje, Ödev 8 ve Python Bölümünün Kapanışı"
+   }
+  ]
+ }
+]

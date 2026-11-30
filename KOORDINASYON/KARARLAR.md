@@ -2,6 +2,8 @@
 
 | Tarih | Karar |
 |---|---|
+| 30.11.2026 | **Site bağlantıları:** Nejdet onayıyla videolarda, shortlarda ve sitede bağlantılar şimdiden `kodfuture.com` (ana site) ve `atolye.kodfuture.com` (ders alanı) olarak verilir; alan adı bağlanınca aktif olur. Kodda varsayılan adres bunlardır, ortam değişkeniyle değiştirilebilir. Eski `ahlas.nejdettut.com` / `atolye.nejdettut.com` bağlantıları kaldırıldı. |
+| 30.11.2026 | **Site kapsamı (Faz 1 öncesi içerik sürümü):** kodfuture.com (ana sayfa, Python programı, ücretsiz dersler, eğitmen, SSS, iletişim, bağlantılar, gizlilik notu) ve atolye.kodfuture.com (kurs, Modül 1'in 8 ücretsiz dersi tarayıcıda çalışan Python ile, Modül 2–8 kilitli). Giriş/kayıt/ödeme Supabase ve ödeme sağlayıcısı kararıyla eklenecek; canlıya alma Nejdet'te. |
 | 30.11.2026 | **Cumartesi serisi:** ElevenLabs kredisi 7 Aralık'ta yüklenecek; "Günlük hayat × Python" Cumartesi shortları 12 Aralık'ta başlar (5 Aralık'ta Cumartesi paylaşımı yok). |
 | 30.11.2026 | **YouTube temizliği:** Nejdet onayıyla Kodfuture kanalındaki eski 9 uzun video ve 10 short (yayındaki + planlı) kalıcı olarak silindi; v3 dosyalarla yeniden yüklenecek (`YENIDEN_YUKLE.bat`). |
 | 30.11.2026 | **Maskot:** Tek geçerli maskot 28 pozluk 3B robot (mavi kulaklı). 14 pozluk vektör set ve maskotlu rozet her yerden kaldırıldı; masaüstündeki eski logo/maskot dosyaları `Masaüstü\_silinecek` klasörüne taşındı (Nejdet siler). Güncel set: `Masaüstü\Kodfuture_Marka`. |

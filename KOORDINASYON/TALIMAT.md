@@ -53,6 +53,8 @@ ChatGPT'nin GitHub erişiminin yalnızca okuma ve yorumla sınırlanması Nejdet
 ## 4. Dijital adresler ve doğrulama durumu
 
 **Hedeflenen yeni adresler (sahiplik/kurulum doğrulanmadan canlı kabul edilmez):**
+
+> 30.11.2026 (Nejdet): Bağlantılar şimdiden bu adreslerle verilir; kodda varsayılan adres `kodfuture.com` / `atolye.kodfuture.com` (bkz. `packages/content/src/index.ts`). DNS ve canlıya alma yine yalnızca Nejdet'te.
 - Ana site: `https://kodfuture.com`
 - LMS: `https://atolye.kodfuture.com` (alternatif `ogren.kodfuture.com`, yalnızca Nejdet kararıyla)
 - E-posta: `info@kodfuture.com`
