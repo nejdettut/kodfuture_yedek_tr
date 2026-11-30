@@ -5,9 +5,8 @@ Kural: logolar yeniden çizilmez; yalnızca bu klasördeki dosyalar kullanılır
 
 | Klasör | İçerik |
 |---|---|
-| `logo/` | 17 resmî SVG: yatay (sloganlı/yalın), koyu/mavi zemin, tek renk, dikey, kare, K amblemi, uygulama ikonu, profil (koyu/mavi/beyaz), maskotlu rozet, ok |
-| `maskot/` | Kılavuzdaki 14 pozluk vektör maskot seti (merhaba, harika, başardım, kutlama, düşünüyor, kod yazıyoruz …) |
-| `maskot-3b/` | 28 pozluk 3B robot maskot (SVG içinde gömülü PNG). Shortlarda kullanılır |
+| `logo/` | 16 resmî SVG: yatay (sloganlı/yalın), koyu/mavi zemin, tek renk, dikey, kare, K amblemi, uygulama ikonu, profil (koyu/mavi/beyaz), ok |
+| `maskot-3b/` | **Tek geçerli maskot:** 28 pozluk 3B robot (mavi kulaklı; SVG içinde gömülü PNG). Videolarda, kapaklarda ve shortlarda kullanılır |
 | `kilavuz/` | Kılavuz metni (README.md), `tokens.css` / `tokens.json`, Poppins TTF |
 
 Özet kurallar (ayrıntı: `kilavuz/README.md`):
@@ -15,6 +14,6 @@ Kural: logolar yeniden çizilmez; yalnızca bu klasördeki dosyalar kullanılır
 - Marka adı tek kelime: **Kodfuture**. Slogan: **Gelecek bugünden başlar.**
 - K amblemi: favicon, video filigranı (köşe logosu), slayt köşesi.
 - Profil fotoğrafı: `kodfuture-profil-*.svg` (@kodfuturetr).
-- Maskot logoya eşlik eder, logonun yerine geçmez.
+- Maskot logoya eşlik eder, logonun yerine geçmez. Kılavuzdaki 14 pozluk vektör maskot ve maskotlu rozet 30.11'de Nejdet kararıyla kaldırıldı.
 - Beyaz üzerinde sarı metin yok; sarı dolgu üstünde metin lacivert.
 - Logo çevresinde en az "K" yüksekliği kadar boşluk; yatay logo ekranda en az 160 px (yalın 100 px).
