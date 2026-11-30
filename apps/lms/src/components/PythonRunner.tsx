@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 // Pyodide (tarayıcıda Python) kendi sunucumuzdan yüklenir (public/pyodide, derlemede npm paketinden kopyalanır); ilk "Çalıştır"da yüklenir.
-const PYODIDE = "/pyodide/";
+const PYODIDE = process.env.NEXT_PUBLIC_PYODIDE_URL || "/pyodide/";
 
 type Pyodide = {
   runPythonAsync: (code: string, o?: { globals?: unknown }) => Promise<unknown>;
@@ -74,7 +74,7 @@ export function PythonRunner({ code, editable = false, note }: { code: string; e
   }
 
   return (
-    <div className="my-5 overflow-hidden rounded-2xl border border-lacivert/10 bg-lacivert text-beyaz">
+    <div data-kf-runner="" className="my-5 overflow-hidden rounded-2xl border border-lacivert/10 bg-lacivert text-beyaz">
       <div className="flex items-center justify-between border-b border-beyaz/10 px-4 py-2">
         <span className="font-mono text-xs text-beyaz/50">python</span>
         <div className="flex gap-2">
