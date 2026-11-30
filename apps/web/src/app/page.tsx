@@ -1,74 +1,21 @@
-import { LMS_URL } from "@/lib/site";
+import Link from "next/link";
+import { SITE, freeLessons, lessonUrl, pythonCourse, videoCount } from "@kodfuture/content";
+import { SocialCards } from "@/components/Chrome";
+import { Video } from "@/components/Video";
+
+export const revalidate = 600;
 
 const steps = [
-  ["01", "Kodlama", "Temel programlama becerilerini adım adım geliştir."],
-  ["02", "Yapay zekâ", "Yeni nesil araçları anlayarak ve üreterek kullan."],
-  ["03", "Uygulama", "Öğrendiklerini gerçek projelere dönüştür."],
+  ["01", "İzle", "Her konu kısa, bölümlere ayrılmış bir videoyla başlar. Kod ekranda, seninle birlikte satır satır yazılır."],
+  ["02", "Dene", "Aynı kodu Google Colab defterinde kendin çalıştırırsın. Kurulum yok, tarayıcı yeterli."],
+  ["03", "Üret", "Her modül, öğrendiklerini birleştiren gerçek hayattan bir uygulamayla biter."],
 ] as const;
 
-const navLinks = [
-  { href: "#yaklasim", label: "Yaklaşımımız" },
-  { href: "#egitimler", label: "Eğitimler" },
-];
-
-// Resmî logo: marka/logo/kodfuture-yatay-yalin.svg kopyası (public/kodfuture-logo.svg).
-function Wordmark() {
-  return (
-    <a href="/" className="block" aria-label="Kodfuture ana sayfa">
-      <img src="/kodfuture-logo.svg" alt="Kodfuture" width={201} height={40} className="h-10 w-auto sm:h-12" />
-    </a>
-  );
-}
-
-function StudentLink({ className = "" }: { className?: string }) {
-  if (LMS_URL) {
-    return (
-      <a href={LMS_URL} className={className}>
-        Öğrenci girişi ↗
-      </a>
-    );
-  }
-  return (
-    <span className={`${className} cursor-default text-soluk`}>
-      Öğrenci girişi <span className="text-xs">(yakında)</span>
-    </span>
-  );
-}
-
 export default function Home() {
+  const intro = pythonCourse.introVideo;
   return (
-    <main className="min-h-screen overflow-hidden bg-zemin">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
-        <Wordmark />
-        <nav className="hidden gap-8 text-sm font-semibold md:flex" aria-label="Ana menü">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-mavi">
-              {l.label}
-            </a>
-          ))}
-          <StudentLink className="hover:text-mavi" />
-        </nav>
-        <div className="flex items-center gap-3">
-          <a href="#egitimler" className="group hidden rounded-full bg-lacivert px-5 py-3 text-sm font-bold text-beyaz hover:bg-mavi sm:inline-flex">
-            Keşfet <span className="ml-1 text-sari group-hover:text-beyaz" aria-hidden="true">↗</span>
-          </a>
-          <details className="relative md:hidden">
-            <summary className="list-none rounded-full border border-cizgi bg-beyaz px-4 py-3 text-sm font-bold [&::-webkit-details-marker]:hidden">
-              Menü <span aria-hidden="true">☰</span>
-            </summary>
-            <nav className="absolute right-0 z-10 mt-2 flex w-56 flex-col gap-1 rounded-2xl border border-cizgi bg-beyaz p-3 text-sm font-semibold shadow-xl" aria-label="Mobil menü">
-              {navLinks.map((l) => (
-                <a key={l.href} href={l.href} className="rounded-xl px-3 py-2 hover:bg-zemin">
-                  {l.label}
-                </a>
-              ))}
-              <StudentLink className="rounded-xl px-3 py-2 hover:bg-zemin" />
-            </nav>
-          </details>
-        </div>
-      </header>
-
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-16 lg:grid-cols-2 lg:items-center lg:px-10 lg:pt-24">
+    <>
+      <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-20 pt-14 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-10 lg:pt-20">
         <div>
           <div className="mb-7 inline-flex rounded-full border border-cizgi bg-beyaz px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-mavi">
             Python · Yapay zekâ · Bilişim
@@ -80,12 +27,12 @@ export default function Home() {
             Teknolojiyi yalnızca tüketme. Kodlamayı öğren, yapay zekâyı keşfet ve kendi fikirlerini çalışan projelere dönüştür.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#egitimler" className="rounded-full bg-sari px-7 py-4 font-bold text-lacivert hover:brightness-95">
-              Eğitimleri keşfet ↗
-            </a>
-            <a href="#yaklasim" className="rounded-full border border-cizgi bg-beyaz px-7 py-4 font-bold hover:border-mavi">
-              Nasıl öğreniyoruz?
-            </a>
+            <Link href="/ucretsiz-dersler" className="rounded-full bg-sari px-7 py-4 font-bold text-lacivert hover:brightness-95">
+              Ücretsiz derslere başla ↗
+            </Link>
+            <Link href="/python" className="rounded-full border border-cizgi bg-beyaz px-7 py-4 font-bold hover:border-mavi">
+              Python programını incele
+            </Link>
           </div>
         </div>
 
@@ -96,10 +43,10 @@ export default function Home() {
               <span className="text-xs text-beyaz/40" aria-hidden="true">● ● ●</span>
               <span className="font-mono text-xs text-beyaz/50">gelecek.py</span>
             </div>
-            <figure className="m-0 py-10 font-mono text-sm leading-8 sm:text-base" aria-label="Örnek Python kodu">
+            <figure className="m-0 py-8 font-mono text-sm leading-8 sm:text-base" aria-label="Örnek Python kodu">
               <p className="text-mavi-acik"># fikirlerini gerçeğe dönüştür</p>
               <p>
-                gelecek = <span className="text-sari">"senin ellerinde"</span>
+                gelecek = <span className="text-sari">&quot;senin ellerinde&quot;</span>
               </p>
               <p>
                 <span className="text-mavi-acik">while</span> merak:
@@ -109,21 +56,18 @@ export default function Home() {
               <p className="pl-6">paylaş()</p>
               <p className="mt-6 text-sari">▶ Program başarıyla çalıştı.</p>
             </figure>
-            <div className="flex items-center justify-between rounded-2xl bg-beyaz/10 p-4 text-sm text-beyaz/75">
-              <span>Sıradaki adım senin.</span>
-              <b className="text-xl text-sari" aria-hidden="true">{"{ }"}</b>
-            </div>
+            <img src="/maskot/robot-09.webp" alt="Kodfuture maskotu el sallıyor" className="absolute -bottom-6 -right-4 hidden h-48 w-auto sm:block" />
           </div>
         </div>
       </section>
 
       <section id="yaklasim" className="bg-beyaz py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">Kodfuture yaklaşımı</p>
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">Nasıl öğreniyoruz?</p>
           <div className="mt-4 grid gap-8 md:grid-cols-2 md:items-end">
-            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Bilgiyi beceriye, fikri projeye dönüştür.</h2>
+            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Ezber yok. İzle, dene, üret.</h2>
             <p className="text-lg leading-8 text-soluk">
-              Öğrenme sürecini anlaşılır adımlara böler; deneyerek, yanılarak ve yeniden üreterek ilerlemeyi merkeze alırız.
+              Slayt yerine gerçek kod. Her derste aynı defteri birlikte doldurur, takıldığın yerde videoyu durdurup kendin denersin.
             </p>
           </div>
           <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -139,21 +83,79 @@ export default function Home() {
       </section>
 
       <section id="egitimler" className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-        <div className="rounded-[2rem] bg-lacivert p-8 text-beyaz sm:p-12">
-          <p className="text-xs font-bold uppercase tracking-[.2em] text-sari">İlk öğrenme yolculuğu</p>
-          <h2 className="mt-5 text-4xl font-extrabold sm:text-5xl">Python ile üretmeye başla.</h2>
-          <p className="mt-4 max-w-2xl leading-7 text-beyaz/70">
-            Temel programlama kavramlarından kendi küçük projelerine uzanan öğrenme yolculuğu üzerinde çalışıyoruz.
-          </p>
-          <p className="mt-8 border-t border-beyaz/15 pt-5 text-xs text-beyaz/55">
-            Eğitim süresi, fiyatı ve açılış tarihi kesinleştiğinde duyurulacaktır.
-          </p>
+        <div className="grid gap-10 rounded-[2rem] bg-lacivert p-8 text-beyaz sm:p-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-sari">İlk öğrenme yolculuğu</p>
+            <h2 className="mt-5 text-4xl font-extrabold sm:text-5xl">{pythonCourse.shortTitle}</h2>
+            <p className="mt-4 max-w-xl leading-7 text-beyaz/75">{pythonCourse.summary}</p>
+            <ul className="mt-6 flex flex-wrap gap-2 text-sm">
+              <li className="rounded-full bg-beyaz/10 px-4 py-2">{pythonCourse.modules.length} modül</li>
+              <li className="rounded-full bg-beyaz/10 px-4 py-2">{videoCount()} ders</li>
+              <li className="rounded-full bg-beyaz/10 px-4 py-2">Modül 1 ücretsiz</li>
+              <li className="rounded-full bg-beyaz/10 px-4 py-2">Google Colab</li>
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/python" className="rounded-full bg-sari px-6 py-3 font-bold text-lacivert hover:brightness-95">
+                Müfredatı gör ↗
+              </Link>
+              <a href={lessonUrl(freeLessons[0].slug)} className="rounded-full border border-beyaz/25 px-6 py-3 font-bold hover:border-sari">
+                İlk derse git
+              </a>
+            </div>
+          </div>
+          <Video {...intro} />
         </div>
       </section>
 
-      <footer className="border-t border-cizgi bg-beyaz px-6 py-8 text-center text-sm text-soluk">
-        Kodfuture · Gelecek bugünden başlar. · © {new Date().getFullYear()}
-      </footer>
-    </main>
+      <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">Modül 1 · ücretsiz</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Python&apos;a giriş dersleri</h2>
+          </div>
+          <Link href="/ucretsiz-dersler" className="font-bold text-mavi hover:underline">
+            Tüm ücretsiz dersler →
+          </Link>
+        </div>
+        <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {freeLessons.map((l) => (
+            <li key={l.slug}>
+              <a href={lessonUrl(l.slug)} className="flex h-full flex-col rounded-3xl border border-cizgi bg-beyaz p-6 hover:border-mavi">
+                <span className="font-mono text-xs font-bold text-mavi">{l.bolum === 0 ? "GİRİŞ" : `BÖLÜM ${l.bolum}`}</span>
+                <span className="mt-3 font-bold leading-snug">{l.title.replace(/^Bölüm \d+ · /, "")}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-beyaz py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:px-10">
+          <div className="flex items-center gap-6">
+            <img src="/nejdet-tut.jpg" alt="Nejdet Tut" width={160} height={160} className="h-32 w-32 rounded-full object-cover sm:h-40 sm:w-40" />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">Eğitmen</p>
+              <p className="mt-2 text-2xl font-extrabold">{SITE.instructor.name}</p>
+              <p className="mt-1 text-sm text-soluk">{SITE.instructor.role}</p>
+            </div>
+          </div>
+          <div>
+            <p className="text-lg leading-8 text-soluk">{SITE.instructor.bio[0]}</p>
+            <Link href="/egitmen" className="mt-4 inline-flex font-bold text-mavi hover:underline">
+              Eğitmeni tanı →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+        <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">Takipte kal</p>
+        <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Her Salı ve Cuma yeni ders, hafta içi kısa videolar.</h2>
+        <p className="mt-4 max-w-2xl leading-7 text-soluk">Yeni dersler ve kayıt duyuruları önce sosyal hesaplarımızda paylaşılır.</p>
+        <div className="mt-8">
+          <SocialCards />
+        </div>
+      </section>
+    </>
   );
 }

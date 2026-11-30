@@ -25,7 +25,14 @@ Node.js 22 ve pnpm 10 gerekir. `pnpm install` ardından ana site için `pnpm dev
 
 - `apps/web`: ana web sitesi
 - `apps/lms`: öğrenci öğrenme alanı
+- `packages/content`: Python kursu içeriği (Modül 1 dersleri, Modül 2–8 müfredatı), site adresleri ve sosyal hesaplar — iki uygulama da buradan okur
 - `packages/content-schema`: kurs/modül/ders içerik şemaları
+- `scripts/video-kimlikleri.mjs`: YouTube'a yüklenen videoların kimliklerini ders içeriğine yazar (`node scripts/video-kimlikleri.mjs <yukleme_durumu.json>`)
+
+LMS derlemesinde tarayıcıda Python çalıştıran Pyodide dosyaları npm paketinden `apps/lms/public/pyodide` altına kopyalanır (Git'e girmez, dış CDN kullanılmaz).
+
+### Vercel kurulumu (Nejdet yapar)
+İki ayrı proje: Root Directory `apps/web` → `kodfuture.com`, `apps/lms` → `atolye.kodfuture.com`. Framework: Next.js, kurulum komutu varsayılan (pnpm). Ortam değişkeni gerekmez; adresler farklı olacaksa `NEXT_PUBLIC_SITE_URL` ve `NEXT_PUBLIC_LMS_URL` verilir.
 
 ## Altın kural
 `main` dalına doğrudan yazılmaz; değişiklikler `AGENTS.md` “Değişiklik akışı”na göre PR, yeşil CI ve inceleme ile girer. Nejdet'in açık onayı olmadan hiçbir şey canlıya alınmaz; ödeme, yasal metin, nihai marka varlığı, video tarihleri ve hesap/DNS işlemleri Nejdet'e aittir.

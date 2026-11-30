@@ -1,0 +1,93 @@
+import type { Course, CourseModule, Lesson } from "./types";
+import modul1 from "../data/python-giris/modul-1.json";
+import moduller from "../data/python-giris/moduller.json";
+
+export type * from "./types";
+
+export const SITE = {
+  name: "Kodfuture",
+  slogan: "Gelecek bugünden başlar.",
+  description: "Python, yapay zekâ ve bilişim eğitimleri. Gelecek bugünden başlar.",
+  /** Nejdet, 30.11.2026: bağlantılar şimdiden kodfuture.com adresine verilir; alan adı bağlanınca aktif olur. */
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://kodfuture.com",
+  lmsUrl: process.env.NEXT_PUBLIC_LMS_URL?.trim() || "https://atolye.kodfuture.com",
+  handle: "@kodfuturetr",
+  social: [
+    { name: "YouTube", href: "https://www.youtube.com/@kodfuturetr", label: "Ücretsiz ders videoları" },
+    { name: "Instagram", href: "https://www.instagram.com/kodfuturetr", label: "Kısa videolar ve duyurular" },
+  ],
+  youtubeChannel: "https://www.youtube.com/@kodfuturetr",
+  instructor: {
+    name: "Nejdet Tut",
+    role: "Bilişim Teknolojileri Öğretmeni · Python ve Yapay Zekâ Eğitmeni",
+    bio: [
+      "Anaokulundan üniversiteye kadar 10 yılı aşkın sınıf deneyimi olan bir bilişim teknolojileri öğretmeniyim. Python, yapay zekâ, robotik kodlama ve üretken yapay zekâ eğitimleri veriyorum.",
+      "Grafik tasarım ve medya geçmişimi eğitimle birleştirerek dersleri sade, görsel ve uygulamalı hazırlıyorum. Kodfuture'da amacım, teknolojiyi yalnızca kullanan değil, onunla üreten insanlar yetiştirmek.",
+    ],
+  },
+} as const;
+
+const modul1Lessons = modul1 as Lesson[];
+
+const ucretliModuller: CourseModule[] = (moduller as Omit<CourseModule, "free">[]).map((m) => ({ ...m, free: false }));
+
+export const pythonCourse: Course = {
+  slug: "python-giris",
+  title: "Python Eğitim Programı: Sıfırdan Web Uygulamasına",
+  shortTitle: "Python Eğitim Programı",
+  summary:
+    "Hiç kod yazmadıysan tam yerindesin. Python'ın temellerinden başlayıp karar yapıları, döngüler, veri yapıları, fonksiyonlar, dosyalar, Git, nesne tabanlı programlama ve en sonunda kendi web uygulamana kadar 8 modül.",
+  audience: ["Öğretmenler", "Üniversite öğrencileri", "Programlamaya yeni başlayan yetişkinler"],
+  tools: ["Tarayıcı ve Google Colab (kurulum yok)", "Gmail hesabı", "Modül 6'dan itibaren VS Code"],
+  outcomes: [
+    "Bir programı girdi → işlem → çıktı mantığıyla planlar, algoritma ve akış diyagramı çizer.",
+    "Değişken, veri tipi, input() ve f-string ile kullanıcıyla konuşan programlar yazar.",
+    "if ve döngülerle karar veren, tekrar eden programlar kurar.",
+    "Liste, sözlük, fonksiyon ve dosyalarla gerçek hayattan uygulamalar geliştirir.",
+    "Nesne tabanlı programlama, SQLite, API ve Streamlit ile kendi web uygulamasını yapar.",
+  ],
+  capstone: "Veritabanı, API ve Streamlit arayüzü olan kendi web uygulaman (Modül 8 projesi).",
+  notebook: { file: "Modul_01_Python_Giris_ve_Temeller.ipynb", title: "Modül 1 defteri" },
+  introVideo: { youtubeVideoId: "", videoYayin: "2026-12-01T18:00:00+03:00", title: "Python Eğitim Programı Tanıtımı" },
+  modules: [
+    {
+      slug: "modul-1",
+      title: "Modül 1 · Python'a Giriş ve Temeller",
+      free: true,
+      topics: modul1Lessons.map((l) => ({ slug: l.slug, title: l.title })),
+    },
+    ...ucretliModuller,
+  ],
+};
+
+export const courses: Course[] = [pythonCourse];
+
+export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);
+
+export const freeLessons: Lesson[] = modul1Lessons;
+
+export const getLesson = (slug: string) => modul1Lessons.find((l) => l.slug === slug);
+
+/** Ücretli bir konu mu? (Modül 2–8) — sayfası kilitli gösterilir. */
+export function getLockedTopic(slug: string) {
+  for (const m of ucretliModuller) {
+    const t = m.topics.find((x) => x.slug === slug);
+    if (t) return { module: m, topic: t };
+  }
+  return undefined;
+}
+
+export const allTopicSlugs = () => pythonCourse.modules.flatMap((m) => m.topics.map((t) => t.slug));
+
+export const videoCount = () => pythonCourse.modules.reduce((n, m) => n + m.topics.length, 0);
+
+/** Video sayfada görünür mü? (kimlik dolu ve yayın zamanı geçmiş) */
+export function videoAcik(v: { youtubeVideoId: string; videoYayin: string }, simdi = Date.now()) {
+  return Boolean(v.youtubeVideoId) && new Date(v.videoYayin).getTime() <= simdi;
+}
+
+export function yayinTarihi(iso: string) {
+  return new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }).format(new Date(iso));
+}
+
+export const lessonUrl = (slug: string) => `${SITE.lmsUrl}/kurslar/python-giris/ders/${slug}`;

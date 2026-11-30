@@ -1,3 +1,3 @@
-// Canlı adresler yalnızca ortam değişkeniyle verilir. Alan adı sahipliği ve DNS doğrulanmadan
-// (TALIMAT §4) kodda sabit canlı bağlantı kullanılmaz.
-export const LMS_URL = process.env.NEXT_PUBLIC_LMS_URL?.trim() || null;
+// Adresler @kodfuture/content içindeki SITE nesnesinden gelir (varsayılan kodfuture.com / atolye.kodfuture.com,
+// ortam değişkeniyle değiştirilebilir). Nejdet, 30.11.2026: bağlantılar şimdiden konur, alan adı bağlanınca aktif olur.
+export { SITE } from "@kodfuture/content";

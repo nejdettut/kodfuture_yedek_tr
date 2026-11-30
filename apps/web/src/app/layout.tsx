@@ -1,13 +1,30 @@
 import type { Metadata } from "next";
+import { SITE } from "@kodfuture/content";
+import { Footer, Header } from "@/components/Chrome";
 import "./fonts";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Kodfuture | Gelecek bugünden başlar.", description: "Python, yapay zekâ ve bilişim eğitimleri. Gelecek bugünden başlar." };
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.siteUrl),
+  title: { default: `Kodfuture | ${SITE.slogan}`, template: "%s | Kodfuture" },
+  description: SITE.description,
+  openGraph: { siteName: "Kodfuture", locale: "tr_TR", type: "website", images: ["/og.png"] },
+  alternates: { canonical: "/" },
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr">
-      <body>{children}</body>
+      <body>
+        <a href="#icerik" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-beyaz focus:px-4 focus:py-2">
+          İçeriğe geç
+        </a>
+        <Header />
+        <main id="icerik" className="min-h-[60vh] overflow-hidden">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }
