@@ -57,3 +57,23 @@ export type Course = {
   introVideo: { youtubeVideoId: string; videoYayin: string; title: string };
   modules: CourseModule[];
 };
+
+/**
+ * Öğrenci/veli görüşü. Yalnızca gerçek ve yazılı izni alınmış görüşler girilir (izin: true olmayanlar gösterilmez).
+ * tur "onceki": eğitmenin önceki kurumlarındaki eğitimlerinden; "kodfuture": Kodfuture öğrencilerinden.
+ * 18 yaş altı için ad yerine baş harf / "veli" ifadesi kullanılır. Metin anlamı değiştirilmeden kısaltılabilir.
+ */
+export type Gorus = {
+  tur: "onceki" | "kodfuture";
+  metin: string;
+  /** Görünen ad: "Ayşe Y." veya "A. Y." */
+  ad: string;
+  /** "Öğretmen", "8. sınıf öğrencisi velisi", "Üniversite öğrencisi" … */
+  unvan: string;
+  /** Eğitimin verildiği kurum/program ve yıl: "Vektörel Bilişim · Python, 2024" */
+  baglam: string;
+  /** Herkese açık kaynak varsa bağlantısı (ör. ozelders.com profili). */
+  kaynak?: string;
+  /** Yazılı izin alındı mı? false ise sitede görünmez. */
+  izin: boolean;
+};

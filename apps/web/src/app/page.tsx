@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE, freeLessons, lessonUrl, pythonCourse, videoCount } from "@kodfuture/content";
 import { SocialCards } from "@/components/Chrome";
+import { Gorusler } from "@/components/Gorusler";
 import { Video } from "@/components/Video";
 
 export const revalidate = 600;
@@ -146,7 +147,10 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <Gorusler tur="onceki" className="mx-auto mt-16 max-w-7xl px-6 lg:px-10" />
       </section>
+
+      <Gorusler tur="kodfuture" className="mx-auto max-w-7xl px-6 pt-20 lg:px-10" />
 
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
         <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">Takipte kal</p>
