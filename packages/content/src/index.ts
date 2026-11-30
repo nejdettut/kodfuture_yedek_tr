@@ -49,7 +49,7 @@ export const pythonCourse: Course = {
   ],
   capstone: "Veritabanı, API ve Streamlit arayüzü olan kendi web uygulaman (Modül 8 projesi).",
   notebook: { file: "Modul_01_Python_Giris_ve_Temeller.ipynb", title: "Modül 1 defteri" },
-  introVideo: { youtubeVideoId: "", videoYayin: "2026-12-01T18:00:00+03:00", title: "Python Eğitim Programı Tanıtımı" },
+  introVideo: { youtubeVideoId: "cgGOjY5cnsc", videoYayin: "2026-12-01T18:00:00+03:00", title: "Python Eğitim Programı Tanıtımı" },
   modules: [
     {
       slug: "modul-1",
