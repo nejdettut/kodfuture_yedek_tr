@@ -1,6 +1,7 @@
-import type { Course, CourseModule, Lesson } from "./types";
+import type { Course, CourseModule, Gorus, Lesson } from "./types";
 import modul1 from "../data/python-giris/modul-1.json";
 import moduller from "../data/python-giris/moduller.json";
+import gorusVerisi from "../data/gorusler.json";
 
 export type * from "./types";
 
@@ -91,3 +92,6 @@ export function yayinTarihi(iso: string) {
 }
 
 export const lessonUrl = (slug: string) => `${SITE.lmsUrl}/kurslar/python-giris/ders/${slug}`;
+
+/** Yalnızca izni alınmış görüşler. */
+export const gorusler = (tur: Gorus["tur"]) => (gorusVerisi as Gorus[]).filter((g) => g.izin && g.tur === tur && g.metin.trim());

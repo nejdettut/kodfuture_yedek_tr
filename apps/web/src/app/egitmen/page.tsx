@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@kodfuture/content";
+import { Gorusler } from "@/components/Gorusler";
 
 export const metadata: Metadata = {
   title: "Eğitmen: Nejdet Tut",
@@ -13,6 +14,7 @@ const alanlar = ["Python ve veri okuryazarlığı", "Yapay zekâ ve derin öğre
 export default function Instructor() {
   const i = SITE.instructor;
   return (
+    <>
     <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[.8fr_1.2fr] lg:px-10 lg:py-24">
       <div className="relative mx-auto w-full max-w-sm">
         <img src="/nejdet-tut.jpg" alt={i.name} width={640} height={640} className="aspect-square w-full rounded-[2rem] object-cover shadow-2xl" />
@@ -45,5 +47,7 @@ export default function Instructor() {
         </div>
       </div>
     </section>
+    <Gorusler tur="onceki" className="mx-auto max-w-7xl px-6 pb-20 lg:px-10" />
+    </>
   );
 }
