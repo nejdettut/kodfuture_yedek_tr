@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
+import { SITE, pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
 
 export function Video({ youtubeVideoId, videoYayin, title }: { youtubeVideoId: string; videoYayin: string; title: string }) {
   if (videoAcik({ youtubeVideoId, videoYayin })) {
@@ -15,12 +15,15 @@ export function Video({ youtubeVideoId, videoYayin, title }: { youtubeVideoId: s
       </div>
     );
   }
+  const gelecek = new Date(videoYayin).getTime() > Date.now();
   return (
     <div className="relative flex aspect-video flex-col justify-end overflow-hidden rounded-3xl bg-lacivert p-7 text-beyaz shadow-xl">
       <img src="/maskot/robot-26.webp" alt="" className="absolute right-6 top-6 h-2/3 w-auto" />
-      <span className="relative w-fit rounded-full bg-sari px-3 py-1 text-xs font-bold text-lacivert">Video yakında</span>
+      <span className="relative w-fit rounded-full bg-sari px-3 py-1 text-xs font-bold text-lacivert">{gelecek ? "Video yakında" : "YouTube'da"}</span>
       <span className="relative mt-3 max-w-[60%] text-lg font-bold leading-tight sm:text-2xl">{title}</span>
-      <span className="relative mt-2 text-sm text-beyaz/70">YouTube&apos;da yayın: {yayinTarihi(videoYayin)}</span>
+      <span className="relative mt-2 text-sm text-beyaz/70">
+        {gelecek ? `YouTube'da yayın: ${yayinTarihi(videoYayin)}` : <a href={SITE.youtubeChannel} target="_blank" rel="noopener" className="underline">YouTube kanalında izle ↗</a>}
+      </span>
     </div>
   );
 }

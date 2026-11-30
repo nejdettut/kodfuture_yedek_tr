@@ -54,7 +54,7 @@ export default function CoursePage() {
               ))}
             </ol>
             {i === 0 ? null : (
-              <p className="mt-3 text-xs text-soluk">Modülün giriş videosu YouTube&apos;da herkese açık yayınlanır.</p>
+              <p className="mt-3 text-xs text-soluk">Bu modülün ilk videosu YouTube&apos;da herkese açık olacak.</p>
             )}
           </article>
         ))}

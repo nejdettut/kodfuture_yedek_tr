@@ -6,7 +6,8 @@ import { useRef, useState } from "react";
 const PYODIDE = "/pyodide/";
 
 type Pyodide = {
-  runPythonAsync: (code: string) => Promise<unknown>;
+  runPythonAsync: (code: string, o?: { globals?: unknown }) => Promise<unknown>;
+  globals: { get: (name: string) => () => { destroy?: () => void } };
   setStdout: (o: { batched: (s: string) => void }) => void;
   setStderr: (o: { batched: (s: string) => void }) => void;
   setStdin: (o: { stdin: () => string | null }) => void;
@@ -18,6 +19,9 @@ declare global {
     __kfPyodide?: Promise<Pyodide>;
   }
 }
+
+// Aynı anda tek çalıştırma: bloklar stdout'u paylaşır, çıktılar karışmasın.
+let kuyruk: Promise<unknown> = Promise.resolve();
 
 function pyodideYukle(): Promise<Pyodide> {
   if (window.__kfPyodide) return window.__kfPyodide;
@@ -41,14 +45,24 @@ export function PythonRunner({ code, editable = false, note }: { code: string; e
     setDurum("yukleniyor");
     hata.current = false;
     let out = "";
-    try {
+    const is = kuyruk.then(async () => {
       const py = await pyodideYukle();
       setDurum("calisiyor");
       py.setStdout({ batched: (s) => (out += s + "\n") });
       py.setStderr({ batched: (s) => (out += s + "\n") });
-      py.setStdin({ stdin: () => window.prompt("input() bir değer bekliyor:") ?? "" });
-      const sonuc = await py.runPythonAsync(src);
-      if (sonuc !== undefined && sonuc !== null && !out) out = String(sonuc);
+      py.setStdin({ stdin: () => (window.prompt("input() bir değer bekliyor:") ?? "") + "\n" });
+      // Her çalıştırma temiz bir ad alanında: önceki bloğun değişkenleri alıştırmayı etkilemesin.
+      const ns = py.globals.get("dict")();
+      try {
+        const sonuc = await py.runPythonAsync(src, { globals: ns });
+        if (sonuc !== undefined && sonuc !== null && !out) out = String(sonuc);
+      } finally {
+        ns.destroy?.();
+      }
+    });
+    kuyruk = is.catch(() => undefined);
+    try {
+      await is;
     } catch (e) {
       hata.current = true;
       const m = String((e as Error).message || e);
@@ -86,7 +100,7 @@ export function PythonRunner({ code, editable = false, note }: { code: string; e
           spellCheck={false}
           aria-label="Kod düzenleyici"
           rows={Math.max(4, src.split("\n").length + 1)}
-          className="block w-full resize-y bg-transparent p-4 font-mono text-sm leading-6 text-beyaz outline-none"
+          className="block w-full resize-y bg-transparent p-4 font-mono text-sm leading-6 text-beyaz outline-none focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-sari"
         />
       ) : (
         <pre className="overflow-x-auto p-4 font-mono text-sm leading-6">
@@ -94,7 +108,7 @@ export function PythonRunner({ code, editable = false, note }: { code: string; e
         </pre>
       )}
       {cikti !== null ? (
-        <pre className={`overflow-x-auto border-t border-beyaz/10 bg-black/25 p-4 font-mono text-sm leading-6 ${hata.current ? "text-[#ffb4a8]" : "text-sari"}`}>
+        <pre aria-live="polite" className={`overflow-x-auto border-t border-beyaz/10 bg-black/25 p-4 font-mono text-sm leading-6 ${hata.current ? "text-[#ffb4a8]" : "text-sari"}`}>
           {cikti}
         </pre>
       ) : null}

@@ -29,7 +29,7 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
                       : "border-cizgi opacity-60";
                 return (
                   <button
-                    key={o}
+                    key={j}
                     type="button"
                     disabled={cevaplandi}
                     onClick={() => setSecim((s) => ({ ...s, [i]: j }))}
@@ -41,7 +41,7 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
               })}
             </div>
             {secim[i] !== undefined ? (
-              <p className="mt-2 text-sm text-soluk">
+              <p className="mt-2 text-sm text-soluk" aria-live="polite">
                 {secim[i] === q.answer ? "Doğru! " : "Olmadı. "}
                 {q.explanation}
               </p>

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 // Instagram profilindeki "link" için tek sayfa (kodfuture.com/baglantilar).
 export default function Links() {
   const items = [
-    { href: lessonUrl(freeLessons[0].slug), title: "🐍 Ücretsiz Python dersleri", sub: "Modül 1 · 8 ders + Colab defteri", primary: true },
-    { href: "/python", title: "Python Eğitim Programı", sub: "8 modül müfredatı" },
+    { href: lessonUrl(freeLessons[0].slug), title: "🐍 Ücretsiz Python dersleri", sub: `Modül 1 · ${freeLessons.length} ders + Colab defteri`, primary: true },
+    { href: "/python", title: "Python Eğitim Programı", sub: "Müfredat ve modüller" },
     ...SITE.social.map((s) => ({ href: s.href, title: s.name, sub: s.label })),
     { href: SITE.lmsUrl, title: "Kodfuture Atölye", sub: "Ders alanı" },
   ];
@@ -28,6 +28,7 @@ export default function Links() {
           <li key={i.href}>
             <Link
               href={i.href}
+              {...(i.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
               className={`block rounded-2xl px-5 py-4 font-bold ${"primary" in i && i.primary ? "bg-sari text-lacivert" : "border border-cizgi bg-beyaz hover:border-mavi"}`}
             >
               {i.title}

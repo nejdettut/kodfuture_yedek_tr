@@ -29,12 +29,12 @@ export default function PythonPage() {
               <dd className="mt-1 text-3xl font-extrabold">{c.modules.length}</dd>
             </div>
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[.15em] text-soluk">Ders videosu</dt>
+              <dt className="text-xs font-bold uppercase tracking-[.15em] text-soluk">Ders</dt>
               <dd className="mt-1 text-3xl font-extrabold">{videoCount()}</dd>
             </div>
             <div>
               <dt className="text-xs font-bold uppercase tracking-[.15em] text-soluk">Ücretsiz</dt>
-              <dd className="mt-1 font-bold">Modül 1 (8 ders)</dd>
+              <dd className="mt-1 font-bold">Modül 1 ({c.modules[0].topics.length} ders)</dd>
             </div>
             <div>
               <dt className="text-xs font-bold uppercase tracking-[.15em] text-soluk">Ortam</dt>
@@ -97,7 +97,7 @@ export default function PythonPage() {
 
       <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
         <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">Müfredat</p>
-        <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">8 modül, adım adım.</h2>
+        <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">{c.modules.length} modül, adım adım.</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {c.modules.map((m, i) => (
             <details key={m.slug} className="group rounded-3xl border border-cizgi bg-beyaz p-6 open:border-mavi" open={i === 0}>
@@ -133,7 +133,7 @@ export default function PythonPage() {
         <div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-lacivert p-8 text-beyaz sm:flex-row sm:items-center sm:p-12">
           <div>
             <h2 className="text-3xl font-extrabold">İlk adımı bugün at.</h2>
-            <p className="mt-2 text-beyaz/70">Modül 1 herkese açık: 8 ders, Colab defteri ve alıştırmalar.</p>
+            <p className="mt-2 text-beyaz/70">Modül 1 herkese açık: {c.modules[0].topics.length} ders, Colab defteri ve alıştırmalar.</p>
           </div>
           <div className="flex gap-3">
             <Link href="/ucretsiz-dersler" className="rounded-full bg-sari px-6 py-3 font-bold text-lacivert hover:brightness-95">

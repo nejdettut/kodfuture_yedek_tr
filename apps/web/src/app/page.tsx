@@ -90,7 +90,7 @@ export default function Home() {
             <p className="mt-4 max-w-xl leading-7 text-beyaz/75">{pythonCourse.summary}</p>
             <ul className="mt-6 flex flex-wrap gap-2 text-sm">
               <li className="rounded-full bg-beyaz/10 px-4 py-2">{pythonCourse.modules.length} modül</li>
-              <li className="rounded-full bg-beyaz/10 px-4 py-2">{videoCount()} ders videosu</li>
+              <li className="rounded-full bg-beyaz/10 px-4 py-2">{videoCount()} ders</li>
               <li className="rounded-full bg-beyaz/10 px-4 py-2">Modül 1 ücretsiz</li>
               <li className="rounded-full bg-beyaz/10 px-4 py-2">Google Colab</li>
             </ul>

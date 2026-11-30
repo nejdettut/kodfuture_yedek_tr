@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const sorular: [string, string][] = [
   ["Hiç kod yazmadım, başlayabilir miyim?", "Evet. Program sıfırdan başlar; ilk derste bilgisayarın bir problemi nasıl çözdüğünü konuşarak ilerliyoruz. Ön bilgi gerekmez."],
   ["Bilgisayarıma bir şey kurmam gerekiyor mu?", "Hayır. Dersler Google Colab'da yapılır; tarayıcı ve bir Gmail hesabı yeterli. Modül 6'dan itibaren VS Code kurulumunu birlikte yapıyoruz."],
-  ["Hangi kısmı ücretsiz?", "Modül 1 (Python'a Giriş ve Temeller) tamamen ücretsiz: 8 video ders, Colab defteri, alıştırmalar ve testler. Ayrıca her modülün giriş videosu YouTube'da herkese açık."],
+  ["Hangi kısmı ücretsiz?", "Modül 1 (Python'a Giriş ve Temeller) tamamen ücretsiz: 8 video ders, Colab defteri, alıştırmalar ve testler. Ayrıca Modül 2–8'in her birinin ilk videosu YouTube'da herkese açık olacak."],
   ["Modül 2–8'e nasıl kayıt olurum?", `Kayıt, fiyat ve başlangıç tarihi kesinleştiğinde duyurulacak. Duyuruyu kaçırmamak için YouTube ve Instagram'da ${SITE.handle} hesabını takip et.`],
   ["Yeni dersler ne zaman yayınlanıyor?", "Uzun ders videoları her Salı ve Cuma 18:00'de YouTube kanalında yayınlanır; ders sayfaları da aynı anda güncellenir."],
   ["Takıldığım yerde nereye sorabilirim?", "Ders videosunun altına YouTube'da yorum olarak yazabilirsin."],

@@ -16,7 +16,7 @@ export default function FreeLessons() {
     <>
       <PageHero eyebrow="Modül 1 · ücretsiz" title={<>Python&apos;a <span className="text-mavi">ücretsiz</span> başla.</>}>
         <p>
-          Programlamanın mantığından operatörlere kadar 8 ders. Her derste video, açıklamalar, tarayıcıda çalışan kod örnekleri, alıştırmalar ve kısa bir test var.
+          Programlamanın mantığından operatörlere kadar {freeLessons.length} ders. Her derste video, açıklamalar, tarayıcıda çalışan kod örnekleri, alıştırmalar ve kısa bir test var.
         </p>
       </PageHero>
 
@@ -42,7 +42,7 @@ export default function FreeLessons() {
                   <span className="block text-lg font-bold leading-snug">{l.title.replace(/^Bölüm \d+ · /, "")}</span>
                   <span className="mt-2 block text-sm leading-6 text-soluk">{l.goal}</span>
                   <span className="mt-3 inline-block text-xs font-semibold text-mavi">
-                    {videoAcik(l) ? "▶ Video yayında" : `▶ Video: ${yayinTarihi(l.videoYayin)}`}
+                    {videoAcik(l) ? "▶ Video yayında" : new Date(l.videoYayin).getTime() > Date.now() ? `▶ Video: ${yayinTarihi(l.videoYayin)}` : "▶ Video YouTube kanalında"}
                   </span>
                 </span>
               </a>
