@@ -27,11 +27,11 @@ Haftada 2 uzun video + 4 short. Shortlarda maskot kullanılır.
 | Çar 2 Ara | Modül 1 giriş (yeniden yükleme) | Modül 1 giriş shortu (yeniden) + merak |
 | Per 3 Ara | Bölüm 1 (yeniden yükleme) | Bölüm 1 shortu (yeniden) |
 | **Cuma 4 Ara** | **Bölüm 2** | Bölüm 2 shortu |
-| Cmt 5 Ara | — | Günlük hayat × Python #1 (≈ 3 dk) |
+| Cmt 5 Ara | — | — (ElevenLabs kredisi 7 Ara'da yüklenecek) |
 | Salı 8 Ara | Bölüm 3 | Bölüm 3 shortu |
 | Çar 9 Ara | — | Merak #2 |
 | Cuma 11 Ara | Bölüm 4 | Bölüm 4 shortu |
-| Cmt 12 Ara | — | Günlük hayat × Python #2 |
+| Cmt 12 Ara | — | Günlük hayat × Python #1 (≈ 3 dk) — seri başlar |
 | Salı 15 / Cuma 18 / Salı 22 Ara | Bölüm 5 / 6 / 7 | ilgili shortlar |
 
 Yeniden yükleme haftası (1–3 Aralık) tek seferlik istisnadır; Perşembe paylaşımı yalnızca bu hafta.
@@ -45,8 +45,8 @@ Yeniden yükleme haftası (1–3 Aralık) tek seferlik istisnadır; Perşembe pa
 | A3 | Modül 1 giriş, Bölüm 1, Bölüm 2 + shortları | 1 Ara |
 | A4 | Bölüm 3–7 + shortları; 15 YouTube kapağı | 2 Ara |
 | A5 | 4 merak shortu: içerik aynı, maskot 3B robot pozlarıyla; yeni merak shortları 56–59 sn | 1–2 Ara |
-| A6 | Cumartesi serisi "Günlük hayat × Python": konu listesi + ilk 2 senaryo (≈ 2:55) | 3 Ara |
-| A7 | YouTube: yayındaki 3 video ve tüm shortlar silinip yeniden yüklenir (silme Nejdet onayıyla); planlı Bölüm 2–7 yeni dosyalarla değiştirilir | 1–4 Ara |
+| A6 | Cumartesi serisi "Günlük hayat × Python": konu listesi + ilk 2 senaryo (≈ 2:55); seslendirme kredi gelince | 7–11 Ara |
+| A7 | YouTube: eski 19 içerik silindi (30.11, Nejdet onayı). Yeniden yükleme `YENIDEN_YUKLE.bat` (1. parti 1–11 Ara, 2. parti 15–23 Ara); Modül 2 bir slot kaydı (m02_00 → 25 Ara) | 30 Kas–4 Ara |
 
 ## Faz B — Sosyal medya (5–11 Aralık)
 YouTube profil/kapak/filigran v3; Instagram @kodfuturetr (Nejdet giriş yapar); TikTok, X, LinkedIn profil ve bio; takvimin otomatik planlanması.
@@ -55,5 +55,5 @@ YouTube profil/kapak/filigran v3; Instagram @kodfuturetr (Nejdet giriş yapar); 
 Alan adı ve hesaplar doğrulanınca sosyal hesaplar ve YouTube videoları siteye gömülür; LMS; canlıya alma yalnızca Nejdet onayıyla.
 
 ## Açık konular
-1. ElevenLabs kredisi bitti (70 kredi). Cumartesi videoları ve yeni merak shortları seslendirme ister → kredi yüklenmeli.
+1. ElevenLabs kredisi 7 Aralık'ta yüklenecek; Cumartesi serisi 12 Aralık'ta başlar.
 2. Kılavuz metni hedef kitleyi "çocuk ve gençler" diye yazıyor; karar öğretmen, üniversite öğrencisi, yetişkin.

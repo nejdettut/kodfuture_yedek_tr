@@ -2,6 +2,8 @@
 
 | Tarih | Karar |
 |---|---|
+| 30.11.2026 | **Cumartesi serisi:** ElevenLabs kredisi 7 Aralık'ta yüklenecek; "Günlük hayat × Python" Cumartesi shortları 12 Aralık'ta başlar (5 Aralık'ta Cumartesi paylaşımı yok). |
+| 30.11.2026 | **YouTube temizliği:** Nejdet onayıyla Kodfuture kanalındaki eski 9 uzun video ve 10 short (yayındaki + planlı) kalıcı olarak silindi; v3 dosyalarla yeniden yüklenecek (`YENIDEN_YUKLE.bat`). |
 | 30.11.2026 | **Maskot:** Tek geçerli maskot 28 pozluk 3B robot (mavi kulaklı). 14 pozluk vektör set ve maskotlu rozet her yerden kaldırıldı; masaüstündeki eski logo/maskot dosyaları `Masaüstü\_silinecek` klasörüne taşındı (Nejdet siler). Güncel set: `Masaüstü\Kodfuture_Marka`. |
 | 30.11.2026 | **Haftalık yayın düzeni:** Salı ve Cuma 18:00 uzun yatay video (sırayla) + aynı günlerde o videonun shortu. Çarşamba merak shortu (56–59 sn). Cumartesi en uzun short (≤ 3 dk; hedef 2:50–2:58): günlük hayatta kullanılan şeyleri Python'la ilişkilendiren video. Pazartesi, Perşembe, Pazar paylaşım yok. Haftada 4 short + 2 uzun video. |
 | 30.11.2026 | **Yeniden yükleme:** Yayındaki 3 uzun video ve tüm shortlar v3 marka ile yeniden yüklenecek: Salı 1 Ara Tanıtım, Çarşamba 2 Ara Modül 1 giriş, Perşembe 3 Ara Bölüm 1 (shortlarıyla). Cuma 4 Ara Bölüm 2 ile düzenli takvim başlar. Mevcut merak shortlarının içeriği değişmez; yalnızca maskot uygun 3B pozla değişir. |
