@@ -1,6 +1,6 @@
 # DURUM — her oturum sonunda güncelle
 
-_Son güncelleme: 29.11.2026 22:00 · Claude_
+_Son güncelleme: 04.12.2026 21:00 · Claude_
 
 **Rol değişikliği (29.11):** Tüm üretim işi Claude'da; ChatGPT yalnızca PR inceler. Nejdet'in yapacağı: ChatGPT'nin GitHub erişimini yalnızca okuma/yorum olacak şekilde sınırlamak.
 
@@ -35,7 +35,8 @@ _Son güncelleme: 29.11.2026 22:00 · Claude_
 - İçerik katmanına girecek ders/kurs dosyaları Claude tarafından doğrudan `content/` altında PR ile eklenir; `TESLIM/` yalnızca içerik dışı üretim/koordinasyon teslimleri içindir.
 
 ## Açık sorular / doğrulamalar
-- [ ] `kodfuture.com`, `kodfuture.com.tr` ve `kodfuture.xyz` alan adlarının satın alındığı ve kayıt sahibinin Nejdet olduğu doğrulansın (KARARLAR 29.11: alan adı yapısı).
+- [x] `kodfuture.com`, `kodfuture.com.tr` ve `kodfuture.xyz` Natro'da aktif (01.12.2026 – 01.12.2027), Nejdet'in panel listesiyle doğrulandı (04.12.2026). Otomatik yenileme talimatı verilmeli.
+- [ ] Canlıya alma: Vercel iki proje + Natro DNS — adımlar `KOORDINASYON/CANLIYA_ALMA.md` (Nejdet onayı 04.12.2026).
 - [ ] Yönlendirme alan adlarında (`.com.tr`, `.xyz`) e-posta sahteciliğine karşı MX kaydı olmasın; `v=spf1 -all` ve `DMARC p=reject` kayıtları eklensin (DNS işlemi Nejdet'te).
 - [ ] Instagram, YouTube, TikTok, X, GitHub, LinkedIn hesapları açıldı mı ve kullanıcı adı `@kodfuturetr` mı doğrulansın (hesap işlemi Nejdet).
 - [ ] GitHub depo adı `nejdettut/kodfuture` olarak Nejdet tarafından değiştirildi mi doğrulansın.
