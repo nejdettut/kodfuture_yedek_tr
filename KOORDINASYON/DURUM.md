@@ -1,6 +1,6 @@
 # DURUM — her oturum sonunda güncelle
 
-_Son güncelleme: 29.11.2026 22:00 · Claude_
+_Son güncelleme: 05.12.2026 11:30 · Claude_
 
 **Rol değişikliği (29.11):** Tüm üretim işi Claude'da; ChatGPT yalnızca PR inceler. Nejdet'in yapacağı: ChatGPT'nin GitHub erişimini yalnızca okuma/yorum olacak şekilde sınırlamak.
 
@@ -35,7 +35,10 @@ _Son güncelleme: 29.11.2026 22:00 · Claude_
 - İçerik katmanına girecek ders/kurs dosyaları Claude tarafından doğrudan `content/` altında PR ile eklenir; `TESLIM/` yalnızca içerik dışı üretim/koordinasyon teslimleri içindir.
 
 ## Açık sorular / doğrulamalar
-- [ ] `kodfuture.com`, `kodfuture.com.tr` ve `kodfuture.xyz` alan adlarının satın alındığı ve kayıt sahibinin Nejdet olduğu doğrulansın (KARARLAR 29.11: alan adı yapısı).
+- [x] `kodfuture.com`, `kodfuture.com.tr` ve `kodfuture.xyz` Natro'da aktif (01.12.2026 – 01.12.2027), Nejdet'in panel listesiyle doğrulandı (04.12.2026). Otomatik yenileme talimatı verilmeli.
+- [x] **Canlı (05.12.2026):** kodfuture.com ve atolye.kodfuture.com Vercel'de yayında; www → apex 308. Ayrıntı `CANLIYA_ALMA.md`.
+- [ ] kodfuture.com.tr / kodfuture.xyz yönlendirmesi: nameserver Vercel'e alındı, yayılma bekleniyor.
+- [ ] Google Search Console + sitemap; Google Workspace (Natro kurumsal e-posta kayıtları değişecek).
 - [ ] Yönlendirme alan adlarında (`.com.tr`, `.xyz`) e-posta sahteciliğine karşı MX kaydı olmasın; `v=spf1 -all` ve `DMARC p=reject` kayıtları eklensin (DNS işlemi Nejdet'te).
 - [ ] Instagram, YouTube, TikTok, X, GitHub, LinkedIn hesapları açıldı mı ve kullanıcı adı `@kodfuturetr` mı doğrulansın (hesap işlemi Nejdet).
 - [ ] GitHub depo adı `nejdettut/kodfuture` olarak Nejdet tarafından değiştirildi mi doğrulansın.
@@ -55,5 +58,5 @@ _Son güncelleme: 29.11.2026 22:00 · Claude_
 - [x] pnpm workspace ve ortak `packages/content-schema` Zod şeması eklendi.
 - [x] GitHub Actions: pnpm install, typecheck ve Next.js build başarılı.
 - [x] pnpm lockfile ayrı commit ile eklensin ve CI frozen-lockfile moduna geçirilsin.
-- [ ] Vercel bağlantısı/projeleri ve iki Preview URL'si doğrulansın; bu çalışma ortamında Vercel erişimi bulunmuyor.
+- [x] Vercel projeleri `kodfuture-web` (apps/web) ve `kodfuture-atolye` (apps/lms) açıldı, 05.12.2026.
 - Not: Bu PR'da Supabase, DNS, domain, Vercel proje ayarları veya canlı sistem değiştirilmedi. Video yayın tarihleri Nejdet'in yetkisindedir.
