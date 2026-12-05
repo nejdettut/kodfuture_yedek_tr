@@ -4,7 +4,7 @@ import { SITE, freeLessons, lessonUrl } from "@kodfuture/content";
 
 export const metadata: Metadata = {
   title: "Bağlantılar",
-  description: "Kodfuture bağlantıları: ücretsiz Python dersleri, YouTube ve Instagram.",
+  description: "Kodfuture bağlantıları: ücretsiz Python dersleri, YouTube, Instagram ve WhatsApp kanalı.",
   alternates: { canonical: "/baglantilar" },
 };
 

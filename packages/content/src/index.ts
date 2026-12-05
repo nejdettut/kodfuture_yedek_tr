@@ -16,6 +16,7 @@ export const SITE = {
   social: [
     { name: "YouTube", href: "https://www.youtube.com/@kodfuturetr", label: "Ücretsiz ders videoları" },
     { name: "Instagram", href: "https://www.instagram.com/kodfuturetr", label: "Kısa videolar ve duyurular" },
+    { name: "WhatsApp Kanalı", href: "https://whatsapp.com/channel/0029VaAFQq11HspuvmfpRd1x", label: "Ders ve duyurular ilk burada" },
   ],
   youtubeChannel: "https://www.youtube.com/@kodfuturetr",
   instructor: {

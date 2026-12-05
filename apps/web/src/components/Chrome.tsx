@@ -112,7 +112,7 @@ export function PageHero({ eyebrow, title, children }: { eyebrow: string; title:
 
 export function SocialCards() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {SITE.social.map((s) => (
         <a
           key={s.name}
@@ -124,7 +124,7 @@ export function SocialCards() {
           <span>
             <span className="block text-xl font-bold">{s.name}</span>
             <span className="mt-1 block text-sm text-soluk">
-              {SITE.handle} · {s.label}
+              {s.href.includes("whatsapp.com") ? s.label : `${SITE.handle} · ${s.label}`}
             </span>
           </span>
           <span className="text-2xl text-mavi group-hover:translate-x-1" aria-hidden="true">
