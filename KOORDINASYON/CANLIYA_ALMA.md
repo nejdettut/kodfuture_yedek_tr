@@ -36,35 +36,32 @@ Vercel → **Add New → Project** → GitHub'dan `nejdettut/ahlasegitim` seç. 
 
 Vercel yönlendirmede adresin devamını korur (`kodfuture.com.tr/python` → `kodfuture.com/python`) ve SSL'i otomatik verir.
 
-## 3. Natro → DNS kayıtları
+## 3. DNS — uygulanan (05.12.2026)
 
-Natro paneli → Alan Adlarım → alan adı → **DNS Yönetimi**. Varsayılan Natro A/CNAME kayıtları (park sayfası) silinir; aşağıdakiler girilir. Vercel Domains ekranı farklı bir değer gösterirse **Vercel'in gösterdiği değer** geçerlidir.
+Vercel bu hesap için kendi değerlerini verdi; geçerli olanlar bunlar.
 
-### kodfuture.com
+### kodfuture.com (Natro Profesyonel DNS, nameserver ns1/ns2.natrohost.com)
 | Tür | Ad | Değer |
 |---|---|---|
-| A | `@` | `76.76.21.21` |
-| CNAME | `www` | `cname.vercel-dns.com` |
-| CNAME | `atolye` | `cname.vercel-dns.com` |
+| A | `@` | `216.198.79.1` |
+| CNAME | `www` | `ad569dc5a34bf724.vercel-dns-017.com` |
+| CNAME | `atolye` | `2a482080ab03b4ac.vercel-dns-017.com` |
 
-E-posta kayıtları (MX/SPF/DKIM/DMARC) Google Workspace açılınca eklenecek; o zamana kadar bu alan adında MX yok.
+Bu alan adında Natro kurumsal e-posta kayıtları da duruyor (MX `mx-01/02.kurumsaleposta.com`, SPF, DKIM, `_dmarc p=none`, autodiscover). Dokunulmadı; Google Workspace kurulurken bunlar Workspace kayıtlarıyla değiştirilecek.
 
-### kodfuture.com.tr ve kodfuture.xyz (ikisinde aynı)
-| Tür | Ad | Değer |
-|---|---|---|
-| A | `@` | `76.76.21.21` |
-| CNAME | `www` | `cname.vercel-dns.com` |
-| TXT | `@` | `v=spf1 -all` |
-| TXT | `_dmarc` | `v=DMARC1; p=reject` |
-
-MX kaydı olmaz (bu alan adları e-posta göndermez/almaz).
+### kodfuture.com.tr ve kodfuture.xyz (nameserver → Vercel DNS)
+Natro'da bu iki alan adında DNS yönetimi ücretli olduğu için nameserver'lar `ns1.vercel-dns.com` / `ns2.vercel-dns.com` yapıldı. Kayıtlar Vercel → Domains → DNS Records'ta:
+- Vercel'in otomatik ALIAS kayıtları (apex ve `*`)
+- TXT `@` → `v=spf1 -all`
+- TXT `_dmarc` → `v=DMARC1; p=reject`
+- MX yok.
 
 ## 4. Kontrol listesi
-- [ ] Vercel'de iki proje deploy oldu, önizleme adresleri açılıyor.
-- [ ] `https://kodfuture.com` açılıyor, SSL geçerli.
-- [ ] `https://www.kodfuture.com` → `kodfuture.com`'a gidiyor.
-- [ ] `https://atolye.kodfuture.com` açılıyor; Modül 1 dersinde "Çalıştır" kodu çalıştırıyor.
-- [ ] `kodfuture.com.tr/python` ve `kodfuture.xyz/python` → `kodfuture.com/python`.
+- [x] Vercel'de iki proje deploy oldu (`kodfuture-web`, `kodfuture-atolye`), 05.12.2026.
+- [x] `https://kodfuture.com` açılıyor (05.12.2026).
+- [x] `https://www.kodfuture.com` → `kodfuture.com`'a gidiyor.
+- [x] `https://atolye.kodfuture.com` açılıyor; defter (200) ve Pyodide dosyaları (200) sunuluyor.
+- [ ] `kodfuture.com.tr/python` ve `kodfuture.xyz/python` → `kodfuture.com/python` (nameserver yayılması bekleniyor; .tr birkaç saat sürebilir).
 - [ ] Videolardaki/açıklamalardaki linkler açılıyor.
 - [ ] Google Search Console'a `kodfuture.com` eklendi, `sitemap.xml` gönderildi.
 - [ ] nejdettut.com ana sayfasına Kodfuture kartı (Claude'un işi, ayrı depo).
