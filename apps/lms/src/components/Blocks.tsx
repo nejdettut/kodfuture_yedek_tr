@@ -20,7 +20,7 @@ export function Blocks({ blocks, notebookHref }: { blocks: LessonBlock[]; notebo
             return <div key={i} className="md" dangerouslySetInnerHTML={md(b.markdown)} />;
           case "code":
             return b.static ? (
-              <div key={i} className="my-5 overflow-hidden rounded-2xl bg-lacivert text-beyaz">
+              <div key={i} className="kf-kart my-5 overflow-hidden bg-lacivert text-beyaz">
                 <pre className="overflow-x-auto p-4 font-mono text-sm leading-6">
                   <code>{b.code}</code>
                 </pre>
@@ -31,38 +31,38 @@ export function Blocks({ blocks, notebookHref }: { blocks: LessonBlock[]; notebo
             );
           case "exercise":
             return (
-              <section key={i} className="my-8 rounded-3xl border-2 border-dashed border-mavi/40 bg-beyaz p-6">
-                <p className="text-xs font-bold uppercase tracking-[.18em] text-mavi">✍️ Alıştırma</p>
+              <section key={i} className="kf-kart my-8 bg-mavi-zemin p-6">
+                <p className="inline-block rounded-full bg-mavi px-3 py-1 text-sm font-bold text-beyaz">Alıştırma</p>
                 <div className="md mt-2" dangerouslySetInnerHTML={md(b.prompt)} />
                 <PythonRunner code={b.starter} editable />
                 {b.hint ? (
                   <details className="mt-2">
                     <summary className="cursor-pointer text-sm font-bold text-mavi">İpucu / çözüm</summary>
-                    <pre className="mt-2 overflow-x-auto rounded-2xl bg-zemin p-4 font-mono text-sm leading-6">{b.hint}</pre>
+                    <pre className="mt-2 overflow-x-auto rounded-2xl bg-beyaz p-4 font-mono text-sm leading-6">{b.hint}</pre>
                   </details>
                 ) : null}
               </section>
             );
           case "download":
             return b.locked ? null : (
-              <a key={i} href={notebookHref(b.file)} download className="my-6 flex items-center justify-between gap-4 rounded-3xl border border-cizgi bg-beyaz p-5 hover:border-mavi">
+              <a key={i} href={notebookHref(b.file)} download className="kf-kart my-6 flex items-center justify-between gap-4 bg-sari p-5">
                 <span>
                   <span className="block font-bold">📓 {b.title}</span>
                   {b.note ? <span className="mt-1 block text-sm text-soluk">{b.note}</span> : null}
                 </span>
-                <span className="shrink-0 rounded-full bg-lacivert px-4 py-2 text-sm font-bold text-beyaz">İndir ↓</span>
+                <span className="kf-btn kf-btn-lacivert kf-btn-kucuk shrink-0">İndir</span>
               </a>
             );
           case "reveal":
             return (
-              <details key={i} className="my-6 rounded-3xl border border-cizgi bg-beyaz p-5">
+              <details key={i} className="kf-kart my-6 bg-beyaz p-5">
                 <summary className="cursor-pointer font-bold text-mavi">{b.title}</summary>
                 <div className="md mt-3" dangerouslySetInnerHTML={md(b.markdown)} />
               </details>
             );
           case "tip":
             return (
-              <aside key={i} className="my-6 rounded-3xl bg-sari-zemin p-5 text-lacivert">
+              <aside key={i} className="kf-kart my-6 bg-sari-zemin p-5 text-lacivert">
                 <p className="font-bold">💡 {b.title}</p>
                 <p className="mt-1 leading-7" dangerouslySetInnerHTML={inline(b.text)} />
               </aside>

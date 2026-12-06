@@ -1,24 +1,23 @@
 import Link from "next/link";
 import { SITE, freeLessons, lessonUrl, pythonCourse, videoCount } from "@kodfuture/content";
+import { Ok } from "@/components/Chrome";
 import { Gorusler } from "@/components/Gorusler";
 import { ALANLAR } from "@/lib/alanlar";
 
 export const revalidate = 600;
 
 const adimlar = [
-  { ad: "İzle", metin: "Her konu kısa bir videoyla başlar. Kod ekranda, seninle birlikte satır satır yazılır." },
-  { ad: "Dene", metin: "Aynı kodu ders sayfasında ya da Colab defterinde kendin çalıştırırsın. Kurulum yok." },
-  { ad: "Üret", metin: "Her modül, öğrendiklerini birleştiren gerçek hayattan bir uygulamayla biter." },
+  { ad: "İzle", metin: "Her konu kısa bir videoyla başlar. Kod ekranda, seninle birlikte satır satır yazılır.", ton: "bg-sari text-lacivert" },
+  { ad: "Dene", metin: "Aynı kodu ders sayfasında ya da Colab defterinde kendin çalıştırırsın. Kurulum yok.", ton: "bg-mavi text-beyaz" },
+  { ad: "Üret", metin: "Her modül, öğrendiklerini birleştiren gerçek hayattan bir uygulamayla biter.", ton: "bg-beyaz text-lacivert" },
 ];
 
-function Ok({ className = "" }: { className?: string }) {
-  // Marka kılavuzundaki » motifi.
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      <path d="M5 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+// Yakında alanların kart renkleri: her alan kendi rengiyle ayrışır.
+const yakindaTon: Record<string, { kart: string; metin: string; rozet: string }> = {
+  "yapay-zeka": { kart: "bg-mavi text-beyaz", metin: "text-beyaz/85", rozet: "bg-beyaz text-mavi" },
+  "egitmen-egitimleri": { kart: "bg-lacivert text-beyaz", metin: "text-beyaz/75", rozet: "bg-sari text-lacivert" },
+  "robotik-stem": { kart: "bg-beyaz text-lacivert", metin: "text-soluk", rozet: "bg-lacivert text-beyaz" },
+};
 
 export default function Home() {
   const [python, ...digerleri] = ALANLAR;
@@ -26,164 +25,174 @@ export default function Home() {
 
   return (
     <>
-      {/* Giriş */}
-      <section className="relative">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 md:grid-cols-[1.15fr_.85fr] lg:pb-24 lg:pt-20">
+      {/* Giriş: üst menünün mavisi devam eder */}
+      <section className="kf-desen relative overflow-hidden rounded-b-[48px] text-beyaz">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 md:grid-cols-[1.1fr_.9fr] lg:pb-28 lg:pt-16">
           <div>
-            <p className="text-[15px] font-medium text-soluk">Yazılım • Yapay Zekâ • Teknoloji</p>
-            <h1 className="mt-4 text-[44px] font-bold leading-[1.02] tracking-[-.045em] sm:text-6xl lg:text-[76px]">
+            <p className="inline-block rounded-full bg-lacivert px-4 py-2 text-sm font-semibold text-beyaz sm:text-[15px]">
+              Yazılım <span className="text-sari">•</span> Yapay Zekâ <span className="text-sari">•</span> Teknoloji
+            </p>
+            <h1 className="mt-6 text-[52px] font-extrabold leading-[.95] tracking-[-.05em] sm:text-7xl lg:text-[92px]">
               Gelecek bugünden başlar.
             </h1>
-            <p className="mt-6 max-w-[34rem] text-lg leading-8 text-soluk">
+            <p className="mt-7 max-w-[32rem] text-lg leading-8 text-beyaz/90">
               Kod yazmayı, yapay zekâyı ve teknolojiyi izleyip geçerek değil, deneyip üreterek öğren. İlk adım ücretsiz.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={ilkDers} className="rounded-xl bg-mavi px-6 py-3.5 font-semibold text-beyaz hover:bg-mavi-koyu">
+            <div className="mt-9 flex flex-wrap gap-4">
+              <a href={ilkDers} className="kf-btn kf-btn-sari text-lg">
                 Modül 1&apos;e ücretsiz başla
               </a>
-              <a href="#alanlar" className="rounded-xl border border-cizgi bg-beyaz px-6 py-3.5 font-semibold hover:border-lacivert">
-                Eğitim alanlarını keşfet
+              <a href="#alanlar" className="kf-btn kf-btn-beyaz text-lg">
+                Eğitim alanları
               </a>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-soluk">
+            <ul className="mt-9 flex flex-wrap gap-2.5 text-sm font-medium">
               {["Kurulum yok, tarayıcın yeterli", "Türkçe ve uygulamalı", "Kendi hızında"].map((m) => (
-                <li key={m} className="flex items-center gap-2">
-                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="text-mavi">
-                    <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                <li key={m} className="rounded-full border-2 border-beyaz/30 px-3.5 py-1.5">
                   {m}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-[340px] md:max-w-[420px]">
-            <div className="absolute inset-[6%] rounded-full bg-lacivert" aria-hidden="true" />
-            <Ok className="absolute left-[2%] top-[10%] h-16 w-16 text-sari" />
-            <Ok className="absolute bottom-[12%] right-0 h-10 w-10 text-mavi" />
+          <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[380px] md:max-w-[460px]">
+            <div className="absolute inset-[4%] rounded-full bg-sari" aria-hidden="true" />
+            <Ok className="absolute -left-2 top-[6%] h-14 w-14 text-lacivert" />
             <img
               src="/maskot/robot-09.webp"
               alt="El sallayan Kodfuture robotu"
               width={520}
               height={620}
-              className="kf-giris absolute inset-x-0 bottom-[2%] mx-auto h-[92%] w-auto object-contain drop-shadow-[0_24px_30px_rgba(11,27,69,.35)]"
+              className="kf-giris absolute inset-x-0 bottom-[3%] mx-auto h-[94%] w-auto object-contain drop-shadow-[0_22px_24px_rgba(11,27,69,.35)]"
             />
+            {/* Derslerde tarayıcıda çalışan Python'dan bir an */}
+            <div className="kf-kart absolute -bottom-6 -left-3 w-[230px] bg-lacivert p-4 font-mono text-[13px] leading-6 sm:-left-8 sm:w-[260px]">
+              <div className="mb-2 flex gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-sari" />
+                <span className="h-2.5 w-2.5 rounded-full bg-mavi" />
+                <span className="h-2.5 w-2.5 rounded-full bg-beyaz/40" />
+              </div>
+              <p>
+                <span className="text-mavi-acik">print</span>(<span className="text-sari">&quot;Merhaba, gelecek!&quot;</span>)
+              </p>
+              <p className="text-beyaz/60">Merhaba, gelecek!</p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Eğitim alanları */}
-      <section id="alanlar" className="scroll-mt-20 bg-beyaz py-20 lg:py-24">
+      <section id="alanlar" className="scroll-mt-20 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-[-.03em] sm:text-[44px] sm:leading-[1.1]">Ne öğrenmek istiyorsun?</h2>
-            <p className="mt-4 text-lg leading-8 text-soluk">
-              Dört alanda eğitim hazırlıyoruz. Python ve Yazılım şimdi açık; diğerleri sırayla açılacak.
-            </p>
+            <h2 className="text-4xl font-extrabold tracking-[-.04em] sm:text-[56px] sm:leading-[1.02]">Ne öğrenmek istiyorsun?</h2>
+            <p className="mt-4 text-lg leading-8 text-soluk">Dört alanda eğitim hazırlıyoruz. Python ve Yazılım şimdi açık; diğerleri sırayla açılacak.</p>
           </div>
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-            {/* Açık alan: Python */}
-            <article className="relative flex flex-col overflow-hidden rounded-[28px] bg-lacivert p-8 text-beyaz sm:p-10">
-              <div className="flex items-center gap-3">
-                <span className="rounded-full bg-sari px-3 py-1 text-sm font-semibold text-lacivert">Şimdi açık</span>
-                <span className="text-sm text-beyaz/60">Modül 1 ücretsiz</span>
-              </div>
-              <h3 className="mt-6 text-3xl font-bold tracking-[-.02em] sm:text-4xl">{python.ad}</h3>
-              <p className="mt-2 text-beyaz/70">{python.kisa}</p>
-              <p className="mt-6 max-w-sm leading-7 text-beyaz/85">{python.aciklama}</p>
+          {/* Açık alan: Python */}
+          <article className="kf-kart relative mt-12 overflow-hidden bg-sari p-7 sm:p-10">
+            <div className="max-w-[40rem]">
+              <span className="inline-block rounded-full bg-lacivert px-3.5 py-1.5 text-sm font-bold text-sari">Şimdi açık, Modül 1 ücretsiz</span>
+              <h3 className="mt-5 text-4xl font-extrabold tracking-[-.04em] sm:text-5xl">{python.ad}</h3>
+              <p className="mt-2 text-lg font-semibold">{python.kisa}</p>
+              <p className="mt-4 max-w-md leading-7">{python.aciklama}</p>
 
-              <div className="mt-8">
-                <p className="text-sm text-beyaz/60">
-                  {pythonCourse.modules.length} modül · {videoCount()} ders
-                </p>
-                <ol className="mt-3 grid grid-cols-8 gap-1.5" aria-label="Modüller">
-                  {pythonCourse.modules.map((m, i) => (
-                    <li
-                      key={m.slug}
-                      title={m.title}
-                      className={`flex h-9 items-center justify-center rounded-lg text-sm font-semibold ${
-                        m.free ? "bg-sari text-lacivert" : "bg-beyaz/10 text-beyaz/55"
-                      }`}
-                    >
-                      {i + 1}
-                    </li>
-                  ))}
-                </ol>
-              </div>
+              <p className="mt-7 text-sm font-semibold">
+                {pythonCourse.modules.length} modül, {videoCount()} ders
+              </p>
+              <ol className="mt-3 grid max-w-md grid-cols-8 gap-1.5" aria-label="Modüller">
+                {pythonCourse.modules.map((m, i) => (
+                  <li
+                    key={m.slug}
+                    title={m.title}
+                    className={`flex h-10 items-center justify-center rounded-xl text-sm font-bold ${
+                      m.free ? "bg-lacivert text-sari" : "border-2 border-lacivert/25 text-lacivert/60"
+                    }`}
+                  >
+                    {i + 1}
+                  </li>
+                ))}
+              </ol>
 
-              <div className="mt-9 flex flex-wrap gap-3">
-                <a href={ilkDers} className="rounded-xl bg-sari px-5 py-3 font-semibold text-lacivert hover:brightness-95">
+              <div className="mt-9 flex flex-wrap gap-4">
+                <a href={ilkDers} className="kf-btn kf-btn-lacivert">
                   İlk derse başla
                 </a>
-                <Link href={python.href} className="rounded-xl border border-beyaz/25 px-5 py-3 font-semibold hover:border-beyaz">
+                <Link href={python.href} className="kf-btn kf-btn-beyaz-lacivert">
                   Programı incele
                 </Link>
               </div>
-              <img
-                src={python.maskot.src}
-                alt={python.maskot.alt}
-                className="pointer-events-none absolute right-6 top-6 hidden h-40 w-auto sm:block lg:right-8 lg:top-8 lg:h-48"
-              />
-            </article>
-
-            {/* Yakında alanlar */}
-            <div className="grid gap-5">
-              {digerleri.map((a) => (
-                <Link key={a.slug} href={a.href} className={`group flex items-center gap-5 rounded-[22px] ${a.ton} p-6 hover:ring-2 hover:ring-mavi/40`}>
-                  <img src={a.maskot.src} alt="" className="h-24 w-20 shrink-0 object-contain" />
-                  <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-xl font-semibold">{a.ad}</span>
-                      <span className="rounded-full bg-beyaz px-2.5 py-0.5 text-xs font-semibold text-soluk">Yakında</span>
-                    </span>
-                    <span className="mt-1 block leading-6 text-soluk">{a.kisa}</span>
-                  </span>
-                </Link>
-              ))}
             </div>
+            <img
+              src={python.maskot.src}
+              alt={python.maskot.alt}
+              className="pointer-events-none absolute -bottom-2 right-6 hidden h-72 w-auto md:block lg:right-14 lg:h-[340px]"
+            />
+          </article>
+
+          {/* Yakında alanlar */}
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {digerleri.map((a) => {
+              const t = yakindaTon[a.slug];
+              return (
+                <Link key={a.slug} href={a.href} className={`kf-kart group relative flex min-h-[230px] flex-col md:min-h-[300px] overflow-hidden p-7 ${t.kart}`}>
+                  <span className={`self-start rounded-full px-3 py-1 text-xs font-bold ${t.rozet}`}>Yakında</span>
+                  <h3 className="mt-5 text-2xl font-extrabold tracking-[-.03em]">{a.ad}</h3>
+                  <p className={`mt-2 max-w-[15rem] leading-6 ${t.metin}`}>{a.kisa}</p>
+                  <span className="mt-auto pt-6 text-sm font-bold underline-offset-4 group-hover:underline">Açılınca haber al</span>
+                  <img src={a.maskot.src} alt="" className="pointer-events-none absolute -bottom-3 -right-3 h-36 w-auto transition group-hover:-translate-y-1" />
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Nasıl öğrenirsin */}
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-3xl font-bold tracking-[-.03em] sm:text-[44px] sm:leading-[1.1]">Ezber yok. İzle, dene, üret.</h2>
-          <ol className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
-            {adimlar.map((a, i) => (
-              <li key={a.ad} className="relative">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lacivert text-lg font-bold text-sari">{i + 1}</span>
-                  <h3 className="text-2xl font-semibold">{a.ad}</h3>
-                  {i < adimlar.length - 1 ? <Ok className="ml-auto hidden h-6 w-6 text-mavi md:block" /> : null}
-                </div>
-                <p className="mt-4 max-w-xs leading-7 text-soluk">{a.metin}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="px-3 sm:px-5">
+        <div className="mx-auto max-w-[1240px] rounded-[40px] bg-lacivert px-5 py-16 text-beyaz sm:px-10 lg:py-20">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="max-w-2xl text-4xl font-extrabold tracking-[-.04em] sm:text-[56px] sm:leading-[1.02]">Ezber yok. İzle, dene, üret.</h2>
+            <ol className="mt-12 grid gap-6 md:grid-cols-3">
+              {adimlar.map((a, i) => (
+                <li key={a.ad} className={`rounded-[28px] p-7 ${a.ton}`}>
+                  <span className="text-6xl font-extrabold tracking-[-.05em] opacity-90">{i + 1}</span>
+                  <h3 className="mt-3 text-2xl font-extrabold">{a.ad}</h3>
+                  <p className="mt-2 leading-7 opacity-85">{a.metin}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       {/* Ücretsiz Modül 1 */}
-      <section className="bg-beyaz py-20 lg:py-24">
+      <section className="py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <h2 className="text-3xl font-bold tracking-[-.03em] sm:text-[44px] sm:leading-[1.1]">Python&apos;a ücretsiz başla</h2>
-              <p className="mt-3 text-lg text-soluk">Modül 1: Python&apos;a Giriş ve Temeller · {freeLessons.length} ders</p>
+              <h2 className="text-4xl font-extrabold tracking-[-.04em] sm:text-[56px] sm:leading-[1.02]">Python&apos;a ücretsiz başla</h2>
+              <p className="mt-3 text-lg text-soluk">
+                Modül 1: Python&apos;a Giriş ve Temeller, {freeLessons.length} ders
+              </p>
             </div>
-            <Link href="/ucretsiz-dersler" className="font-semibold text-mavi hover:underline">
+            <Link href="/ucretsiz-dersler" className="kf-btn kf-btn-beyaz-lacivert">
               Tüm ücretsiz dersler
             </Link>
           </div>
-          <ol className="mt-10 grid gap-x-8 sm:grid-cols-2">
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2">
             {freeLessons.map((l, i) => (
-              <li key={l.slug} className="border-t border-cizgi">
-                <a href={lessonUrl(l.slug)} className="group flex items-center gap-4 py-4">
-                  <span className="w-6 shrink-0 text-right font-semibold text-soluk">{i}</span>
-                  <span className="flex-1 font-medium group-hover:text-mavi">{l.title.replace(/^Bölüm \d+ · /, "")}</span>
-                  <Ok className="h-4 w-4 shrink-0 text-cizgi group-hover:text-mavi" />
+              <li key={l.slug}>
+                <a href={lessonUrl(l.slug)} className="kf-kart group flex items-center gap-4 bg-beyaz p-4 pr-5">
+                  <span
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold ${
+                      i === 0 ? "bg-sari text-lacivert" : "bg-mavi text-beyaz"
+                    }`}
+                  >
+                    {i}
+                  </span>
+                  <span className="flex-1 font-semibold leading-6">{l.title.replace(/^Bölüm \d+ · /, "")}</span>
+                  <Ok className="h-5 w-5 shrink-0 text-mavi transition group-hover:translate-x-1" />
                 </a>
               </li>
             ))}
@@ -192,51 +201,52 @@ export default function Home() {
       </section>
 
       {/* Eğitmen */}
-      <section className="py-20 lg:py-24">
+      <section className="bg-beyaz py-20 lg:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[auto_1fr]">
-          <img src="/nejdet-tut.jpg" alt="Nejdet Tut" width={220} height={220} className="h-44 w-44 rounded-[28px] object-cover sm:h-56 sm:w-56" />
+          <div className="relative">
+            <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[32px] bg-sari" aria-hidden="true" />
+            <img src="/nejdet-tut.jpg" alt="Nejdet Tut" width={240} height={240} className="relative h-48 w-48 rounded-[32px] border-2 border-lacivert object-cover sm:h-60 sm:w-60" />
+          </div>
           <div>
-            <p className="text-sm font-semibold text-mavi">Eğitmen</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-[-.03em]">{SITE.instructor.name}</h2>
+            <p className="font-bold text-mavi">Eğitmen</p>
+            <h2 className="mt-1 text-4xl font-extrabold tracking-[-.04em]">{SITE.instructor.name}</h2>
             <p className="mt-1 text-soluk">{SITE.instructor.role}</p>
             <p className="mt-5 max-w-2xl text-lg leading-8">{SITE.instructor.bio[0]}</p>
-            <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+            <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
               {["Python ve yazılım", "Yapay zekâ", "Robotik kodlama", "Uygulamalı öğrenme"].map((e) => (
-                <li key={e} className="rounded-full border border-cizgi bg-beyaz px-3 py-1.5">
+                <li key={e} className="rounded-full bg-mavi-zemin px-3.5 py-1.5 text-mavi">
                   {e}
                 </li>
               ))}
             </ul>
-            <Link href="/egitmen" className="mt-6 inline-block font-semibold text-mavi hover:underline">
+            <Link href="/egitmen" className="kf-btn kf-btn-mavi mt-7">
               Eğitmeni tanı
             </Link>
           </div>
         </div>
         <Gorusler tur="onceki" className="mx-auto mt-16 max-w-6xl px-5" />
+        <Gorusler tur="kodfuture" className="mx-auto mt-12 max-w-6xl px-5" />
       </section>
 
-      <Gorusler tur="kodfuture" className="mx-auto max-w-6xl px-5 pb-20" />
-
       {/* Kapanış */}
-      <section className="px-5 pb-20 lg:pb-24">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-lacivert px-8 py-12 text-beyaz sm:px-12 sm:py-14">
+      <section className="px-5 py-20 lg:py-24">
+        <div className="kf-kart relative mx-auto max-w-6xl overflow-hidden bg-sari px-8 py-12 sm:px-12 sm:py-16">
           <div className="max-w-xl">
-            <h2 className="text-3xl font-bold tracking-[-.03em] sm:text-4xl">Yeni dersleri ilk sen duy.</h2>
-            <p className="mt-4 leading-7 text-beyaz/75">
+            <h2 className="text-4xl font-extrabold tracking-[-.04em] sm:text-5xl">Yeni dersleri ilk sen duy.</h2>
+            <p className="mt-4 text-lg leading-8">
               Python dersleri her Salı ve Cuma yayında. Yeni alanlar ve kayıt duyuruları önce WhatsApp kanalında, Instagram ve YouTube&apos;da paylaşılır.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {SITE.social.map((s) => (
-                <a key={s.name} href={s.href} target="_blank" rel="noopener" className="rounded-xl bg-beyaz/10 px-5 py-3 font-semibold hover:bg-beyaz/20">
+            <div className="mt-8 flex flex-wrap gap-4">
+              {SITE.social.map((s, i) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noopener" className={`kf-btn ${i === 0 ? "kf-btn-lacivert" : "kf-btn-beyaz-lacivert"}`}>
                   {s.name}
                 </a>
               ))}
             </div>
           </div>
-          <img src="/maskot/robot-10.webp" alt="" className="pointer-events-none absolute bottom-0 right-8 hidden h-60 w-auto md:block" />
+          <img src="/maskot/robot-10.webp" alt="" className="pointer-events-none absolute -bottom-2 right-8 hidden h-72 w-auto md:block" />
         </div>
       </section>
     </>
   );
 }
-

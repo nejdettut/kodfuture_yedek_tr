@@ -30,7 +30,7 @@ export default function Links() {
             <Link
               href={i.href}
               {...(i.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-              className={`block rounded-xl px-5 py-4 font-semibold ${"primary" in i && i.primary ? "bg-sari text-lacivert" : "border border-cizgi bg-beyaz hover:border-mavi"}`}
+              className={`block px-5 py-4 font-bold ${"primary" in i && i.primary ? "kf-kart kf-kart-hover bg-sari" : "kf-kart kf-kart-hover bg-beyaz"}`}
             >
               {i.title}
               <span className="block text-xs font-medium opacity-70">{i.sub}</span>

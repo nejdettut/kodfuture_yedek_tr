@@ -20,19 +20,19 @@ export default function FreeLessons() {
   const defter = `${SITE.lmsUrl}/defterler/${pythonCourse.notebook.file}`;
   return (
     <>
-      <PageHero eyebrow="Python · Modül 1 · Ücretsiz" title="Python'a ücretsiz başla.">
+      <PageHero eyebrow="Python, Modül 1" title="Python'a ücretsiz başla." maskot="/maskot/robot-08.webp">
         <p>
           Programlamanın mantığından operatörlere kadar {freeLessons.length} ders. Her derste video, tarayıcıda çalışan kod örnekleri, alıştırmalar ve kısa bir test var.
         </p>
       </PageHero>
 
-      <section className="mx-auto max-w-6xl px-5 pb-10">
-        <a href={defter} className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] bg-mavi-zemin p-6 hover:ring-2 hover:ring-mavi/40">
+      <section className="mx-auto max-w-6xl px-5 pb-10 pt-14">
+        <a href={defter} className="flex flex-wrap items-center justify-between gap-4 kf-kart bg-sari p-6">
           <span>
             <span className="block text-lg font-semibold">{pythonCourse.notebook.title}</span>
             <span className="mt-1 block text-soluk">Modül 1 alıştırmaları tek defterde. İndir, Google Colab&apos;a yükle ve derslerle birlikte doldur.</span>
           </span>
-          <span className="rounded-xl bg-lacivert px-5 py-3 font-semibold text-beyaz">Defteri indir (.ipynb)</span>
+          <span className="kf-btn kf-btn-lacivert">Defteri indir (.ipynb)</span>
         </a>
       </section>
 
@@ -42,8 +42,8 @@ export default function FreeLessons() {
             const d = videoDurumu(l);
             return (
               <li key={l.slug}>
-                <a href={lessonUrl(l.slug)} className="flex h-full gap-5 rounded-[22px] border border-cizgi bg-beyaz p-6 hover:border-mavi">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lacivert text-lg font-bold text-sari">
+                <a href={lessonUrl(l.slug)} className="flex h-full gap-5 kf-kart bg-beyaz p-6">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-mavi text-lg font-extrabold text-beyaz">
                     {l.bolum}
                   </span>
                   <span className="min-w-0">

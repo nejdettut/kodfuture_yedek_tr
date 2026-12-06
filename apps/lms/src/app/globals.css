@@ -14,6 +14,9 @@
   --color-mavi-acik: #8fb3fb;  /* türetilmiş: lacivert zeminde okunur mavi (kod vurgusu) */
   --color-sari-zemin: #fff4cf; /* türetilmiş: sarı rozet zemini */
   --color-sari-koyu: #725300;  /* türetilmiş: sarı rozet metni */
+  --color-mavi-zemin: #eaf0fe;     /* türetilmiş */
+  --color-mavi-derin: #0c43b8;     /* türetilmiş: mavi zemin üstü desen ve düğme gölgesi */
+  --color-sari-derin: #c99700;     /* türetilmiş: sarı düğmenin alt gölgesi */
   --font-sans: "Poppins", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -25,6 +28,39 @@
   ::selection { background: var(--color-sari); color: var(--color-lacivert); }
   :focus-visible { outline: 3px solid var(--color-mavi); outline-offset: 3px; border-radius: 6px; }
 }
+
+/* v3 "canlı" tasarım: tok, basılabilir düğme ve kartlar. Alt gölge katı renk; basınca aşağı iner. */
+@layer components {
+  .kf-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border-radius: 1rem; padding: .9rem 1.5rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+    box-shadow: 0 5px 0 var(--kf-golge, var(--color-lacivert));
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .kf-btn:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 6px 0 var(--kf-golge, var(--color-lacivert)); }
+  .kf-btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--kf-golge, var(--color-lacivert)); }
+  .kf-btn-sari { background: var(--color-sari); color: var(--color-lacivert); --kf-golge: var(--color-sari-derin); }
+  .kf-btn-mavi { background: var(--color-mavi); color: var(--color-beyaz); --kf-golge: var(--color-mavi-derin); }
+  .kf-btn-beyaz { background: var(--color-beyaz); color: var(--color-lacivert); --kf-golge: var(--color-mavi-derin); }
+  .kf-btn-beyaz-lacivert { background: var(--color-beyaz); color: var(--color-lacivert); border: 2px solid var(--color-lacivert); --kf-golge: var(--color-lacivert); }
+  .kf-btn-lacivert { background: var(--color-lacivert); color: var(--color-beyaz); --kf-golge: #000c2b; }
+  .kf-btn-kucuk { padding: .6rem 1rem; border-radius: .8rem; font-size: .9rem; box-shadow: 0 4px 0 var(--kf-golge); }
+
+  .kf-kart {
+    border: 2px solid var(--color-lacivert); border-radius: 1.75rem;
+    box-shadow: 0 6px 0 var(--color-lacivert);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  a.kf-kart:hover, .kf-kart-hover:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--color-lacivert); }
+
+  /* Mavi zeminde logodaki » motifinden desen */
+  .kf-desen {
+    background-color: var(--color-mavi);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M30 34l14 14-14 14M46 34l14 14-14 14' fill='none' stroke='%230c43b8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 96px 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .kf-btn, .kf-kart { transition: none; } }
 
 /* Ders metni */
 @layer components {

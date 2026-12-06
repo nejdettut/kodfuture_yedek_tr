@@ -31,37 +31,39 @@ export default function PythonPage() {
 
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[1fr_1fr] lg:pt-20">
+      <section className="kf-desen rounded-b-[40px] text-beyaz">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 lg:grid-cols-[1fr_1fr] lg:pb-20 lg:pt-14">
         <div>
-          <Link href="/egitimler" className="text-[15px] font-medium text-soluk hover:text-mavi">
+          <Link href="/egitimler" className="inline-block rounded-full bg-lacivert px-3.5 py-1.5 text-sm font-semibold text-sari hover:text-beyaz">
             Eğitimler / Python ve Yazılım
           </Link>
-          <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-[-.04em] sm:text-[56px]">Sıfırdan kendi web uygulamana.</h1>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-soluk">{c.summary}</p>
-          <dl className="mt-8 grid max-w-lg grid-cols-4 gap-4 border-y border-cizgi py-5">
+          <h1 className="mt-4 text-[40px] font-extrabold leading-[1.02] tracking-[-.04em] sm:text-6xl">Sıfırdan kendi web uygulamana.</h1>
+          <p className="mt-5 max-w-xl text-lg leading-8 text-beyaz/90">{c.summary}</p>
+          <dl className="mt-8 grid max-w-lg grid-cols-4 gap-4 border-y-2 border-beyaz/25 py-5">
             {bilgiler.map(([k, v]) => (
               <div key={k}>
-                <dt className="text-sm text-soluk">{k}</dt>
-                <dd className="mt-1 font-semibold">{v}</dd>
+                <dt className="text-sm text-beyaz/75">{k}</dt>
+                <dd className="mt-1 text-lg font-extrabold">{v}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={ilk} className="rounded-xl bg-mavi px-6 py-3.5 font-semibold text-beyaz hover:bg-mavi-koyu">
+            <a href={ilk} className="kf-btn kf-btn-sari">
               Modül 1&apos;e ücretsiz başla
             </a>
-            <a href="#mufredat" className="rounded-xl border border-cizgi bg-beyaz px-6 py-3.5 font-semibold hover:border-lacivert">
+            <a href="#mufredat" className="kf-btn kf-btn-beyaz">
               Müfredatı gör
             </a>
           </div>
         </div>
         <Video {...c.introVideo} />
+      </div>
       </section>
 
       <section className="bg-beyaz py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <h2 className="text-3xl font-bold tracking-[-.03em] sm:text-4xl">Program sonunda neler yapabileceksin?</h2>
+            <h2 className="text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">Program sonunda neler yapabileceksin?</h2>
             <ul className="mt-8 space-y-4">
               {c.outcomes.map((o) => (
                 <li key={o} className="flex gap-3 text-lg leading-7">
@@ -103,9 +105,9 @@ export default function PythonPage() {
       </section>
 
       <section id="mufredat" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
-        <h2 className="text-3xl font-bold tracking-[-.03em] sm:text-4xl">{c.modules.length} modül, adım adım.</h2>
+        <h2 className="text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">{c.modules.length} modül, adım adım.</h2>
         <p className="mt-3 text-lg text-soluk">Modül 1 herkese açık. Diğer modüllerin kayıt tarihi ve fiyatı kesinleşince duyurulacak.</p>
-        <ol className="mt-10 divide-y divide-cizgi overflow-hidden rounded-[24px] border border-cizgi bg-beyaz">
+        <ol className="mt-10 kf-kart divide-y-2 divide-zemin overflow-hidden bg-beyaz">
           {c.modules.map((m, i) => (
             <li key={m.slug}>
               <details className="group" open={i === 0}>
@@ -148,16 +150,16 @@ export default function PythonPage() {
       </section>
 
       <section className="px-5 pb-20">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-[28px] bg-lacivert p-8 text-beyaz sm:flex-row sm:items-center sm:p-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 kf-kart bg-sari p-8 text-lacivert sm:flex-row sm:items-center sm:p-12">
           <div>
-            <h2 className="text-3xl font-bold tracking-[-.03em]">İlk adımı bugün at.</h2>
-            <p className="mt-2 text-beyaz/70">Modül 1 herkese açık: {c.modules[0].topics.length} ders, Colab defteri ve alıştırmalar.</p>
+            <h2 className="text-4xl font-extrabold tracking-[-.04em]">İlk adımı bugün at.</h2>
+            <p className="mt-2 text-lacivert/80">Modül 1 herkese açık: {c.modules[0].topics.length} ders, Colab defteri ve alıştırmalar.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href={ilk} className="rounded-xl bg-sari px-6 py-3.5 font-semibold text-lacivert hover:brightness-95">
+            <a href={ilk} className="kf-btn kf-btn-lacivert">
               İlk derse başla
             </a>
-            <a href={SITE.youtubeChannel} target="_blank" rel="noopener" className="rounded-xl border border-beyaz/25 px-6 py-3.5 font-semibold hover:border-beyaz">
+            <a href={SITE.youtubeChannel} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz-lacivert">
               YouTube&apos;da abone ol
             </a>
           </div>
