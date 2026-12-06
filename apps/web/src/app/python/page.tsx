@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE, lessonUrl, pythonCourse, videoCount } from "@kodfuture/content";
 import { Gorusler } from "@/components/Gorusler";
+import { BeklemeListesi } from "@/components/BeklemeListesi";
 import { Video } from "@/components/Video";
 
 export const revalidate = 600;
@@ -165,6 +166,13 @@ export default function PythonPage() {
             <a href={SITE.youtubeChannel} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz-lacivert">
               YouTube&apos;da abone ol
             </a>
+          </div>
+        </div>
+        <div className="kf-kart mx-auto mt-6 max-w-6xl bg-lacivert p-8 text-beyaz sm:p-12">
+          <h2 className="text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">Modül 2–8 açılınca haber al</h2>
+          <p className="mt-2 max-w-2xl leading-7 text-beyaz/80">Kayıt, fiyat ve başlangıç tarihi kesinleşince ilk sana e-posta gönderelim.</p>
+          <div className="mt-6">
+            <BeklemeListesi alan="python" koyu />
           </div>
         </div>
       </section>

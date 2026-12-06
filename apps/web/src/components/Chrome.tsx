@@ -5,6 +5,7 @@ import { ALANLAR } from "@/lib/alanlar";
 const nav = [
   { href: "/ucretsiz-dersler", label: "Ücretsiz dersler" },
   { href: "/egitmen", label: "Eğitmen" },
+  { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/sss", label: "SSS" },
 ];
 
@@ -54,6 +55,9 @@ export function Header() {
                   </span>
                 </Link>
               ))}
+              <Link href="/hangi-egitim" className="mt-1 block rounded-2xl bg-sari px-4 py-3 font-bold hover:brightness-95">
+                Hangi eğitim bana uygun? 3 soruluk test
+              </Link>
             </div>
           </details>
           {nav.map((l) => (

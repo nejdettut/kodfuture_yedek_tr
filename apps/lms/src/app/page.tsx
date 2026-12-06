@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { freeLessons, pythonCourse, videoCount } from "@kodfuture/content";
+import { IlerlemeCubugu } from "@/components/Ilerleme";
 
 export default function LmsHome() {
   return (
@@ -20,7 +21,11 @@ export default function LmsHome() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-5 py-14 md:grid-cols-[1.3fr_.7fr] lg:px-8">
+      <section className="mx-auto max-w-6xl px-5 pt-14 lg:px-8">
+        <IlerlemeCubugu />
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-6 px-5 py-10 md:grid-cols-[1.3fr_.7fr] lg:px-8">
         <Link href="/kurslar/python-giris" className="kf-kart block bg-sari p-8">
           <span className="inline-block rounded-full bg-lacivert px-3 py-1 text-xs font-bold text-sari">Kurs</span>
           <h2 className="mt-4 text-3xl font-extrabold tracking-[-.03em]">{pythonCourse.shortTitle}</h2>

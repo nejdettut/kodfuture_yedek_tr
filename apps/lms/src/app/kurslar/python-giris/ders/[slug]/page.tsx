@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE, allTopicSlugs, freeLessons, getLesson, getLockedTopic } from "@kodfuture/content";
 import { Blocks } from "@/components/Blocks";
+import { BeklemeListesi } from "@/components/BeklemeListesi";
+import { DersSonu } from "@/components/DersSonu";
 import { Sidebar, Video } from "@/components/Sidebar";
 
 export const revalidate = 600;
@@ -58,6 +60,7 @@ export default async function LessonPage({ params }: Props) {
             <div className="mt-6 max-w-3xl">
               <Blocks blocks={lesson.blocks} notebookHref={(f) => `/defterler/${f}`} />
             </div>
+            <DersSonu slug={lesson.slug} baslik={lesson.title} />
             <nav className="mt-12 flex max-w-3xl flex-wrap justify-between gap-3 border-t-2 border-cizgi pt-8" aria-label="Ders gezinme">
               {onceki ? (
                 <Link href={`/kurslar/python-giris/ders/${onceki.slug}`} className="kf-btn kf-btn-beyaz-lacivert whitespace-normal text-left text-sm">
@@ -84,6 +87,12 @@ export default async function LessonPage({ params }: Props) {
             <p className="mt-4 max-w-xl leading-7 text-beyaz/75">
               Bu ders, Modül 2–8 kaydıyla açılır. Kayıtlar, fiyat ve başlangıç tarihi kesinleştiğinde duyurulacak. O zamana kadar ücretsiz Modül 1 ile başlayabilirsin.
             </p>
+            <div className="mt-8 max-w-lg">
+              <p className="font-semibold">Kayıtlar açılınca haber al:</p>
+              <div className="mt-3">
+                <BeklemeListesi alan="python" koyu kaynak={`/ders/${slug}`} gizlilikUrl={`${SITE.siteUrl}/gizlilik`} />
+              </div>
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={`/kurslar/python-giris/ders/${freeLessons[0].slug}`} className="kf-btn kf-btn-sari">
                 Ücretsiz Modül 1
