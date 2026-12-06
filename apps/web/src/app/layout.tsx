@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: SITE.description,
   openGraph: { siteName: "Kodfuture", locale: "tr_TR", type: "website", images: ["/og.png"] },
   alternates: { canonical: "/" },
+  // Test sitesi (kodfuture.com.tr) arama motorlarına kapalı: Vercel'de KF_NOINDEX=1.
+  ...(process.env.KF_NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
