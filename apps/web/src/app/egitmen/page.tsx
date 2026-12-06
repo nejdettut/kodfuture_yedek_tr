@@ -49,7 +49,7 @@ export default function Instructor() {
         </div>
       </div>
       </section>
-      <Gorusler tur="onceki" className="mx-auto max-w-6xl px-5 py-20" />
+      <Gorusler tur="onceki" suzgec className="mx-auto max-w-6xl overflow-hidden px-5 py-20" />
     </>
   );
 }

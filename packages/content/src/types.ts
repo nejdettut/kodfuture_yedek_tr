@@ -76,4 +76,10 @@ export type Gorus = {
   kaynak?: string;
   /** Yazılı izin alındı mı? false ise sitede görünmez. */
   izin: boolean;
+  /** Eğitim türü: "Python", "Python + Yapay Zekâ", "Üretken Yapay Zekâ", "Genel", "Veli", "Grafik Tasarım". */
+  kategori?: string;
+  /** Ana sayfadaki seritte gösterilsin mi (veli ve grafik tasarım yorumları hayır). */
+  anasayfa?: boolean;
+  /** Kaynak teslim dosyasındaki kimlik (KOORDINASYON/TESLIM/2026-11-28_ogrenci-gorusleri/yorumlar.json). */
+  kaynakId?: number;
 };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE, lessonUrl, pythonCourse, videoCount } from "@kodfuture/content";
+import { Gorusler } from "@/components/Gorusler";
 import { Video } from "@/components/Video";
 
 export const revalidate = 600;
@@ -148,6 +149,8 @@ export default function PythonPage() {
           ))}
         </ol>
       </section>
+
+      <Gorusler tur="onceki" kategoriler={["Python", "Python + Yapay Zekâ"]} baslik="Python eğitimlerimden görüşler" className="mx-auto max-w-6xl overflow-hidden px-5 pb-20" />
 
       <section className="px-5 pb-20">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 kf-kart bg-sari p-8 text-lacivert sm:flex-row sm:items-center sm:p-12">

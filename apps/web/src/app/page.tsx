@@ -224,7 +224,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <Gorusler tur="onceki" className="mx-auto mt-16 max-w-6xl px-5" />
+        <Gorusler tur="onceki" anasayfa suzgec baslik="Nejdet Tut'un önceki kurslarından görüşler" className="mx-auto mt-20 max-w-6xl overflow-hidden px-5" />
         <Gorusler tur="kodfuture" className="mx-auto mt-12 max-w-6xl px-5" />
       </section>
 
