@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE, freeLessons, lessonUrl, pythonCourse, videoCount } from "@kodfuture/content";
 import { Ok } from "@/components/Chrome";
+import { CanliKod } from "@/components/CanliKod";
 import { Gorusler } from "@/components/Gorusler";
 import { ALANLAR } from "@/lib/alanlar";
 
@@ -65,19 +66,9 @@ export default function Home() {
               height={620}
               className="kf-giris absolute inset-x-0 bottom-[3%] mx-auto h-[94%] w-auto object-contain drop-shadow-[0_22px_24px_rgba(11,27,69,.35)]"
             />
-            {/* Derslerde tarayıcıda çalışan Python'dan bir an */}
-            <div className="kf-kart absolute -bottom-6 -left-3 w-[230px] bg-lacivert p-4 font-mono text-[13px] leading-6 sm:-left-8 sm:w-[260px]">
-              <div className="mb-2 flex gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-sari" />
-                <span className="h-2.5 w-2.5 rounded-full bg-mavi" />
-                <span className="h-2.5 w-2.5 rounded-full bg-beyaz/40" />
-              </div>
-              <p>
-                <span className="text-mavi-acik">print</span>(<span className="text-sari">&quot;Merhaba, gelecek!&quot;</span>)
-              </p>
-              <p className="text-beyaz/60">Merhaba, gelecek!</p>
-            </div>
-          </div>
+            {/* Tarayıcıda çalışan gerçek Python: ziyaretçi kodu değiştirip çalıştırabilir */}
+            <CanliKod className="absolute -bottom-10 -left-3 w-[260px] sm:-left-10 sm:w-[300px]" />
+                    </div>
         </div>
       </section>
 
@@ -87,6 +78,9 @@ export default function Home() {
           <div className="max-w-2xl">
             <h2 className="text-4xl font-extrabold tracking-[-.04em] sm:text-[56px] sm:leading-[1.02]">Ne öğrenmek istiyorsun?</h2>
             <p className="mt-4 text-lg leading-8 text-soluk">Dört alanda eğitim hazırlıyoruz. Python ve Yazılım şimdi açık; diğerleri sırayla açılacak.</p>
+            <Link href="/hangi-egitim" className="kf-btn kf-btn-beyaz-lacivert kf-btn-kucuk mt-6">
+              Emin değil misin? 3 soruluk testi çöz
+            </Link>
           </div>
 
           {/* Açık alan: Python */}

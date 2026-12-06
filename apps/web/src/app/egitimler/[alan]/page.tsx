@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SITE } from "@kodfuture/content";
 import { Gorusler } from "@/components/Gorusler";
+import { BeklemeListesi, type Alan } from "@/components/BeklemeListesi";
 import { ALANLAR, getAlan } from "@/lib/alanlar";
 
 // Alanla ilgili önceki eğitim görüşleri (yoksa bölüm görünmez).
@@ -36,15 +37,19 @@ export default async function AlanSayfasi({ params }: { params: Promise<{ alan: 
           <p className="mt-3 text-lg font-semibold">{a.kisa}</p>
           <p className="mt-6 max-w-xl text-lg leading-8">{a.aciklama}</p>
           <p className="mt-2 text-lacivert/75">Kimler için: {a.kitle}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {whatsapp ? (
-              <a href={whatsapp.href} target="_blank" rel="noopener" className="kf-btn kf-btn-lacivert">
-                Açılınca haber al
-              </a>
-            ) : null}
+          <h2 className="mt-8 text-xl font-extrabold">Açılınca haber al</h2>
+          <div className="mt-3">
+            <BeklemeListesi alan={a.slug as Alan} dugme="Haber ver" />
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/python" className="kf-btn kf-btn-beyaz-lacivert">
               Şimdilik Python ile başla
             </Link>
+            {whatsapp ? (
+              <a href={whatsapp.href} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz-lacivert">
+                WhatsApp kanalı
+              </a>
+            ) : null}
           </div>
         </div>
         <img src={a.maskot.src} alt={a.maskot.alt} className="mx-auto h-56 w-auto sm:h-72" />

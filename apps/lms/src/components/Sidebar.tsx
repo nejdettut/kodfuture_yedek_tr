@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE, pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
+import { TamamIsareti } from "./Ilerleme";
 
 export function Video({ youtubeVideoId, videoYayin, title }: { youtubeVideoId: string; videoYayin: string; title: string }) {
   if (videoAcik({ youtubeVideoId, videoYayin })) {
@@ -48,6 +49,7 @@ export function Sidebar({ current }: { current?: string }) {
                     className={`block rounded-lg px-2 py-1.5 leading-snug ${t.slug === current ? "bg-mavi font-semibold text-beyaz" : m.free ? "hover:bg-beyaz hover:text-mavi" : "text-soluk hover:bg-beyaz"}`}
                   >
                     {t.title}
+                    <TamamIsareti slug={t.slug} />
                   </Link>
                 </li>
               ))}

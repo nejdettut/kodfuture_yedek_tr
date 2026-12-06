@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE, pythonCourse, videoCount } from "@kodfuture/content";
 import { Video } from "@/components/Sidebar";
+import { IlerlemeCubugu } from "@/components/Ilerleme";
 
 export const revalidate = 600;
 
@@ -38,6 +39,9 @@ export default function CoursePage() {
     </section>
 
     <section className="mx-auto max-w-6xl px-5 py-14 lg:px-8">
+      <div className="mb-8">
+        <IlerlemeCubugu />
+      </div>
       <div className="space-y-5">
         {c.modules.map((m, i) => (
           <article key={m.slug} className={`kf-kart p-6 sm:p-8 ${m.free ? "bg-beyaz" : "bg-beyaz/70"}`}>
