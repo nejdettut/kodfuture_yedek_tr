@@ -8,7 +8,7 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
   const dogru = questions.filter((q, i) => secim[i] === q.answer).length;
   const bitti = Object.keys(secim).length === questions.length;
   return (
-    <section data-kf-quiz={JSON.stringify(questions.map((q) => [q.answer, q.explanation]))} className="my-8 rounded-3xl border border-cizgi bg-beyaz p-6" aria-label="Kendini test et">
+    <section data-kf-quiz={JSON.stringify(questions.map((q) => [q.answer, q.explanation]))} className="kf-kart my-8 bg-beyaz p-6" aria-label="Kendini test et">
       <h3 className="text-lg font-bold">✅ Kendini test et</h3>
       <ol className="mt-4 space-y-6">
         {questions.map((q, i) => (

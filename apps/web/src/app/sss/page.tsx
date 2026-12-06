@@ -21,9 +21,9 @@ const sorular: [string, string][] = [
 export default function Faq() {
   return (
     <>
-      <PageHero eyebrow="SSS" title="Sıkça sorulan sorular" />
-      <section className="mx-auto max-w-6xl px-5 pb-24">
-        <div className="max-w-3xl divide-y divide-cizgi overflow-hidden rounded-[24px] border border-cizgi bg-beyaz">
+      <PageHero eyebrow="SSS" title="Sıkça sorulan sorular" maskot="/maskot/robot-07.webp" />
+      <section className="mx-auto max-w-6xl px-5 pb-24 pt-14">
+        <div className="max-w-3xl kf-kart divide-y-2 divide-zemin overflow-hidden bg-beyaz">
           {sorular.map(([s, c], i) => (
             <details key={s} className="group" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-lg font-semibold hover:bg-zemin [&::-webkit-details-marker]:hidden">

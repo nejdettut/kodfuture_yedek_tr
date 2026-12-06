@@ -14,10 +14,10 @@ export default function Login() {
         Hesap, kurs kaydı ve ilerleme takibi Modül 2–8 kayıtlarıyla birlikte açılacak. Ücretsiz Modül 1 derslerini hesap açmadan hemen izleyebilirsin.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href={`/kurslar/python-giris/ders/${freeLessons[0].slug}`} className="rounded-full bg-sari px-6 py-3 font-bold text-lacivert">
-          Ücretsiz derslere git ↗
+        <Link href={`/kurslar/python-giris/ders/${freeLessons[0].slug}`} className="kf-btn kf-btn-sari">
+          Ücretsiz derslere git
         </Link>
-        <a href={SITE.youtubeChannel} target="_blank" rel="noopener" className="rounded-full border border-cizgi bg-beyaz px-6 py-3 font-bold hover:border-mavi">
+        <a href={SITE.youtubeChannel} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz-lacivert">
           Duyurular: {SITE.handle}
         </a>
       </div>

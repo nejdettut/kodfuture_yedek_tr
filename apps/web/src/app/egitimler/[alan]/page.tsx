@@ -22,20 +22,20 @@ export default async function AlanSayfasi({ params }: { params: Promise<{ alan: 
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-24 pt-14 lg:pt-20">
-      <div className={`grid items-center gap-10 rounded-[28px] ${a.ton} p-8 sm:p-12 md:grid-cols-[1fr_auto]`}>
+      <div className={`grid items-center gap-10 kf-kart bg-sari p-8 sm:p-12 md:grid-cols-[1fr_auto]`}>
         <div>
-          <span className="rounded-full bg-beyaz px-3 py-1 text-sm font-semibold text-soluk">Yakında</span>
-          <h1 className="mt-5 text-4xl font-bold tracking-[-.03em] sm:text-5xl">{a.ad}</h1>
-          <p className="mt-3 text-lg text-soluk">{a.kisa}</p>
+          <span className="rounded-full bg-lacivert px-3 py-1 text-sm font-semibold text-sari">Yakında</span>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-[-.04em] sm:text-6xl">{a.ad}</h1>
+          <p className="mt-3 text-lg font-semibold">{a.kisa}</p>
           <p className="mt-6 max-w-xl text-lg leading-8">{a.aciklama}</p>
-          <p className="mt-2 text-soluk">Kimler için: {a.kitle}</p>
+          <p className="mt-2 text-lacivert/75">Kimler için: {a.kitle}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {whatsapp ? (
-              <a href={whatsapp.href} target="_blank" rel="noopener" className="rounded-xl bg-mavi px-5 py-3 font-semibold text-beyaz hover:bg-mavi-koyu">
+              <a href={whatsapp.href} target="_blank" rel="noopener" className="kf-btn kf-btn-lacivert">
                 Açılınca haber al
               </a>
             ) : null}
-            <Link href="/python" className="rounded-xl border border-lacivert/20 bg-beyaz px-5 py-3 font-semibold hover:border-lacivert">
+            <Link href="/python" className="kf-btn kf-btn-beyaz-lacivert">
               Şimdilik Python ile başla
             </Link>
           </div>
@@ -47,7 +47,7 @@ export default async function AlanSayfasi({ params }: { params: Promise<{ alan: 
       <ul className="mt-5 grid gap-3 sm:grid-cols-3">
         {ALANLAR.filter((x) => x.slug !== a.slug).map((x) => (
           <li key={x.slug}>
-            <Link href={x.href} className="flex items-center gap-3 rounded-2xl border border-cizgi bg-beyaz p-4 hover:border-mavi">
+            <Link href={x.href} className="flex items-center gap-3 kf-kart bg-beyaz p-4">
               <img src={x.maskot.src} alt="" className="h-12 w-10 object-contain" />
               <span>
                 <span className="block font-semibold">{x.ad}</span>

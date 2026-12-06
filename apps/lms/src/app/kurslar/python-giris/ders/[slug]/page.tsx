@@ -40,8 +40,8 @@ export default async function LessonPage({ params }: Props) {
   return (
     <div className="mx-auto grid max-w-7xl gap-10 px-5 py-8 lg:grid-cols-[280px_1fr] lg:px-8">
       <aside className="order-2 lg:order-1 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-2">
-        <Link href="/kurslar/python-giris" className="mb-5 block text-xs font-bold uppercase tracking-[.18em] text-mavi">
-          ← Python Eğitim Programı
+        <Link href="/kurslar/python-giris" className="kf-btn kf-btn-beyaz-lacivert kf-btn-kucuk mb-6">
+          Python Eğitim Programı
         </Link>
         <Sidebar current={slug} />
       </aside>
@@ -49,46 +49,46 @@ export default async function LessonPage({ params }: Props) {
       <article className="order-1 min-w-0 lg:order-2">
         {lesson ? (
           <>
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-mavi">Modül 1 · {lesson.bolum === 0 ? "Giriş" : `Bölüm ${lesson.bolum}`} · ücretsiz</p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{lesson.title.replace(/^Bölüm \d+ · /, "")}</h1>
-            <p className="mt-3 text-lg leading-8 text-soluk">🎯 {lesson.goal}</p>
+            <p className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold">Modül 1, {lesson.bolum === 0 ? "Giriş" : `Bölüm ${lesson.bolum}`}</p>
+            <h1 className="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">{lesson.title.replace(/^Bölüm \d+ · /, "")}</h1>
+            <p className="mt-3 text-lg leading-8 text-soluk">{lesson.goal}</p>
             <div className="mt-6">
               <Video youtubeVideoId={lesson.youtubeVideoId} videoYayin={lesson.videoYayin} title={lesson.title} />
             </div>
             <div className="mt-6 max-w-3xl">
               <Blocks blocks={lesson.blocks} notebookHref={(f) => `/defterler/${f}`} />
             </div>
-            <nav className="mt-12 flex max-w-3xl flex-wrap justify-between gap-3 border-t border-cizgi pt-6" aria-label="Ders gezinme">
+            <nav className="mt-12 flex max-w-3xl flex-wrap justify-between gap-3 border-t-2 border-cizgi pt-8" aria-label="Ders gezinme">
               {onceki ? (
-                <Link href={`/kurslar/python-giris/ders/${onceki.slug}`} className="rounded-full border border-cizgi bg-beyaz px-5 py-3 text-sm font-bold hover:border-mavi">
-                  ← {onceki.title.replace(/^Bölüm \d+ · /, "")}
+                <Link href={`/kurslar/python-giris/ders/${onceki.slug}`} className="kf-btn kf-btn-beyaz-lacivert whitespace-normal text-left text-sm">
+                  Önceki: {onceki.title.replace(/^Bölüm \d+ · /, "")}
                 </Link>
               ) : (
                 <span />
               )}
               {sonraki ? (
-                <Link href={`/kurslar/python-giris/ders/${sonraki.slug}`} className="rounded-full bg-lacivert px-5 py-3 text-sm font-bold text-beyaz hover:bg-mavi">
-                  {sonraki.title.replace(/^Bölüm \d+ · /, "")} →
+                <Link href={`/kurslar/python-giris/ders/${sonraki.slug}`} className="kf-btn kf-btn-mavi whitespace-normal text-left text-sm">
+                  Sonraki: {sonraki.title.replace(/^Bölüm \d+ · /, "")}
                 </Link>
               ) : (
-                <Link href="/kurslar/python-giris" className="rounded-full bg-sari px-5 py-3 text-sm font-bold text-lacivert">
-                  Modül 1 tamam! Sırada Modül 2 →
+                <Link href="/kurslar/python-giris" className="kf-btn kf-btn-sari text-sm">
+                  Modül 1 tamam! Sırada Modül 2
                 </Link>
               )}
             </nav>
           </>
         ) : locked ? (
-          <div className="rounded-[2rem] bg-lacivert p-8 text-beyaz sm:p-12">
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-sari">🔒 {locked.module.title}</p>
+          <div className="kf-kart bg-lacivert p-8 text-beyaz sm:p-12">
+            <p className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold text-lacivert">{locked.module.title}</p>
             <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">{locked.topic.title}</h1>
             <p className="mt-4 max-w-xl leading-7 text-beyaz/75">
               Bu ders, Modül 2–8 kaydıyla açılır. Kayıtlar, fiyat ve başlangıç tarihi kesinleştiğinde duyurulacak. O zamana kadar ücretsiz Modül 1 ile başlayabilirsin.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/kurslar/python-giris/ders/${freeLessons[0].slug}`} className="rounded-full bg-sari px-6 py-3 font-bold text-lacivert">
-                Ücretsiz Modül 1 ↗
+              <Link href={`/kurslar/python-giris/ders/${freeLessons[0].slug}`} className="kf-btn kf-btn-sari">
+                Ücretsiz Modül 1
               </Link>
-              <a href={SITE.youtubeChannel} target="_blank" rel="noopener" className="rounded-full border border-beyaz/25 px-6 py-3 font-bold hover:border-sari">
+              <a href={SITE.youtubeChannel} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz">
                 Duyurular için abone ol
               </a>
             </div>

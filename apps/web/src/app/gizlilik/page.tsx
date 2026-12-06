@@ -13,7 +13,7 @@ export default function Privacy() {
   return (
     <>
       <PageHero eyebrow="Gizlilik" title="Gizlilik hakkında kısa bilgi" />
-      <section className="mx-auto max-w-3xl space-y-5 px-6 pb-20 text-lg leading-8 lg:px-10">
+      <section className="mx-auto max-w-3xl space-y-5 px-6 pb-20 pt-14 text-lg leading-8 lg:px-10">
         <p>Bu sitede şu anda üyelik, form veya ödeme bulunmuyor; senden herhangi bir kişisel veri istemiyor ve saklamıyoruz.</p>
         <p>Sitede reklam veya takip amaçlı çerez kullanılmıyor. Yazı tipleri kendi sunucumuzdan yüklenir.</p>
         <p>

@@ -74,7 +74,7 @@ export function PythonRunner({ code, editable = false, note }: { code: string; e
   }
 
   return (
-    <div data-kf-runner="" className="my-5 overflow-hidden rounded-2xl border border-lacivert/10 bg-lacivert text-beyaz">
+    <div data-kf-runner="" className="kf-kart my-5 overflow-hidden bg-lacivert text-beyaz">
       <div className="flex items-center justify-between border-b border-beyaz/10 px-4 py-2">
         <span className="font-mono text-xs text-beyaz/50">python</span>
         <div className="flex gap-2">
