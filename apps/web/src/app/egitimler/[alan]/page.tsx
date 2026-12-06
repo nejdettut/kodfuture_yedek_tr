@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SITE } from "@kodfuture/content";
+import { Gorusler } from "@/components/Gorusler";
 import { ALANLAR, getAlan } from "@/lib/alanlar";
+
+// Alanla ilgili önceki eğitim görüşleri (yoksa bölüm görünmez).
+const ALAN_GORUS: Record<string, { kategoriler: string[]; baslik: string }> = {
+  "yapay-zeka": { kategoriler: ["Python + Yapay Zekâ", "Üretken Yapay Zekâ"], baslik: "Yapay zekâ eğitimlerimden görüşler" },
+  "robotik-stem": { kategoriler: ["Veli"], baslik: "Velilerden görüşler" },
+};
 
 export function generateStaticParams() {
   return ALANLAR.filter((a) => a.durum === "yakinda").map((a) => ({ alan: a.slug }));
@@ -43,7 +50,11 @@ export default async function AlanSayfasi({ params }: { params: Promise<{ alan: 
         <img src={a.maskot.src} alt={a.maskot.alt} className="mx-auto h-56 w-auto sm:h-72" />
       </div>
 
-      <h2 className="mt-16 text-2xl font-semibold">Diğer alanlar</h2>
+      {ALAN_GORUS[a.slug] ? (
+        <Gorusler tur="onceki" kategoriler={ALAN_GORUS[a.slug].kategoriler} baslik={ALAN_GORUS[a.slug].baslik} className="mt-20 overflow-hidden" />
+      ) : null}
+
+      <h2 className="mt-16 text-2xl font-extrabold">Diğer alanlar</h2>
       <ul className="mt-5 grid gap-3 sm:grid-cols-3">
         {ALANLAR.filter((x) => x.slug !== a.slug).map((x) => (
           <li key={x.slug}>
