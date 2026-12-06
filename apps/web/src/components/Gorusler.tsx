@@ -16,7 +16,7 @@ export function Gorusler({ tur, className = "" }: { tur: Gorus["tur"]; className
   const b = BASLIK[tur];
   return (
     <section className={className} aria-labelledby={`gorus-${tur}`}>
-      <p className="text-xs font-bold uppercase tracking-[.2em] text-mavi">{b.ust}</p>
+      <p className="text-sm font-semibold text-mavi">{b.ust}</p>
       <h2 id={`gorus-${tur}`} className="mt-3 text-3xl font-extrabold sm:text-4xl">
         {b.baslik}
       </h2>

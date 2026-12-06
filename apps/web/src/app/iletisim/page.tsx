@@ -16,10 +16,10 @@ export default function Contact() {
           Sorularını, iş birliği ve kurum eğitimi taleplerini sosyal medya hesaplarımızdan iletebilirsin. Ders içeriğiyle ilgili sorular için ilgili YouTube videosunun altına yorum bırakman en hızlı yol.
         </p>
       </PageHero>
-      <section className="mx-auto max-w-7xl px-6 pb-20 lg:px-10">
+      <section className="mx-auto max-w-6xl px-5 pb-24">
         <SocialCards />
         <p className="mt-6 text-sm text-soluk">
-          Tüm platformlarda kullanıcı adımız: <b className="font-mono text-lacivert">{SITE.handle}</b>
+          Tüm platformlarda kullanıcı adımız: <b className="text-lacivert">{SITE.handle}</b>
         </p>
       </section>
     </>

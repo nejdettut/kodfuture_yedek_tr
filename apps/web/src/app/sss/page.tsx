@@ -22,12 +22,17 @@ export default function Faq() {
   return (
     <>
       <PageHero eyebrow="SSS" title="Sıkça sorulan sorular" />
-      <section className="mx-auto max-w-4xl px-6 pb-20 lg:px-10">
-        <div className="space-y-3">
+      <section className="mx-auto max-w-6xl px-5 pb-24">
+        <div className="max-w-3xl divide-y divide-cizgi overflow-hidden rounded-[24px] border border-cizgi bg-beyaz">
           {sorular.map(([s, c], i) => (
-            <details key={s} className="rounded-3xl border border-cizgi bg-beyaz p-6 open:border-mavi" open={i === 0}>
-              <summary className="cursor-pointer list-none text-lg font-bold [&::-webkit-details-marker]:hidden">{s}</summary>
-              <p className="mt-3 leading-7 text-soluk">{c}</p>
+            <details key={s} className="group" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-lg font-semibold hover:bg-zemin [&::-webkit-details-marker]:hidden">
+                {s}
+                <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" className="shrink-0 text-soluk transition group-open:rotate-180">
+                  <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+              </summary>
+              <p className="px-6 pb-6 leading-7 text-soluk">{c}</p>
             </details>
           ))}
         </div>
