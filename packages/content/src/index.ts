@@ -1,5 +1,6 @@
 import type { Course, CourseModule, Gorus, Lesson } from "./types";
 import modul1 from "../data/python-giris/modul-1.json";
+import modul2Acik from "../data/python-giris/modul-2-acik.json";
 import moduller from "../data/python-giris/moduller.json";
 import gorusVerisi from "../data/gorusler.json";
 
@@ -30,6 +31,9 @@ export const SITE = {
 } as const;
 
 const modul1Lessons = modul1 as Lesson[];
+/** Modül 2'nin herkese açık dersi: yalnızca Giriş (Nejdet 11.12.2026). Bölüm 1–5 kilitli; içerikleri ahlasegitim
+ * PR #22'deki modul-2-kayitli.json'da, videoları YouTube'da liste dışı — kayıt sistemiyle Nejdet açar. */
+const modul2AcikLessons = modul2Acik as Lesson[];
 
 const ucretliModuller: CourseModule[] = (moduller as Omit<CourseModule, "free">[]).map((m) => ({ ...m, free: false }));
 
@@ -68,10 +72,20 @@ export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);
 
 export const freeLessons: Lesson[] = modul1Lessons;
 
-export const getLesson = (slug: string) => modul1Lessons.find((l) => l.slug === slug);
+/** Ücretsiz izlenebilen tüm dersler: Modül 1 + Modül 2'nin açık dersleri (sırayla, önceki/sonraki gezintisi için). */
+export const openLessons: Lesson[] = [...modul1Lessons, ...modul2AcikLessons];
 
-/** Ücretli bir konu mu? (Modül 2–8) — sayfası kilitli gösterilir. */
+/** Modül 2'nin ücretsiz dersleri (site ve atölyede ayrıca gösterilir). */
+export const modul2OpenLessons: Lesson[] = modul2AcikLessons;
+
+/** Ücretli modüldeki bir konu yine de herkese açık mı? */
+export const isOpenTopic = (slug: string) => modul2AcikLessons.some((l) => l.slug === slug);
+
+export const getLesson = (slug: string) => openLessons.find((l) => l.slug === slug);
+
+/** Ücretli bir konu mu? (Modül 2–8; açık dersler hariç) — sayfası kilitli gösterilir. */
 export function getLockedTopic(slug: string) {
+  if (isOpenTopic(slug)) return undefined;
   for (const m of ucretliModuller) {
     const t = m.topics.find((x) => x.slug === slug);
     if (t) return { module: m, topic: t };
