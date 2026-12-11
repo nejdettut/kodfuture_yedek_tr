@@ -1,5 +1,11 @@
 # DURUM — her oturum sonunda güncelle
 
+> **CANLI (11.12.2026, Nejdet onayıyla): Bu depo artık kodfuture.com ve atolye.kodfuture.com'u yayınlıyor.**
+> Vercel: kodfuture-web (apps/web) → kodfuture.com · kodfuture-atolye (apps/lms) → atolye.kodfuture.com · kodfuture-yedek-tr (KF_NOINDEX=1) → kodfuture.com.tr · kodfuture-atolye-tr (KF_NOINDEX=1) → atolye.kodfuture.com.tr. `main`'e her birleştirme dördüne de yayınlanır.
+> Eski depo ahlasegitim yayından kaldırıldı (silinmedi). Taşımada eksik olan #24 (3 öğrenci görüşü) buraya aktarıldı. Geri dönüş: kodfuture-web → Deployments → 7feebb8 → Instant Rollback.
+> Canlıda onay bekleyenler: gizlilik metni hâlâ TASLAK (hukuki inceleme yok); 49 Google yorumu Nejdet'in 11.12 taşıma talimatıyla yayında.
+> **Açık iş:** ahlasegitim PR #22 (Modül 2 Giriş, 25.12) bitince buraya taşınacak; Sidebar/ders sayfası/ücretsiz dersler yeni tasarımla elle birleştirilecek.
+
 _Son güncelleme: 05.12.2026 11:30 · Claude_
 
 **Rol değişikliği (29.11):** Tüm üretim işi Claude'da; ChatGPT yalnızca PR inceler. Nejdet'in yapacağı: ChatGPT'nin GitHub erişimini yalnızca okuma/yorum olacak şekilde sınırlamak.
