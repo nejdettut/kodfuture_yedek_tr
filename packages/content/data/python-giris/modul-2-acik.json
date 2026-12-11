@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "modul-2-giris",
+    "bolum": 0,
+    "title": "Modül 2 Giriş: Karar ve Döngü Yapıları",
+    "goal": "Modül 2'nin hedeflerini ve 5 bölümlük yol haritasını tanıyacaksın: karar veren ve tekrar eden programlar.",
+    "youtubeVideoId": "",
+    "videoYayin": "2026-12-25T18:00:00+03:00",
+    "blocks": [
+      {
+        "type": "download",
+        "file": "Modul_02_Karar_ve_Dongu_Yapilari.ipynb",
+        "title": "Modül 2 defteri",
+        "note": "Modül 2 defteri ve bölümleri kayıtlı öğrencilere açılır. Giriş videosunu ücretsiz izleyebilirsin.",
+        "locked": true
+      },
+      {
+        "type": "markdown",
+        "markdown": "**Süre:** 12 ders saati\n\n**Bu modülün sonunda şunları yapabileceksiniz:**\n\n* `if`, `elif`, `else` ile programın **duruma göre karar vermesini** sağlamak\n* **Girinti** kuralını ve kod bloklarını doğru kullanmak\n* `for` döngüsü ve `range()` ile bir işi **istenen kadar tekrar** ettirmek\n* Döngülerle **toplama, sayma ve arama** yapmak\n* `while` ile bir koşul sağlandığı sürece çalışan programlar yazmak; `break`, `continue`, `pass` ile **akışı kontrol etmek**\n* **İç içe döngülerle** tablo ve desen üretmek\n\n| Bölüm | Konu | Ders |\n|---|---|---|\n| 1 | Koşullu İfadeler: if – elif – else | 3 |\n| 2 | for Döngüsü ve range() | 3 |\n| 3 | while, break, continue, pass | 3 |\n| 4 | İç İçe Döngüler | 2 |\n| 5 | Modül 2 Uygulamaları ve Ödev 2 | 1 |\n\n> 📌 **Ön koşul:** Modül 1 (değişkenler, `input()`, f-string, operatörler). Özellikle karşılaştırma ve mantıksal operatörler bu modülün temelidir."
+      }
+    ]
+  }
+]
