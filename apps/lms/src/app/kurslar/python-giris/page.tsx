@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE, pythonCourse, videoCount } from "@kodfuture/content";
+import { SITE, isOpenTopic, pythonCourse, videoCount } from "@kodfuture/content";
 import { Video } from "@/components/Sidebar";
 import { IlerlemeCubugu } from "@/components/Ilerleme";
 
@@ -48,20 +48,23 @@ export default function CoursePage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl font-extrabold">{m.title}</h2>
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${m.free ? "bg-sari text-lacivert" : "bg-lacivert text-beyaz"}`}>
-                {m.free ? "Ücretsiz" : "Yakında"}
+                {m.free ? "Ücretsiz" : m.topics.some((t) => isOpenTopic(t.slug)) ? "Giriş ücretsiz" : "Yakında"}
               </span>
             </div>
             <ol className="mt-4 grid gap-1 sm:grid-cols-2">
               {m.topics.map((t) => (
                 <li key={t.slug}>
-                  <Link href={`/kurslar/python-giris/ders/${t.slug}`} className={`block rounded-xl px-3 py-2 text-sm ${m.free ? "hover:bg-zemin hover:text-mavi" : "text-soluk hover:bg-zemin"}`}>
+                  <Link href={`/kurslar/python-giris/ders/${t.slug}`} className={`block rounded-xl px-3 py-2 text-sm ${m.free || isOpenTopic(t.slug) ? "hover:bg-zemin hover:text-mavi" : "text-soluk hover:bg-zemin"}`}>
                     {t.title}
+                    {!m.free && isOpenTopic(t.slug) ? <span className="ml-1.5 rounded-full bg-sari px-2 py-0.5 text-[11px] font-bold text-lacivert">Ücretsiz</span> : null}
                   </Link>
                 </li>
               ))}
             </ol>
             {i === 0 ? null : (
-              <p className="mt-3 text-xs text-soluk">Bu modülün ilk videosu YouTube&apos;da herkese açık olacak.</p>
+              <p className="mt-3 text-xs text-soluk">
+                {m.topics.some((t) => isOpenTopic(t.slug)) ? "\"Ücretsiz\" işaretli ders herkese açık; diğerleri kayıtla açılır." : "Bu modülün ilk videosu YouTube'da herkese açık olacak."}
+              </p>
             )}
           </article>
         ))}
