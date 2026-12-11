@@ -3,39 +3,59 @@ import { PageHero } from "@/components/Chrome";
 
 export const metadata: Metadata = {
   title: "Gizlilik",
-  description: "Kodfuture web sitesinde kişisel veri işlenmesi hakkında bilgi.",
+  description: "Kodfuture web sitesinde kişisel verilerin işlenmesi hakkında aydınlatma metni.",
   alternates: { canonical: "/gizlilik" },
-  robots: { index: false },
 };
 
-// TASLAK (06.12: form ve geri bildirim eklendi, yalnızca test sitesi; kodfuture.com'a taşımadan önce Nejdet onayı): Hukuki inceleme (KVKK aydınlatma metni, çerez politikası) kayıt ve ödeme açılmadan önce tamamlanacak (PLAN_FAZ1 §3.1).
+// Nejdet 12.12.2026'da yayımlanmasını onayladı. Kayıt ve ödeme sistemi açıldığında güncellenecek (PLAN_FAZ1 §3.1).
 export default function Privacy() {
   return (
     <>
-      <PageHero eyebrow="Gizlilik" title="Gizlilik hakkında kısa bilgi" />
+      <PageHero eyebrow="Gizlilik" title="Gizlilik ve kişisel veriler" />
       <section className="mx-auto max-w-3xl space-y-5 px-6 pb-20 pt-14 text-lg leading-8 lg:px-10">
+        <h2 className="text-2xl font-extrabold">Veri sorumlusu</h2>
+        <p>
+          Bu sitede kişisel verilerin işlenmesinden 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında Kodfuture adına Nejdet Tut sorumludur.
+          İletişim: <a href="mailto:info@kodfuture.com" className="font-semibold text-mavi underline">info@kodfuture.com</a>
+        </p>
+
+        <h2 className="pt-4 text-2xl font-extrabold">Hangi bilgileri, neden alıyoruz?</h2>
         <p>Bu sitede üyelik ve ödeme bulunmuyor. Yalnızca iki durumda senden bilgi alıyoruz ve ikisi de isteğe bağlı:</p>
         <ul className="list-disc space-y-3 pl-6">
           <li>
             <b>&quot;Açılınca haber al&quot; formu:</b> E-posta adresin ve ilgilendiğin eğitim alanı. Yalnızca o eğitim açıldığında sana duyuru göndermek için
-            kullanılır; başka amaçla kullanılmaz, kimseyle paylaşılmaz ve satılmaz.
+            kullanılır; başka amaçla kullanılmaz, kimseyle paylaşılmaz ve satılmaz. Formu göndermeden önce verdiğin onaya (açık rıza) dayanır.
           </li>
           <li>
             <b>Ders sonu geri bildirimi:</b> Verdiğin puan, yazdığın görüş ve istersen adın. Dersleri geliştirmek için kullanılır. Görüşün yalnızca
             &quot;paylaşılabilir&quot; kutusunu işaretlersen ve eğitmenin onayıyla, adının baş harfleriyle sitede yayımlanabilir.
           </li>
         </ul>
+
+        <h2 className="pt-4 text-2xl font-extrabold">Nerede ve ne kadar saklanıyor?</h2>
         <p>
-          Bu bilgiler Avrupa Birliği&apos;ndeki (Frankfurt) Supabase sunucularında saklanır. Kaydının silinmesini istersen sosyal medya hesaplarımızdan
-          ya da www.nejdettut.com üzerinden yazman yeterli; en geç 30 gün içinde silinir.
+          Bu bilgiler Avrupa Birliği&apos;ndeki (Almanya, Frankfurt) Supabase sunucularında saklanır; bu nedenle yurt dışına aktarılmış olur. Formu gönderirken
+          verdiğin onay bu aktarımı da kapsar. E-posta adresin ilgili eğitim duyurusu yapılana ya da sen silinmesini isteyene kadar, geri bildirimler ise
+          dersler yayında olduğu sürece saklanır.
         </p>
         <p>Atölyedeki ders ilerlemen ve rozet bilgilerin yalnızca kendi tarayıcında saklanır; bize gönderilmez.</p>
+
+        <h2 className="pt-4 text-2xl font-extrabold">Haklarını nasıl kullanırsın?</h2>
+        <p>
+          KVKK&apos;nın 11. maddesi uyarınca verilerinin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini isteme ve onayını geri alma
+          hakların var. Bunun için <a href="mailto:info@kodfuture.com" className="font-semibold text-mavi underline">info@kodfuture.com</a> adresine,
+          sosyal medya hesaplarımıza ya da www.nejdettut.com üzerinden yazman yeterli; talebin en geç 30 gün içinde sonuçlandırılır.
+        </p>
+
+        <h2 className="pt-4 text-2xl font-extrabold">Çerezler ve videolar</h2>
         <p>Sitede reklam veya takip amaçlı çerez kullanılmıyor. Yazı tipleri kendi sunucumuzdan yüklenir.</p>
         <p>
           Ders videoları YouTube&apos;un gizlilik odaklı <code className="rounded bg-beyaz px-1.5 py-0.5 font-mono text-base">youtube-nocookie.com</code> oynatıcısıyla gösterilir. Bir videoyu oynattığında YouTube&apos;un kendi gizlilik koşulları geçerlidir.
         </p>
-        <p className="rounded-2xl bg-sari-zemin p-5 text-base text-sari-koyu">
-          Bu metin taslaktır. Kayıt ve ödeme sistemi açılmadan önce tam KVKK aydınlatma metni, çerez politikası ve mesafeli satış sözleşmesi bu sayfada yayımlanacaktır.
+
+        <p className="kf-kart bg-sari-zemin p-5 text-base">
+          Son güncelleme: 12 Aralık 2026. Kayıt ve ödeme sistemi açıldığında bu metin güncellenecek; mesafeli satış sözleşmesi ve iade koşulları ayrıca
+          yayımlanacaktır.
         </p>
       </section>
     </>
