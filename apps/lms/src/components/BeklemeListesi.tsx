@@ -63,7 +63,7 @@ export function BeklemeListesi({
       <label className={`mt-3 flex items-start gap-2.5 text-sm leading-6 ${koyu ? "text-beyaz/85" : ""}`}>
         <input type="checkbox" checked={onay} onChange={(e) => setOnay(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#1663F5]" required />
         <span>
-          E-postamın yalnızca bu duyuru için kullanılmasını kabul ediyorum. İstediğim zaman silinmesini isteyebilirim.{" "}
+          E-postamın yalnızca bu duyuru için kullanılmasını ve AB&apos;deki (Frankfurt) sunucularda saklanmasını kabul ediyorum. İstediğim zaman silinmesini isteyebilirim.{" "}
           <a href={gizlilikUrl} className="font-semibold underline">
             Gizlilik
           </a>
