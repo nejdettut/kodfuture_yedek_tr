@@ -1,6 +1,30 @@
 [
  {
   "tur": "onceki",
+  "metin": "Ders ayrıntılı ve bilgilendirici. Hocam anlamamız için çok uğraşıyor.",
+  "ad": "A. D.",
+  "unvan": "Öğrenci",
+  "baglam": "Otomasyon ve yapay zekâ araçları eğitimi · 2026",
+  "izin": true
+ },
+ {
+  "tur": "onceki",
+  "metin": "Dersimiz çok eğlenceli. Öğretmenimiz yönlendirme konusunda çok etkili.",
+  "ad": "E.",
+  "unvan": "Öğrenci",
+  "baglam": "Otomasyon ve yapay zekâ araçları eğitimi · 2026",
+  "izin": true
+ },
+ {
+  "tur": "onceki",
+  "metin": "İlk defa öğreniyorum. Konuyu tekrar etmem gerekecek. Ama öğretmenim çok sabırlı, çok anlayışlı.",
+  "ad": "S.",
+  "unvan": "Öğrenci",
+  "baglam": "Otomasyon ve yapay zekâ araçları eğitimi · 2026",
+  "izin": true
+ },
+ {
+  "tur": "onceki",
   "metin": "Nejdet hocam gerçekten iyi anlatıyor ama nasıl anlatıyor! Anlatılmaz yaşanır der susarım, o derece.",
   "ad": "Abdullah Tuğşat K.",
   "unvan": "",
