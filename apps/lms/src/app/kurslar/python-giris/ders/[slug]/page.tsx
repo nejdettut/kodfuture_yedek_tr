@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE, allTopicSlugs, freeLessons, getLesson, getLockedTopic } from "@kodfuture/content";
+import { SITE, allTopicSlugs, freeLessons, getLesson, getLockedTopic, isOpenTopic, openLessons } from "@kodfuture/content";
 import { Blocks } from "@/components/Blocks";
 import { BeklemeListesi } from "@/components/BeklemeListesi";
 import { DersSonu } from "@/components/DersSonu";
@@ -35,9 +35,9 @@ export default async function LessonPage({ params }: Props) {
   const locked = lesson ? undefined : getLockedTopic(slug);
   if (!lesson && !locked) notFound();
 
-  const i = lesson ? freeLessons.indexOf(lesson) : -1;
-  const onceki = i > 0 ? freeLessons[i - 1] : undefined;
-  const sonraki = i >= 0 && i < freeLessons.length - 1 ? freeLessons[i + 1] : undefined;
+  const i = lesson ? openLessons.indexOf(lesson) : -1;
+  const onceki = i > 0 ? openLessons[i - 1] : undefined;
+  const sonraki = i >= 0 && i < openLessons.length - 1 ? openLessons[i + 1] : undefined;
 
   return (
     <div className="mx-auto grid max-w-7xl gap-10 px-5 py-8 lg:grid-cols-[280px_1fr] lg:px-8">
@@ -51,7 +51,7 @@ export default async function LessonPage({ params }: Props) {
       <article className="order-1 min-w-0 lg:order-2">
         {lesson ? (
           <>
-            <p className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold">Modül 1, {lesson.bolum === 0 ? "Giriş" : `Bölüm ${lesson.bolum}`}</p>
+            <p className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold">Modül {isOpenTopic(lesson.slug) ? 2 : 1}, {lesson.bolum === 0 ? "Giriş" : `Bölüm ${lesson.bolum}`}</p>
             <h1 className="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">{lesson.title.replace(/^Bölüm \d+ · /, "")}</h1>
             <p className="mt-3 text-lg leading-8 text-soluk">{lesson.goal}</p>
             <div className="mt-6">
@@ -75,7 +75,7 @@ export default async function LessonPage({ params }: Props) {
                 </Link>
               ) : (
                 <Link href="/kurslar/python-giris" className="kf-btn kf-btn-sari text-sm">
-                  Modül 1 tamam! Sırada Modül 2
+                  Ücretsiz dersler tamam! Kurs sayfasına dön
                 </Link>
               )}
             </nav>
