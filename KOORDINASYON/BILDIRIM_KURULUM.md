@@ -1,3 +1,6 @@
+> **DURUM (13.12.2026, Nejdet onayıyla):** Edge Function `yeni-kayit-bildirim` Supabase'e kuruldu (verify_jwt kapalı, gizli başlık kontrolü açık; gizli değer kurulu sürümde ve veritabanı tetikleyicisinde gömülü, git'te YOK). İki tabloya AFTER INSERT tetikleyicileri uygulandı. Gizlilik metni ve form onay metni güncellendi.
+> **Kalan tek adım:** Supabase → Edge Functions → Secrets'a `RESEND_API_KEY` ve `BILDIRIM_EPOSTA` eklemek. `BILDIRIM_GONDEREN` boşsa `Kodfuture <onboarding@resend.dev>` kullanılır. Aşağıdaki 3–4. adımlar (deploy ve migration) artık gerekmez.
+
 # Yeni kayıt e-posta bildirimi — kurulum
 
 _Hazırlayan: Claude · 13.12.2026 · Durum: HAZIR, ETKİNLEŞTİRİLMEDİ (hesap/gizli değer/Supabase işlemi Nejdet'e ait)_

@@ -70,7 +70,7 @@ Deno.serve(async (istek: Request): Promise<Response> => {
 
   const anahtar = Deno.env.get("RESEND_API_KEY");
   const alici = Deno.env.get("BILDIRIM_EPOSTA");
-  const gonderen = Deno.env.get("BILDIRIM_GONDEREN");
+  const gonderen = Deno.env.get("BILDIRIM_GONDEREN") || "Kodfuture <onboarding@resend.dev>";
   if (!anahtar || !alici || !gonderen) return json({ hata: "yapilandirma-eksik" }, 500);
 
   let yuk: WebhookYuku;

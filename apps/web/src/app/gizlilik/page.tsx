@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gizlilik" },
 };
 
-// Nejdet 12.12.2026'da yayımlanmasını onayladı. Kayıt ve ödeme sistemi açıldığında güncellenecek (PLAN_FAZ1 §3.1).
+// Nejdet 12.12.2026'da yayımlanmasını onayladı; 13.12.2026'da Resend bildirim paragrafını onayladı. Kayıt ve ödeme sistemi açıldığında güncellenecek (PLAN_FAZ1 §3.1).
 export default function Privacy() {
   return (
     <>
@@ -38,6 +38,11 @@ export default function Privacy() {
           verdiğin onay bu aktarımı da kapsar. E-posta adresin ilgili eğitim duyurusu yapılana ya da sen silinmesini isteyene kadar, geri bildirimler ise
           dersler yayında olduğu sürece saklanır.
         </p>
+        <p>
+          Formu gönderdiğinde, kaydından haberdar olabilmemiz için e-posta adresin, seçtiğin alan ve (geri bildirimde) yazdığın bilgiler, bildirim e-postası
+          göndermek amacıyla Amerika Birleşik Devletleri&apos;nde bulunan Resend e-posta hizmeti üzerinden yalnızca Kodfuture yöneticisine iletilir; bu
+          hizmet bilgilerini başka bir amaçla kullanmaz ve verdiğin onay bu yurt dışı aktarımı da kapsar.
+        </p>
         <p>Atölyedeki ders ilerlemen ve rozet bilgilerin yalnızca kendi tarayıcında saklanır; bize gönderilmez.</p>
 
         <h2 className="pt-4 text-2xl font-extrabold">Haklarını nasıl kullanırsın?</h2>
@@ -54,7 +59,7 @@ export default function Privacy() {
         </p>
 
         <p className="kf-kart bg-sari-zemin p-5 text-base">
-          Son güncelleme: 12 Aralık 2026. Kayıt ve ödeme sistemi açıldığında bu metin güncellenecek; mesafeli satış sözleşmesi ve iade koşulları ayrıca
+          Son güncelleme: 13 Aralık 2026. Kayıt ve ödeme sistemi açıldığında bu metin güncellenecek; mesafeli satış sözleşmesi ve iade koşulları ayrıca
           yayımlanacaktır.
         </p>
       </section>
