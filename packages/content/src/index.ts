@@ -4,6 +4,7 @@ import modul2Acik from "../data/python-giris/modul-2-acik.json";
 import modul3Acik from "../data/python-giris/modul-3-acik.json";
 import moduller from "../data/python-giris/moduller.json";
 import gorusVerisi from "../data/gorusler.json";
+import dersMetinleri from "../data/python-giris/ders-metinleri.json";
 
 export type * from "./types";
 
@@ -91,6 +92,9 @@ export const lessonModulNo = (slug: string) =>
 
 /** Ücretli modüldeki bir konu yine de herkese açık mı? */
 export const isOpenTopic = (slug: string) => [...modul2AcikLessons, ...modul3AcikLessons].some((l) => l.slug === slug);
+
+/** Videonun konuşma metni (erişilebilirlik + SEO). Yalnızca onaylı dersler için vardır. */
+export const getDersMetni = (slug: string): string[] | undefined => (dersMetinleri as Record<string, string[]>)[slug];
 
 export const getLesson = (slug: string) => openLessons.find((l) => l.slug === slug);
 

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE, allTopicSlugs, freeLessons, getLesson, getLockedTopic, isOpenTopic, lessonModulNo, openLessons } from "@kodfuture/content";
+import { SITE, allTopicSlugs, freeLessons, getDersMetni, getLesson, getLockedTopic, isOpenTopic, lessonModulNo, openLessons, videoAcik } from "@kodfuture/content";
 import { Blocks } from "@/components/Blocks";
 import { BeklemeListesi } from "@/components/BeklemeListesi";
+import { DersMetni } from "@/components/DersMetni";
 import { DersSonu } from "@/components/DersSonu";
 import { Sidebar, Video } from "@/components/Sidebar";
 
@@ -57,6 +58,7 @@ export default async function LessonPage({ params }: Props) {
             <div className="mt-6">
               <Video youtubeVideoId={lesson.youtubeVideoId} videoYayin={lesson.videoYayin} title={lesson.title} />
             </div>
+            {videoAcik(lesson) && getDersMetni(lesson.slug) ? <DersMetni paragraflar={getDersMetni(lesson.slug)!} /> : null}
             <div className="mt-6 max-w-3xl">
               <Blocks blocks={lesson.blocks} notebookHref={(f) => `/defterler/${f}`} />
             </div>
