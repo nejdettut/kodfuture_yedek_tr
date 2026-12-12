@@ -17,9 +17,11 @@ for (const [id, s] of Object.entries(slug)) {
 }
 writeFileSync(dersYolu, JSON.stringify(dersler, null, 1) + "\n");
 
-// Modül 2: Giriş herkese açık (modul-2-acik.json); Bölüm 1–5 kilitli, liste dışı videolar (modul-2-kayitli.json, sitede içe aktarılmaz)
+// Modül 2–3: Giriş herkese açık (modul-2-acik.json); Bölüm 1–5 kilitli, liste dışı videolar (modul-2-kayitli.json, sitede içe aktarılmaz)
 for (const [yol, eslesme] of [
   ["packages/content/data/python-giris/modul-2-acik.json", { m02_00: "modul-2-giris" }],
+  ["packages/content/data/python-giris/modul-3-acik.json", { m03_00: "modul-3-giris" }],
+  ["packages/content/data/python-giris/modul-3-kayitli.json", { m03_01: "m3-b1-listeler-list", m03_02: "m3-b2-tuple-ve-set", m03_03: "m3-b3-sozlukler-dict", m03_04: "m3-b4-string-metin-islemleri", m03_05: "m3-b5-veri-yapisi-secimi" }],
   ["packages/content/data/python-giris/modul-2-kayitli.json", { m02_01: "m2-b1-kosullu-ifadeler-if", m02_02: "m2-b2-for-dongusu-ve", m02_03: "m2-b3-while-break-continue", m02_04: "m2-b4-ic-ice-donguler", m02_05: "m2-b5-modul-2-uygulamalari" }],
 ]) {
   if (!existsSync(yol)) continue;

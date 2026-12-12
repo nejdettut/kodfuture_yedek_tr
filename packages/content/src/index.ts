@@ -1,6 +1,7 @@
 import type { Course, CourseModule, Gorus, Lesson } from "./types";
 import modul1 from "../data/python-giris/modul-1.json";
 import modul2Acik from "../data/python-giris/modul-2-acik.json";
+import modul3Acik from "../data/python-giris/modul-3-acik.json";
 import moduller from "../data/python-giris/moduller.json";
 import gorusVerisi from "../data/gorusler.json";
 
@@ -34,6 +35,9 @@ const modul1Lessons = modul1 as Lesson[];
 /** Modül 2'nin herkese açık dersi: yalnızca Giriş (Nejdet 11.12.2026). Bölüm 1–5 kilitli; içerikleri modul-2-kayitli.json'da
  * (sitede içe aktarılmaz), videoları YouTube'da liste dışı — kayıt sistemiyle Nejdet açar. */
 const modul2AcikLessons = modul2Acik as Lesson[];
+/** Modül 3'ün herkese açık dersi: yalnızca Giriş (video 5 Ocak 2027 18:00; Nejdet 12.12.2026). Bölüm 1–5 kilitli; içerikleri
+ * modul-3-kayitli.json'da (sitede içe aktarılmaz), videoları YouTube'da liste dışı. */
+const modul3AcikLessons = modul3Acik as Lesson[];
 
 const ucretliModuller: CourseModule[] = (moduller as Omit<CourseModule, "free">[]).map((m) => ({ ...m, free: false }));
 
@@ -72,14 +76,21 @@ export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);
 
 export const freeLessons: Lesson[] = modul1Lessons;
 
-/** Ücretsiz izlenebilen tüm dersler: Modül 1 + Modül 2'nin açık dersleri (sırayla, önceki/sonraki gezintisi için). */
-export const openLessons: Lesson[] = [...modul1Lessons, ...modul2AcikLessons];
+/** Ücretsiz izlenebilen tüm dersler: Modül 1 + Modül 2–3'ün açık dersleri (sırayla, önceki/sonraki gezintisi için). */
+export const openLessons: Lesson[] = [...modul1Lessons, ...modul2AcikLessons, ...modul3AcikLessons];
 
 /** Modül 2'nin ücretsiz dersleri (site ve atölyede ayrıca gösterilir). */
 export const modul2OpenLessons: Lesson[] = modul2AcikLessons;
 
+/** Modül 3'ün ücretsiz dersleri. */
+export const modul3OpenLessons: Lesson[] = modul3AcikLessons;
+
+/** Bir açık dersin modül numarası (1, 2 ya da 3). */
+export const lessonModulNo = (slug: string) =>
+  modul3AcikLessons.some((l) => l.slug === slug) ? 3 : modul2AcikLessons.some((l) => l.slug === slug) ? 2 : 1;
+
 /** Ücretli modüldeki bir konu yine de herkese açık mı? */
-export const isOpenTopic = (slug: string) => modul2AcikLessons.some((l) => l.slug === slug);
+export const isOpenTopic = (slug: string) => [...modul2AcikLessons, ...modul3AcikLessons].some((l) => l.slug === slug);
 
 export const getLesson = (slug: string) => openLessons.find((l) => l.slug === slug);
 

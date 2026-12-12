@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE, allTopicSlugs, freeLessons, getLesson, getLockedTopic, isOpenTopic, openLessons } from "@kodfuture/content";
+import { SITE, allTopicSlugs, freeLessons, getLesson, getLockedTopic, isOpenTopic, lessonModulNo, openLessons } from "@kodfuture/content";
 import { Blocks } from "@/components/Blocks";
 import { BeklemeListesi } from "@/components/BeklemeListesi";
 import { DersSonu } from "@/components/DersSonu";
@@ -51,7 +51,7 @@ export default async function LessonPage({ params }: Props) {
       <article className="order-1 min-w-0 lg:order-2">
         {lesson ? (
           <>
-            <p className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold">Modül {isOpenTopic(lesson.slug) ? 2 : 1}, {lesson.bolum === 0 ? "Giriş" : `Bölüm ${lesson.bolum}`}</p>
+            <p className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold">Modül {lessonModulNo(lesson.slug)}, {lesson.bolum === 0 ? "Giriş" : `Bölüm ${lesson.bolum}`}</p>
             <h1 className="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">{lesson.title.replace(/^Bölüm \d+ · /, "")}</h1>
             <p className="mt-3 text-lg leading-8 text-soluk">{lesson.goal}</p>
             <div className="mt-6">

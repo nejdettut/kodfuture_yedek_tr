@@ -1,0 +1,571 @@
+[
+ {
+  "slug": "m3-b1-listeler-list",
+  "bolum": 1,
+  "title": "Bölüm 1 · Listeler (list)",
+  "goal": "Çok veriyi tek değişkende tutacaksın: liste oluşturma, indeks, dilimleme, ekleme–silme, sıralama, enumerate, zip ve iç içe listeler.",
+  "youtubeVideoId": "JpGzB2qDGqY",
+  "videoYayin": "2027-01-05T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_03_Veri_Yapilari_ve_Metin_Isleme.ipynb",
+    "title": "Modül 3 defteri",
+    "note": "Modül 3 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.1 Liste Nedir?**\n\nŞimdiye kadar her bilgi için ayrı bir değişken kullandık. Peki 30 öğrencinin notunu saklamak için 30 değişken mi açacağız?\n\n```python\nnot1 = 70\nnot2 = 85\n...\nnot30 = 64   # 😩\n```\n\n**Liste**, birden fazla değeri **tek bir değişkende**, **sıralı** olarak tutar.\n\n> 🛒 **Benzetme:** Alışveriş listesi. Tek bir kâğıtta birçok ürün vardır, sırası bellidir, ürün ekleyip çıkarabilirsiniz.\n\n## **1.2 Liste Oluşturma**\n\nListeler köşeli parantez `[ ]` ile oluşturulur, elemanlar virgülle ayrılır."
+   },
+   {
+    "type": "code",
+    "code": "alisveris = [\"ekmek\", \"süt\", \"yumurta\", \"domates\"]\nnotlar = [70, 85, 92, 64]\nkarisik = [\"Ali\", 28, 1.75, True]     # farklı tipler bir arada olabilir\nbos_liste = []\n\nprint(alisveris)\nprint(notlar)\nprint(karisik)\nprint(type(alisveris), len(alisveris))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.3 İndeks ile Elemanlara Erişim**\n\nHer elemanın bir **sıra numarası (indeks)** vardır ve **0'dan başlar**.\n\n| Eleman | `\"ekmek\"` | `\"süt\"` | `\"yumurta\"` | `\"domates\"` |\n|---|---|---|---|---|\n| İndeks | 0 | 1 | 2 | 3 |\n| Negatif indeks | -4 | -3 | -2 | -1 |\n\n> 🏢 **Benzetme:** Apartmanda zemin kat 0'dır, sonra 1. kat, 2. kat… Negatif indeks ise \"sondan\" saymaktır: `-1` en üst kat."
+   },
+   {
+    "type": "code",
+    "code": "alisveris = [\"ekmek\", \"süt\", \"yumurta\", \"domates\"]\nprint(alisveris[0])     # ilk eleman\nprint(alisveris[2])\nprint(alisveris[-1])    # son eleman\nprint(alisveris[-2])    # sondan ikinci"
+   },
+   {
+    "type": "code",
+    "code": "# Elemanı değiştirme\nalisveris[1] = \"ayran\"\nprint(alisveris)"
+   },
+   {
+    "type": "code",
+    "code": "# HATA ÖRNEĞİ: olmayan indeks\nalisveris[10]"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.4 Dilimleme (Slicing)**\n\n`liste[başlangıç:bitiş:adım]` → `range` gibi, **bitiş dahil değil**."
+   },
+   {
+    "type": "code",
+    "code": "aylar = [\"Oca\", \"Şub\", \"Mar\", \"Nis\", \"May\", \"Haz\", \"Tem\", \"Ağu\", \"Eyl\", \"Eki\", \"Kas\", \"Ara\"]\n\nprint(\"İlk çeyrek :\", aylar[0:3])\nprint(\"Yaz ayları :\", aylar[5:8])\nprint(\"Son 3 ay   :\", aylar[-3:])\nprint(\"İlk 6 ay   :\", aylar[:6])\nprint(\"İki ayda bir:\", aylar[::2])\nprint(\"Ters sıra  :\", aylar[::-1])"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.5 Liste Uzunluğu ve Yerleşik Fonksiyonlar**\n\n| Fonksiyon | Görevi |\n|---|---|\n| `len(liste)` | Eleman sayısı |\n| `sum(liste)` | Toplam (sayısal liste) |\n| `min(liste)` / `max(liste)` | En küçük / en büyük |\n| `sorted(liste)` | Sıralanmış **yeni** liste döndürür |"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Aylık elektrik faturaları\nfaturalar = [850, 720, 640, 910, 1200, 1480]\n\nprint(f\"Ay sayısı    : {len(faturalar)}\")\nprint(f\"Toplam       : {sum(faturalar):,} TL\")\nprint(f\"Ortalama     : {sum(faturalar) / len(faturalar):,.2f} TL\")\nprint(f\"En düşük     : {min(faturalar)} TL\")\nprint(f\"En yüksek    : {max(faturalar)} TL\")\nprint(f\"Sıralı       : {sorted(faturalar)}\")\nprint(f\"Büyükten küçüğe: {sorted(faturalar, reverse=True)}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.6 Listeye Eleman Ekleme**\n\n| Metot | Görevi |\n|---|---|\n| `append(x)` | Sona **bir** eleman ekler |\n| `insert(i, x)` | `i` indeksine ekler |\n| `extend(liste2)` | Başka bir listenin **tüm** elemanlarını sona ekler |"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Müzik çalma listesi\nplaylist = [\"Şarkı A\", \"Şarkı B\"]\n\nplaylist.append(\"Şarkı C\")\nprint(playlist)\n\nplaylist.insert(0, \"Açılış Şarkısı\")\nprint(playlist)\n\nplaylist.extend([\"Şarkı D\", \"Şarkı E\"])\nprint(playlist)"
+   },
+   {
+    "type": "code",
+    "code": "# Kullanıcıdan liste oluşturma\nyapilacaklar = []\nfor i in range(3):\n    gorev = input(f\"{i + 1}. görev: \")\n    yapilacaklar.append(gorev)\nprint(\"Bugünün görevleri:\", yapilacaklar)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.7 Listeden Eleman Silme**\n\n| Yöntem | Görevi |\n|---|---|\n| `remove(x)` | **Değere** göre siler (ilk bulunanı) |\n| `pop()` | **Son** elemanı siler ve **geri döndürür** |\n| `pop(i)` | `i` indeksindeki elemanı siler ve geri döndürür |\n| `del liste[i]` | İndekse göre siler |\n| `clear()` | Listeyi tamamen boşaltır |"
+   },
+   {
+    "type": "code",
+    "code": "sepet = [\"kalem\", \"defter\", \"silgi\", \"cetvel\", \"defter\"]\n\nsepet.remove(\"defter\")          # ilk \"defter\" silinir\nprint(sepet)\n\nson = sepet.pop()               # son eleman\nprint(\"Çıkarılan:\", son, \"→\", sepet)\n\nilk = sepet.pop(0)\nprint(\"Çıkarılan:\", ilk, \"→\", sepet)\n\ndel sepet[0]\nprint(sepet)"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Bekleme sırası (ilk gelen ilk çıkar)\nsira = [\"Ahmet\", \"Büşra\", \"Cem\"]\nsira.append(\"Derya\")                       # yeni müşteri geldi\nsiradaki = sira.pop(0)                     # ilk müşteri çağrıldı\nprint(f\"{siradaki} gişeye çağrıldı. Bekleyenler: {sira}\")"
+   },
+   {
+    "type": "code",
+    "code": "# HATA ÖRNEĞİ: listede olmayan elemanı silmek\nsepet.remove(\"makas\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 Güvenli silme: `if \"makas\" in sepet: sepet.remove(\"makas\")`\n\n## **1.8 Diğer Faydalı Liste Metotları**"
+   },
+   {
+    "type": "code",
+    "code": "puanlar = [72, 95, 64, 88, 95, 50]\n\nprint(\"95 kaç kez var:\", puanlar.count(95))\nprint(\"88'in indeksi :\", puanlar.index(88))\n\npuanlar.sort()                 # listeyi KALICI olarak sıralar\nprint(\"Küçükten büyüğe:\", puanlar)\n\npuanlar.sort(reverse=True)\nprint(\"Büyükten küçüğe:\", puanlar)\n\npuanlar.reverse()              # mevcut sırayı ters çevirir\nprint(\"Ters:\", puanlar)\n\nkopya = puanlar.copy()\nkopya.append(100)\nprint(\"Orijinal:\", puanlar, \"| Kopya:\", kopya)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> ⚠️ **`sort()` ve `sorted()` farkı:** `liste.sort()` listenin **kendisini** değiştirir ve `None` döndürür. `sorted(liste)` orijinali bozmaz, **yeni** bir liste verir.\n\n> ⚠️ **Kopyalama tuzağı:** `b = a` yazarsanız iki isim **aynı listeyi** gösterir; birinde yapılan değişiklik diğerine de yansır. Ayrı bir kopya için `a.copy()` kullanın."
+   },
+   {
+    "type": "code",
+    "code": "a = [1, 2, 3]\nb = a          # kopya DEĞİL, aynı liste\nb.append(4)\nprint(\"a:\", a)  # a da değişti!"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.9 Liste Üzerinde Döngü: enumerate() ve zip()**\n\n**`enumerate()`** → elemanı **sıra numarasıyla** birlikte verir."
+   },
+   {
+    "type": "code",
+    "code": "yarisma = [\"Ece\", \"Burak\", \"Selin\"]\nfor sira, isim in enumerate(yarisma, start=1):\n    print(f\"{sira}. {isim}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**`zip()`** → iki (veya daha fazla) listeyi **eşleştirerek** gezer."
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Ürün ve fiyat listeleri\nurunler = [\"Kahve\", \"Çay\", \"Su\"]\nfiyatlar = [65, 20, 10]\nfor urun, fiyat in zip(urunler, fiyatlar):\n    print(f\"{urun:<8} {fiyat:>4} TL\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.10 İç İçe Listeler**\n\nListe elemanı başka bir liste olabilir. **Tablo** (satır–sütun) verisi böyle tutulur."
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Haftalık ders programı (satır: gün, sütun: ders saati)\nprogram = [\n    [\"Python\", \"Python\", \"Öğle\", \"Proje\"],\n    [\"Veri\", \"Veri\", \"Öğle\", \"Tekrar\"],\n]\nprint(program[0])        # ilk gün\nprint(program[1][3])     # ikinci günün 4. saati\n\nfor gun_no, gun in enumerate(program, start=1):\n    print(f\"{gun_no}. gün: {', '.join(gun)}\")"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Öğrencilerin 3 sınav notu\nsinif = [\n    [\"Ayşe\", 80, 90, 75],\n    [\"Mert\", 55, 60, 70],\n    [\"Zeynep\", 95, 85, 100],\n]\nfor ogrenci in sinif:\n    ad = ogrenci[0]\n    ortalama = sum(ogrenci[1:]) / 3\n    print(f\"{ad:<8} ortalama: {ortalama:.1f}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.11 Liste ile Metin Arasında Dönüşüm**\n\n* `metin.split(ayraç)` → metni **listeye** böler\n* `\"ayraç\".join(liste)` → listeyi **metne** birleştirir (elemanlar metin olmalı)"
+   },
+   {
+    "type": "code",
+    "code": "etiketler = \"python,yapay zeka,veri bilimi,eğitim\"\nliste = etiketler.split(\",\")\nprint(liste)\n\nprint(\" | \".join(liste))\nprint(\"#\" + \" #\".join(liste))"
+   },
+   {
+    "type": "code",
+    "code": "# Kullanıcıdan tek satırda birden fazla sayı almak\ngirdi = input(\"Notları boşlukla girin (ör. 70 85 90): \")\nnotlar = []\nfor parca in girdi.split():\n    notlar.append(int(parca))\nprint(\"Notlar:\", notlar, \"Ortalama:\", sum(notlar) / len(notlar))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.12 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Adım takibi:** Bir haftalık adım sayılarını listede tutun. Ortalama adımı, hedefi (8000) geçen gün sayısını ve en çok yürünen günün **adını** yazdırın."
+   },
+   {
+    "type": "code",
+    "code": "gunler = [\"Pzt\", \"Sal\", \"Çar\", \"Per\", \"Cum\", \"Cmt\", \"Paz\"]\nadimlar = [6500, 9200, 7800, 10400, 5600, 12000, 8300]\n\nortalama = sum(adimlar) / len(adimlar)\nhedef_gecen = 0\nfor a in adimlar:\n    if a >= 8000:\n        hedef_gecen += 1\nen_cok_gun = gunler[adimlar.index(max(adimlar))]\n\nprint(f\"Ortalama: {ortalama:,.0f} adım\")\nprint(f\"Hedefi geçen gün: {hedef_gecen}\")\nprint(f\"En çok yürünen gün: {en_cok_gun}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 2 — Yapılacaklar listesi:** Menülü bir yapılacaklar uygulaması yazın: 1) Görev ekle 2) Görevleri listele (numaralı) 3) Görev tamamla (numaraya göre sil) 0) Çıkış"
+   },
+   {
+    "type": "code",
+    "code": "gorevler = []\nwhile True:\n    print(\"\\n1) Ekle  2) Listele  3) Tamamla  0) Çıkış\")\n    secim = input(\"Seçim: \")\n    if secim == \"1\":\n        gorevler.append(input(\"Görev: \"))\n    elif secim == \"2\":\n        if not gorevler:\n            print(\"Liste boş 🎉\")\n        for no, g in enumerate(gorevler, start=1):\n            print(f\"{no}. {g}\")\n    elif secim == \"3\":\n        no = int(input(\"Tamamlanan görev no: \"))\n        if 1 <= no <= len(gorevler):\n            print(f\"✔ '{gorevler.pop(no - 1)}' tamamlandı\")\n        else:\n            print(\"Geçersiz numara\")\n    elif secim == \"0\":\n        break"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 3 — Tekrarsız liste:** `[3, 7, 3, 9, 7, 1]` listesindeki tekrar eden elemanları döngü kullanarak temizleyin (sırayı koruyarak)."
+   },
+   {
+    "type": "code",
+    "code": "sayilar = [3, 7, 3, 9, 7, 1]\ntekrarsiz = []\nfor s in sayilar:\n    if s not in tekrarsiz:\n        tekrarsiz.append(s)\nprint(tekrarsiz)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.13 Bölüm Soruları**\n\n1. `liste[-1]` neyi verir? Neden kullanışlıdır?\n2. `append()` ile `extend()` farkı nedir?\n3. `remove()` ile `pop()` farkı nedir?\n4. `sort()` ile `sorted()` farkı nedir?\n5. `b = a` ile `b = a.copy()` arasındaki fark nedir?\n6. `aylar[2:5]` hangi elemanları verir?"
+   }
+  ]
+ },
+ {
+  "slug": "m3-b2-tuple-ve-set",
+  "bolum": 2,
+  "title": "Bölüm 2 · Tuple ve Set",
+  "goal": "Değişmemesi gereken veriyi tuple ile koruyacak, tekrarları set ile temizleyip küme işlemleri yapacaksın.",
+  "youtubeVideoId": "4G2yEAqvT-k",
+  "videoYayin": "2027-01-05T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_03_Veri_Yapilari_ve_Metin_Isleme.ipynb",
+    "title": "Modül 3 defteri",
+    "note": "Modül 3 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.1 Tuple (Demet) Nedir?**\n\nTuple, listeye benzer ama **değiştirilemez (immutable)**. Bir kez oluşturulduktan sonra eleman eklenemez, silinemez, değiştirilemez. Normal parantez `( )` ile yazılır.\n\n> 🔒 **Benzetme:** Doğum tarihiniz, kimlik kartınızdaki bilgiler, bir şehrin koordinatları. Bunlar değişmemesi gereken bilgilerdir."
+   },
+   {
+    "type": "code",
+    "code": "dogum_tarihi = (15, 4, 1995)\nankara_koordinat = (39.9334, 32.8597)\nhaftanin_gunleri = (\"Pzt\", \"Sal\", \"Çar\", \"Per\", \"Cum\", \"Cmt\", \"Paz\")\n\nprint(dogum_tarihi[2])\nprint(haftanin_gunleri[-2:])\nprint(len(haftanin_gunleri))"
+   },
+   {
+    "type": "code",
+    "code": "# HATA ÖRNEĞİ: tuple değiştirilemez\ndogum_tarihi[0] = 20"
+   },
+   {
+    "type": "code",
+    "code": "# Tek elemanlı tuple için virgül şarttır\na = (5)\nb = (5,)\nprint(type(a), type(b))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.2 Tuple Metotları ve Gezinme**"
+   },
+   {
+    "type": "code",
+    "code": "zarlar = (3, 6, 2, 6, 6, 1)\nprint(\"6 kaç kez geldi:\", zarlar.count(6))\nprint(\"İlk 2'nin indeksi:\", zarlar.index(2))\nfor z in zarlar:\n    print(\"🎲\", z, end=\"  \")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.3 Paketleme ve Açma (Unpacking)**\n\nModül 1'deki `a, b = b, a` takası aslında bir tuple işlemidir!"
+   },
+   {
+    "type": "code",
+    "code": "kisi = (\"Deniz\", \"Kaya\", 34)       # paketleme\nad, soyad, yas = kisi              # açma\nprint(f\"{ad} {soyad}, {yas} yaşında\")"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Şehir bilgileri\nsehirler = [(\"Ankara\", 5.8), (\"İstanbul\", 15.7), (\"İzmir\", 4.5)]\nfor sehir, nufus in sehirler:\n    print(f\"{sehir:<10} {nufus} milyon\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **Liste mi, tuple mu?**\n\n| Durum | Seçim |\n|---|---|\n| Veri değişecek (sepet, görevler, notlar) | **list** |\n| Veri sabit kalmalı (koordinat, tarih, RGB renk, ayarlar) | **tuple** |\n| Sözlükte **anahtar** olarak kullanılacak | **tuple** (liste anahtar olamaz) |\n\n## **2.4 Set (Küme) Nedir?**\n\nSet, **tekrarsız** ve **sırasız** elemanlardan oluşan bir koleksiyondur. Süslü parantez `{ }` ile yazılır.\n\n> 🧺 **Benzetme:** Bir torbaya aynı renkte iki bilye atsanız bile torbada o renkten \"bir tane var\" bilgisi tutulur. Torbadaki bilyelerin bir sırası da yoktur."
+   },
+   {
+    "type": "code",
+    "code": "renkler = {\"kırmızı\", \"mavi\", \"yeşil\", \"mavi\", \"kırmızı\"}\nprint(renkler)          # tekrarlar otomatik silinir, sıra garanti değildir\nprint(len(renkler))"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Ziyaretçi listesindeki tekrarları temizleme\nziyaretciler = [\"ali\", \"ayşe\", \"ali\", \"can\", \"ayşe\", \"ali\"]\ntekil = set(ziyaretciler)\nprint(f\"Toplam giriş: {len(ziyaretciler)}, farklı ziyaretçi: {len(tekil)}\")"
+   },
+   {
+    "type": "code",
+    "code": "# Boş set oluşturma: {} değil set()\nbos = set()\nprint(type(bos), type({}))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.5 Set ile Eleman Ekleme ve Silme**"
+   },
+   {
+    "type": "code",
+    "code": "etiketler = {\"python\", \"kodlama\"}\netiketler.add(\"yapay zeka\")\netiketler.add(\"python\")           # zaten var, eklenmez\nprint(etiketler)\n\netiketler.discard(\"kodlama\")      # yoksa hata vermez\netiketler.discard(\"java\")\nprint(etiketler)\n\nprint(\"python\" in etiketler)      # set'te arama çok hızlıdır"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.6 Küme İşlemleri**\n\n| İşlem | Operatör | Metot | Anlamı |\n|---|---|---|---|\n| Birleşim | `a \\| b` | `a.union(b)` | İkisinden herhangi birinde olanlar |\n| Kesişim | `a & b` | `a.intersection(b)` | Her ikisinde de olanlar |\n| Fark | `a - b` | `a.difference(b)` | A'da olup B'de olmayanlar |\n| Simetrik fark | `a ^ b` | `a.symmetric_difference(b)` | Sadece birinde olanlar |"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: İki arkadaşın takip ettiği hesaplar\nelif_takip = {\"nasa\", \"tübitak\", \"python\", \"spotify\", \"netflix\"}\ncan_takip = {\"python\", \"spotify\", \"github\", \"nasa\"}\n\nprint(\"Ortak takip edilenler :\", elif_takip & can_takip)\nprint(\"Toplam farklı hesap   :\", elif_takip | can_takip)\nprint(\"Sadece Elif'in takibi :\", elif_takip - can_takip)\nprint(\"Sadece birinin takibi :\", elif_takip ^ can_takip)"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Kursa gelmeyen öğrenciler (yoklama)\nkayitli = {\"Ayşe\", \"Burak\", \"Cem\", \"Derya\", \"Ece\"}\ngelenler = {\"Ayşe\", \"Cem\", \"Ece\"}\nprint(\"Gelmeyenler:\", sorted(kayitli - gelenler))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.7 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Ortak ilgi alanı:** İki kişinin hobilerini virgülle ayrılmış olarak alın; ortak hobileri ve sadece birine ait hobileri yazdırın."
+   },
+   {
+    "type": "code",
+    "code": "h1 = set(input(\"1. kişinin hobileri (virgülle): \").lower().split(\",\"))\nh2 = set(input(\"2. kişinin hobileri (virgülle): \").lower().split(\",\"))\nprint(\"Ortak:\", h1 & h2)\nprint(\"Farklı:\", h1 ^ h2)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 2 — Koordinat mesafesi:** İki noktanın koordinatlarını tuple olarak tanımlayıp aralarındaki düz mesafeyi hesaplayın: √((x2−x1)² + (y2−y1)²)"
+   },
+   {
+    "type": "code",
+    "code": "nokta1 = (2, 3)\nnokta2 = (7, 15)\nx1, y1 = nokta1\nx2, y2 = nokta2\nmesafe = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5\nprint(f\"Mesafe: {mesafe:.2f} birim\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.8 Bölüm Soruları**\n\n1. Tuple ile liste arasındaki temel fark nedir? Tuple neden tercih edilir?\n2. `(5)` ile `(5,)` arasındaki fark nedir?\n3. Bir listedeki tekrarları en hızlı şekilde nasıl temizlersiniz? Bu yöntemin dezavantajı nedir?\n4. İki kursun öğrenci listesinden \"her iki kursa da kayıtlı\" öğrencileri hangi küme işlemiyle bulursunuz?"
+   }
+  ]
+ },
+ {
+  "slug": "m3-b3-sozlukler-dict",
+  "bolum": 3,
+  "title": "Bölüm 3 · Sözlükler (dict)",
+  "goal": "Anahtar–değer ilişkili veri tutacaksın: get(), ekleme–güncelleme–silme, keys/values/items, sözlükle sayma ve liste içinde sözlük.",
+  "youtubeVideoId": "WBGf86L-OpE",
+  "videoYayin": "2027-01-05T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_03_Veri_Yapilari_ve_Metin_Isleme.ipynb",
+    "title": "Modül 3 defteri",
+    "note": "Modül 3 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.1 Sözlük Nedir?**\n\nSözlük, verileri **anahtar: değer** çiftleri olarak tutar. Elemanlara sıra numarasıyla değil, **anahtarla** ulaşılır.\n\n> 📒 **Benzetme:** Telefon rehberi. \"Annem\" diye **ararsınız** (anahtar), karşınıza **numara** (değer) çıkar. Kişinin rehberin kaçıncı sırasında olduğu önemli değildir."
+   },
+   {
+    "type": "code",
+    "code": "ogrenci = {\n    \"ad\": \"Elif\",\n    \"soyad\": \"Kara\",\n    \"yas\": 22,\n    \"bolum\": \"Bilgisayar Müh.\",\n    \"mezun\": False,\n}\nprint(ogrenci)\nprint(ogrenci[\"ad\"], ogrenci[\"bolum\"])\nprint(len(ogrenci), \"bilgi var\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **Liste ile karşılaştırma**"
+   },
+   {
+    "type": "code",
+    "code": "# Listede hangi bilginin nerede olduğunu hatırlamak zorundayız\nogrenci_liste = [\"Elif\", \"Kara\", 22, \"Bilgisayar Müh.\", False]\nprint(ogrenci_liste[3])        # 3 neydi? 🤔\n\n# Sözlükte anahtar kendini açıklar\nprint(ogrenci[\"bolum\"])        # ✅"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.2 Güvenli Erişim: get()**\n\nOlmayan bir anahtara `[ ]` ile erişmek hata verir. `get()` ise hata vermez, `None` ya da belirttiğimiz varsayılan değeri döndürür."
+   },
+   {
+    "type": "code",
+    "code": "# HATA ÖRNEĞİ: olmayan anahtar\nogrenci[\"telefon\"]"
+   },
+   {
+    "type": "code",
+    "code": "print(ogrenci.get(\"telefon\"))\nprint(ogrenci.get(\"telefon\", \"Kayıtlı değil\"))\nprint(ogrenci.get(\"ad\", \"Kayıtlı değil\"))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.3 Ekleme, Güncelleme ve Silme**"
+   },
+   {
+    "type": "code",
+    "code": "urun = {\"ad\": \"Kulaklık\", \"fiyat\": 1250, \"stok\": 8}\n\nurun[\"renk\"] = \"Siyah\"          # yeni anahtar → ekleme\nurun[\"fiyat\"] = 1099            # var olan anahtar → güncelleme\nurun[\"stok\"] -= 1               # satış yapıldı\nprint(urun)\n\nurun.update({\"garanti\": \"2 yıl\", \"fiyat\": 999})   # toplu ekleme/güncelleme\nprint(urun)\n\nsilinen = urun.pop(\"renk\")\nprint(\"Silinen:\", silinen, \"→\", urun)\n\ndel urun[\"garanti\"]\nprint(urun)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.4 Sözlük Üzerinde Gezinme: keys(), values(), items()**"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Market fiyat listesi\nfiyatlar = {\"ekmek\": 15, \"süt\": 45, \"yumurta\": 90, \"peynir\": 280}\n\nprint(\"Ürünler:\", list(fiyatlar.keys()))\nprint(\"Fiyatlar:\", list(fiyatlar.values()))\nprint(\"En pahalı:\", max(fiyatlar.values()), \"TL\")\n\nfor urun, fiyat in fiyatlar.items():\n    print(f\"{urun:<8} {fiyat:>5} TL\")"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Sepet hesabı\nfiyatlar = {\"ekmek\": 15, \"süt\": 45, \"yumurta\": 90, \"peynir\": 280}\nsepet = {\"ekmek\": 2, \"süt\": 1, \"peynir\": 1}\n\ntoplam = 0\nfor urun, adet in sepet.items():\n    ara = fiyatlar[urun] * adet\n    toplam += ara\n    print(f\"{urun:<8} x{adet}  {ara:>6} TL\")\nprint(f\"{'TOPLAM':<12}{toplam:>6} TL\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.5 Sözlükle Sayma (Frekans)**\n\nBir şeyin kaç kez geçtiğini saymak için sözlük idealdir."
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Anket sonuçları\noylar = [\"kahve\", \"çay\", \"kahve\", \"su\", \"çay\", \"kahve\", \"kahve\"]\nsonuc = {}\nfor oy in oylar:\n    sonuc[oy] = sonuc.get(oy, 0) + 1\nprint(sonuc)\n\nkazanan = max(sonuc, key=sonuc.get)\nprint(f\"En çok tercih edilen: {kazanan} ({sonuc[kazanan]} oy)\")"
+   },
+   {
+    "type": "code",
+    "code": "# Bir cümlede hangi harf kaç kez geçiyor?\ncumle = \"python ile yapay zeka\"\nharf_sayilari = {}\nfor h in cumle.replace(\" \", \"\"):\n    harf_sayilari[h] = harf_sayilari.get(h, 0) + 1\nprint(harf_sayilari)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.6 İç İçe Yapılar: Liste İçinde Sözlük**\n\nGerçek dünya verisinin **en yaygın** biçimi budur. Bir veritabanı tablosu, bir Excel sayfası ya da bir API'den gelen cevap çoğunlukla böyle görünür: her satır bir sözlük, hepsi bir listede."
+   },
+   {
+    "type": "code",
+    "code": "calisanlar = [\n    {\"ad\": \"Ahmet\", \"departman\": \"Satış\", \"maas\": 42000},\n    {\"ad\": \"Buse\", \"departman\": \"Yazılım\", \"maas\": 65000},\n    {\"ad\": \"Cenk\", \"departman\": \"Yazılım\", \"maas\": 58000},\n    {\"ad\": \"Duygu\", \"departman\": \"İK\", \"maas\": 45000},\n]\n\nfor c in calisanlar:\n    print(f\"{c['ad']:<8}{c['departman']:<10}{c['maas']:>8,} TL\")\n\ntoplam = 0\nfor c in calisanlar:\n    toplam += c[\"maas\"]\nprint(f\"Ortalama maaş: {toplam / len(calisanlar):,.0f} TL\")\n\nprint(\"Yazılımcılar:\")\nfor c in calisanlar:\n    if c[\"departman\"] == \"Yazılım\":\n        print(\" -\", c[\"ad\"])"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **Sözlük İçinde Sözlük / Liste**"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Bir kullanıcının profil bilgisi (API cevabına benzer)\nkullanici = {\n    \"id\": 1024,\n    \"ad\": \"Selin\",\n    \"adres\": {\"sehir\": \"Ankara\", \"ilce\": \"Çankaya\"},\n    \"ilgi_alanlari\": [\"python\", \"fotoğraf\", \"koşu\"],\n    \"premium\": True,\n}\nprint(kullanici[\"adres\"][\"sehir\"])\nprint(kullanici[\"ilgi_alanlari\"][0])\nprint(\", \".join(kullanici[\"ilgi_alanlari\"]))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.7 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Telefon rehberi:** Menülü rehber: 1) Kişi ekle 2) Numara ara 3) Kişi sil 4) Tümünü listele 0) Çıkış"
+   },
+   {
+    "type": "code",
+    "code": "rehber = {}\nwhile True:\n    print(\"\\n1) Ekle 2) Ara 3) Sil 4) Listele 0) Çıkış\")\n    s = input(\"Seçim: \")\n    if s == \"1\":\n        ad = input(\"Ad: \")\n        rehber[ad] = input(\"Numara: \")\n        print(\"Kaydedildi.\")\n    elif s == \"2\":\n        ad = input(\"Aranan ad: \")\n        print(rehber.get(ad, \"Bu isimde kişi yok.\"))\n    elif s == \"3\":\n        ad = input(\"Silinecek ad: \")\n        if ad in rehber:\n            del rehber[ad]\n            print(\"Silindi.\")\n        else:\n            print(\"Bulunamadı.\")\n    elif s == \"4\":\n        for ad, no in sorted(rehber.items()):\n            print(f\"{ad:<12}{no}\")\n    elif s == \"0\":\n        break"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 2 — Departman ortalamaları:** Yukarıdaki `calisanlar` listesinden her departmanın **ortalama maaşını** hesaplayan bir sözlük oluşturun."
+   },
+   {
+    "type": "code",
+    "code": "toplamlar = {}\nsayilar = {}\nfor c in calisanlar:\n    d = c[\"departman\"]\n    toplamlar[d] = toplamlar.get(d, 0) + c[\"maas\"]\n    sayilar[d] = sayilar.get(d, 0) + 1\n\nfor d in toplamlar:\n    print(f\"{d:<10}{toplamlar[d] / sayilar[d]:>10,.0f} TL\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 3 — Kelime frekansı:** Kullanıcının girdiği paragraftaki en sık geçen 3 kelimeyi bulun."
+   },
+   {
+    "type": "code",
+    "code": "metin = input(\"Paragraf: \").lower()\nsayac = {}\nfor kelime in metin.split():\n    sayac[kelime] = sayac.get(kelime, 0) + 1\n\nsirali = sorted(sayac.items(), key=lambda x: x[1], reverse=True)\nfor kelime, adet in sirali[:3]:\n    print(f\"{kelime}: {adet}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.8 Bölüm Soruları**\n\n1. Sözlükte elemanlara neyle erişilir? Listeden farkı nedir?\n2. `sozluk[\"x\"]` ile `sozluk.get(\"x\")` arasındaki fark nedir?\n3. Var olan bir anahtara yeni değer atanırsa ne olur?\n4. `items()` metodu ne döndürür? Döngüde neden kullanışlıdır?\n5. Bir e-ticaret sitesindeki ürünleri saklamak için hangi yapıyı kullanırsınız? Neden?"
+   }
+  ]
+ },
+ {
+  "slug": "m3-b4-string-metin-islemleri",
+  "bolum": 4,
+  "title": "Bölüm 4 · String (Metin) İşlemleri",
+  "goal": "Metinleri temizleyecek, arayacak, kontrol edecek, bölüp birleştirecek ve hizalayacaksın.",
+  "youtubeVideoId": "DCIuZ8spOxw",
+  "videoYayin": "2027-01-05T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_03_Veri_Yapilari_ve_Metin_Isleme.ipynb",
+    "title": "Modül 3 defteri",
+    "note": "Modül 3 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.1 String de Bir Sıradır**\n\nMetinler de listeler gibi **indekslenir** ve **dilimlenir**, ama **değiştirilemez** (tıpkı tuple gibi)."
+   },
+   {
+    "type": "code",
+    "code": "metin = \"Yapay Zeka\"\nprint(metin[0], metin[-1])\nprint(metin[:5])\nprint(metin[::-1])\nprint(len(metin))"
+   },
+   {
+    "type": "code",
+    "code": "# HATA ÖRNEĞİ: string değiştirilemez\nmetin[0] = \"y\""
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.2 Büyük–Küçük Harf Metotları**"
+   },
+   {
+    "type": "code",
+    "code": "s = \"python ile YAPAY zeka\"\nprint(s.upper())\nprint(s.lower())\nprint(s.title())\nprint(s.capitalize())\nprint(s.swapcase())"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### ⚠️ **Türkçe Karakter Sorunu**\n\nPython'un `upper()` ve `lower()` metotları İngilizce kurallarına göre çalışır: `i → I`, `I → i`. Türkçede ise `i → İ`, `ı → I` olmalıdır."
+   },
+   {
+    "type": "code",
+    "code": "print(\"istanbul\".upper())   # ISTANBUL (yanlış)\nprint(\"IŞIK\".lower())        # işik (yanlış)"
+   },
+   {
+    "type": "code",
+    "code": "# Basit çözüm: önce Türkçe harfleri elle değiştir\ndef tr_upper(metin):\n    return metin.replace(\"i\", \"İ\").replace(\"ı\", \"I\").upper()\n\ndef tr_lower(metin):\n    return metin.replace(\"İ\", \"i\").replace(\"I\", \"ı\").lower()\n\nprint(tr_upper(\"istanbul ılık\"))\nprint(tr_lower(\"IŞIK İZMİR\"))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.3 Temizleme Metotları: strip(), replace()**"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Kullanıcının yanlışlıkla boşluk bıraktığı e-posta\neposta = \"   Elif.Kara@Ornek.com  \"\ntemiz = eposta.strip().lower()\nprint(f\"[{eposta}] → [{temiz}]\")"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Telefon numarasını tek biçime getirme\ntel = \"0 (555) 123-45-67\"\ntemiz = tel.replace(\" \", \"\").replace(\"(\", \"\").replace(\")\", \"\").replace(\"-\", \"\")\nprint(temiz)"
+   },
+   {
+    "type": "code",
+    "code": "# Fiyatı Türkçe biçimden sayıya çevirme: \"1.250,90\" → 1250.90\nfiyat_metin = \"1.250,90\"\nfiyat = float(fiyat_metin.replace(\".\", \"\").replace(\",\", \".\"))\nprint(fiyat + 100)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.4 Arama Metotları**\n\n| Metot | Görevi |\n|---|---|\n| `find(x)` | İlk bulunduğu indeks, yoksa `-1` |\n| `count(x)` | Kaç kez geçtiği |\n| `startswith(x)` / `endswith(x)` | Bununla mı başlıyor / bitiyor? |\n| `x in metin` | İçeriyor mu? |"
+   },
+   {
+    "type": "code",
+    "code": "dosya = \"rapor_2026_kasim.pdf\"\nprint(dosya.endswith(\".pdf\"))\nprint(dosya.startswith(\"rapor\"))\nprint(dosya.find(\"2026\"))\nprint(dosya.count(\"_\"))\nprint(\"kasim\" in dosya)"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: E-postadan kullanıcı adı ve alan adı çıkarma\neposta = \"nejdet.ogretmen@okul.k12.tr\"\nat = eposta.find(\"@\")\nprint(\"Kullanıcı adı:\", eposta[:at])\nprint(\"Alan adı     :\", eposta[at + 1:])"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.5 Kontrol Metotları (is…)**"
+   },
+   {
+    "type": "code",
+    "code": "print(\"2026\".isdigit())       # sadece rakam mı?\nprint(\"Python\".isalpha())     # sadece harf mi?\nprint(\"Python3\".isalnum())    # harf veya rakam mı?\nprint(\"   \".isspace())        # sadece boşluk mu?\nprint(\"ANKARA\".isupper())"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Basit şifre güçlülük kontrolü\nsifre = input(\"Şifre belirleyin: \")\nbuyuk = kucuk = rakam = False\nfor k in sifre:\n    if k.isupper():\n        buyuk = True\n    elif k.islower():\n        kucuk = True\n    elif k.isdigit():\n        rakam = True\n\nif len(sifre) >= 8 and buyuk and kucuk and rakam:\n    print(\"Güçlü şifre 💪\")\nelse:\n    print(\"Zayıf şifre: en az 8 karakter, büyük harf, küçük harf ve rakam içermeli.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.6 split() ve join() Tekrar**"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: CSV satırını parçalama\nsatir = \"Ayşe;Yılmaz;Ankara;34\"\nad, soyad, sehir, yas = satir.split(\";\")\nprint(f\"{ad} {soyad} - {sehir} ({yas})\")\n\n# Günlük hayattan: Hashtag üretme\nbaslik = \"python ile yapay zeka eğitimi\"\nprint(\" \".join(\"#\" + kelime for kelime in baslik.split()))\n\n# Slug (web adresi) üretme\nprint(\"-\".join(baslik.split()))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.7 Hizalama ve Doldurma**"
+   },
+   {
+    "type": "code",
+    "code": "print(\"5\".zfill(3))            # 005 (sipariş no, öğrenci no)\nprint(\"Python\".center(20, \"*\"))\nprint(\"Ad\".ljust(10, \".\") + \"Elif\")\nprint(\"Fiyat\".rjust(10))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.8 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — İsim düzeltici:** Kullanıcının karışık yazdığı ad-soyadı (`\"  aHMET   yILMAZ \"`) düzgün biçime getirin (`\"Ahmet Yılmaz\"`) ve baş harflerini (`\"A.Y.\"`) yazdırın."
+   },
+   {
+    "type": "code",
+    "code": "girdi = input(\"Ad soyad: \")\nparcalar = girdi.split()\nduzgun = \" \".join(p.capitalize() for p in parcalar)\nbas_harfler = \".\".join(p[0].upper() for p in parcalar) + \".\"\nprint(duzgun)\nprint(bas_harfler)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 2 — Palindrom:** Girilen kelime ya da cümle tersten okunduğunda aynı mı? (Boşlukları ve büyük–küçük harfi yok sayın: \"Ey Edip Adana'da pide ye\")"
+   },
+   {
+    "type": "code",
+    "code": "cumle = input(\"Cümle: \")\ntemiz = \"\"\nfor k in cumle.lower():\n    if k.isalpha():\n        temiz += k\nprint(\"Palindrom ✅\" if temiz == temiz[::-1] else \"Palindrom değil ❌\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 3 — Kelime istatistiği:** Bir metindeki kelime sayısını, karakter sayısını (boşluksuz), en uzun kelimeyi ve ortalama kelime uzunluğunu bulun."
+   },
+   {
+    "type": "code",
+    "code": "metin = \"Python öğrenmek yapay zekâ dünyasına açılan en güçlü kapılardan biridir\"\nkelimeler = metin.split()\nkarakter = len(metin.replace(\" \", \"\"))\nen_uzun = max(kelimeler, key=len)\nprint(f\"Kelime: {len(kelimeler)} | Karakter: {karakter}\")\nprint(f\"En uzun: {en_uzun} | Ortalama uzunluk: {karakter / len(kelimeler):.1f}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.9 Bölüm Soruları**\n\n1. `\"Ankara\"[1:4]` ifadesinin sonucu nedir?\n2. Kullanıcı girdisinde neden sıklıkla `.strip().lower()` kullanırız?\n3. `find()` ile `in` arasındaki fark nedir?\n4. `\"istanbul\".upper()` neden `\"İSTANBUL\"` vermez? Nasıl çözülür?\n5. `split()` ile `join()` birbirinin tersi midir? Örnekle açıklayın."
+   }
+  ]
+ },
+ {
+  "slug": "m3-b5-veri-yapisi-secimi",
+  "bolum": 5,
+  "title": "Bölüm 5 · Veri Yapısı Seçimi, Proje ve Ödev 3",
+  "goal": "Probleme göre doğru veri yapısını seçecek, kütüphane kitap takip sistemi yazacak ve Ödev 3'ü inceleyeceksin.",
+  "youtubeVideoId": "u1Xwf_Nlvd8",
+  "videoYayin": "2027-01-05T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_03_Veri_Yapilari_ve_Metin_Isleme.ipynb",
+    "title": "Modül 3 defteri",
+    "note": "Modül 3 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **5.1 Veri Yapılarının Karşılaştırması**\n\n| Özellik | list | tuple | set | dict |\n|---|---|---|---|---|\n| Yazımı | `[1, 2]` | `(1, 2)` | `{1, 2}` | `{\"a\": 1}` |\n| Sıralı mı? | ✅ | ✅ | ❌ | ✅ (ekleme sırası) |\n| Değiştirilebilir mi? | ✅ | ❌ | ✅ | ✅ |\n| Tekrar eden eleman | ✅ | ✅ | ❌ | Anahtar ❌ / değer ✅ |\n| Erişim | İndeks | İndeks | Yok (sadece `in`) | Anahtar |\n\n## **5.2 Doğru Veri Yapısını Seçme**\n\n| Senaryo | Seçim |\n|---|---|\n| Bir dersin haftalık yoklama sırası | list |\n| Bir ülkenin başkent koordinatı | tuple |\n| Bir sitedeki **farklı** ziyaretçi sayısı | set |\n| Bir ürünün özellikleri (ad, fiyat, stok) | dict |\n| Bir mağazadaki tüm ürünler | list içinde dict |\n| Kelime → anlamı sözlüğü | dict |\n| İki sınıfın ortak öğrencileri | set (kesişim) |\n\n## **5.3 Proje — Kütüphane Kitap Sorgulama Sistemi**\n\nKütüphanedeki kitaplar liste içinde sözlük olarak tutulsun. Menülü program şunları yapsın:\n\n1. Tüm kitapları listele\n2. Yazara göre ara\n3. Kitap ödünç ver (müsaitse)\n4. Kitap iade al\n5. Türlere göre kitap sayısı\n0. Çıkış"
+   },
+   {
+    "type": "code",
+    "code": "kitaplar = [\n    {\"id\": 1, \"ad\": \"Kürk Mantolu Madonna\", \"yazar\": \"Sabahattin Ali\", \"tur\": \"Roman\", \"musait\": True},\n    {\"id\": 2, \"ad\": \"Simyacı\", \"yazar\": \"Paulo Coelho\", \"tur\": \"Roman\", \"musait\": True},\n    {\"id\": 3, \"ad\": \"Kozmos\", \"yazar\": \"Carl Sagan\", \"tur\": \"Bilim\", \"musait\": False},\n    {\"id\": 4, \"ad\": \"İçimizdeki Şeytan\", \"yazar\": \"Sabahattin Ali\", \"tur\": \"Roman\", \"musait\": True},\n    {\"id\": 5, \"ad\": \"Sapiens\", \"yazar\": \"Yuval Noah Harari\", \"tur\": \"Tarih\", \"musait\": True},\n]\n\nwhile True:\n    print(\"\\n===== KÜTÜPHANE =====\")\n    print(\"1) Listele 2) Yazara göre ara 3) Ödünç ver 4) İade al 5) Tür istatistiği 0) Çıkış\")\n    secim = input(\"Seçim: \")\n\n    if secim == \"1\":\n        for k in kitaplar:\n            durum = \"✅ Rafta\" if k[\"musait\"] else \"⛔ Ödünçte\"\n            print(f\"{k['id']:>2}. {k['ad']:<24}{k['yazar']:<20}{durum}\")\n\n    elif secim == \"2\":\n        aranan = input(\"Yazar adı (bir kısmı yeterli): \").lower()\n        bulunan = 0\n        for k in kitaplar:\n            if aranan in k[\"yazar\"].lower():\n                print(f\" - {k['ad']} ({k['yazar']})\")\n                bulunan += 1\n        if bulunan == 0:\n            print(\"Sonuç bulunamadı.\")\n\n    elif secim in (\"3\", \"4\"):\n        kitap_id = int(input(\"Kitap no: \"))\n        for k in kitaplar:\n            if k[\"id\"] == kitap_id:\n                if secim == \"3\" and k[\"musait\"]:\n                    k[\"musait\"] = False\n                    print(f\"'{k['ad']}' ödünç verildi. İyi okumalar! 📖\")\n                elif secim == \"4\" and not k[\"musait\"]:\n                    k[\"musait\"] = True\n                    print(f\"'{k['ad']}' iade alındı.\")\n                else:\n                    print(\"Bu işlem kitabın şu anki durumuna uygun değil.\")\n                break\n        else:\n            print(\"Bu numarada kitap yok.\")\n\n    elif secim == \"5\":\n        turler = {}\n        for k in kitaplar:\n            turler[k[\"tur\"]] = turler.get(k[\"tur\"], 0) + 1\n        for tur, adet in turler.items():\n            print(f\"{tur:<8} {adet} kitap\")\n\n    elif secim == \"0\":\n        print(\"Görüşmek üzere!\")\n        break\n    else:\n        print(\"Geçersiz seçim.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **5.4 📝 ÖDEV 3 — Market Stok ve Satış Takip Sistemi**\n\n**Teslim:** Modül 4'ün ilk dersine kadar.\n\n### **Senaryo**\n\nKüçük bir market için stok ve satış takibi yapan bir program yazın.\n\n### **Başlangıç Verisi** (en az 8 ürün)\n\n```python\nurunler = [\n    {\"kod\": \"U001\", \"ad\": \"Ekmek\", \"kategori\": \"Fırın\", \"fiyat\": 15, \"stok\": 40},\n    {\"kod\": \"U002\", \"ad\": \"Süt\", \"kategori\": \"Süt Ürünleri\", \"fiyat\": 45, \"stok\": 25},\n    ...\n]\n```\n\n### **İstenenler (menülü, `while True`)**\n\n1. **Ürünleri listele:** Tablo biçiminde (kod, ad, kategori, fiyat, stok). Stoğu 5'in altındakilerin yanında ⚠️ işareti olsun\n2. **Ürün ara:** Ad içinde arama (büyük–küçük harf duyarsız, `strip()` ile temizlenmiş)\n3. **Satış yap:** Ürün kodu ve adet alınsın; stok yetersizse satış reddedilsin. Başarılı satışlar `satislar` listesine `{\"kod\":…, \"adet\":…, \"tutar\":…}` olarak eklensin\n4. **Stok ekle:** Var olan ürüne stok eklensin\n5. **Yeni ürün ekle:** Kod benzersiz olmalı (var olan kodlar bir **set**'te tutulsun)\n6. **Rapor:**\n   * Toplam ciro\n   * En çok satan ürün (sözlükle sayma)\n   * Kategori bazında stok değeri (fiyat × stok)\n   * Kritik stoktaki ürünler\n0. Çıkış\n\n### **Kurallar**\n\n* En az bir yerde **list**, **dict**, **set** ve **tuple** kullanılmalı (tuple: ör. kritik stok aralığı ya da menü seçenekleri)\n* Kullanıcı girdileri `strip()` ve `upper()/lower()` ile temizlenmeli\n* Fiyatlar f-string ile biçimlendirilmeli\n\n### **Değerlendirme Ölçütleri (100 puan)**\n\n| Ölçüt | Puan |\n|---|---|\n| Veri yapıları doğru ve yerinde kullanılmış | 25 |\n| Satış ve stok kontrolleri doğru | 25 |\n| Arama ve ürün ekleme (benzersiz kod) | 15 |\n| Rapor hesaplamaları doğru | 25 |\n| Kod düzeni ve çıktı biçimi | 10 |"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### ✍️ **Ödev 3 Çözümünüz**"
+   },
+   {
+    "type": "markdown",
+    "markdown": "---\n## ✅ **MODÜL 3 ÖZETİ**\n\n| Yapı | Ne zaman? | Anahtar metotlar |\n|---|---|---|\n| **list** `[]` | Sıralı, değişen veri | `append insert extend remove pop sort index count`, dilimleme |\n| **tuple** `()` | Değişmemesi gereken veri | `count index`, paketleme/açma |\n| **set** `{}` | Tekrarsız veri, küme işlemleri | `add discard`, `\\| & - ^` |\n| **dict** `{k: v}` | Anahtarla erişilen veri | `get update pop keys values items` |\n| **str** | Metin | `strip lower upper title replace split join find startswith isdigit` |\n\n**Altın kalıp:** Gerçek dünya verisi çoğunlukla **liste içinde sözlük** biçimindedir.\n\n**Sıradaki modül:** Tekrar eden kodları **fonksiyonlara** dönüştürecek, Python'un hazır **modüllerini** (math, random, datetime) kullanacağız. 🧰"
+   }
+  ]
+ }
+]

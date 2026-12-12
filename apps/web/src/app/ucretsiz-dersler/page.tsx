@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE, freeLessons, lessonUrl, modul2OpenLessons, pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
+import { SITE, freeLessons, lessonUrl, modul2OpenLessons, modul3OpenLessons, pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
 import { PageHero } from "@/components/Chrome";
 
 export const revalidate = 600;
@@ -60,33 +60,38 @@ export default function FreeLessons() {
         </ol>
       </section>
 
-      {modul2OpenLessons.length ? (
-        <section className="mx-auto max-w-6xl px-5 pb-24">
-          <div className="kf-kart bg-lacivert p-7 text-beyaz sm:p-10">
-            <span className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold text-lacivert">Modül 2, giriş dersi ücretsiz</span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">Karar ve döngü yapılarına göz at</h2>
-            <ol className="mt-6 grid gap-4 md:grid-cols-2">
-              {modul2OpenLessons.map((l) => {
-                const d = videoDurumu(l);
-                return (
-                  <li key={l.slug}>
-                    <a href={lessonUrl(l.slug)} className="flex h-full gap-5 rounded-[24px] bg-beyaz/10 p-6 hover:bg-beyaz/15">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sari text-lg font-extrabold text-lacivert">
-                        {l.bolum === 0 ? "M2" : `2.${l.bolum}`}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-lg font-semibold leading-snug">{l.title.replace(/^Bölüm \d+ · /, "")}</span>
-                        <span className="mt-2 block leading-6 text-beyaz/75">{l.goal}</span>
-                        <span className="mt-3 inline-block rounded-full bg-beyaz/15 px-2.5 py-0.5 text-sm font-medium">{d.metin}</span>
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
-      ) : null}
+      {[
+        { no: 2, lessons: modul2OpenLessons, baslik: "Karar ve döngü yapılarına göz at" },
+        { no: 3, lessons: modul3OpenLessons, baslik: "Veri yapıları ve metin işlemeye göz at" },
+      ]
+        .filter((m) => m.lessons.length)
+        .map((m) => (
+          <section key={m.no} className="mx-auto max-w-6xl px-5 pb-24">
+            <div className="kf-kart bg-lacivert p-7 text-beyaz sm:p-10">
+              <span className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold text-lacivert">Modül {m.no}, giriş dersi ücretsiz</span>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">{m.baslik}</h2>
+              <ol className="mt-6 grid gap-4 md:grid-cols-2">
+                {m.lessons.map((l) => {
+                  const d = videoDurumu(l);
+                  return (
+                    <li key={l.slug}>
+                      <a href={lessonUrl(l.slug)} className="flex h-full gap-5 rounded-[24px] bg-beyaz/10 p-6 hover:bg-beyaz/15">
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sari text-lg font-extrabold text-lacivert">
+                          {l.bolum === 0 ? `M${m.no}` : `${m.no}.${l.bolum}`}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-lg font-semibold leading-snug">{l.title.replace(/^Bölüm \d+ · /, "")}</span>
+                          <span className="mt-2 block leading-6 text-beyaz/75">{l.goal}</span>
+                          <span className="mt-3 inline-block rounded-full bg-beyaz/15 px-2.5 py-0.5 text-sm font-medium">{d.metin}</span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </section>
+        ))}
     </>
   );
 }

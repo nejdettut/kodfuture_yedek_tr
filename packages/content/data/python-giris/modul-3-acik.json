@@ -1,0 +1,23 @@
+[
+ {
+  "slug": "modul-3-giris",
+  "bolum": 0,
+  "title": "Modül 3 Giriş: Veri Yapıları ve Metin İşleme",
+  "goal": "Modül 3'ün hedeflerini ve 5 bölümlük yol haritasını tanıyacaksın: verileri list, tuple, set ve dict ile saklamak, metinleri işlemek.",
+  "youtubeVideoId": "3LNkGuqo8Sc",
+  "videoYayin": "2027-01-05T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_03_Veri_Yapilari_ve_Metin_Isleme.ipynb",
+    "title": "Modül 3 defteri",
+    "note": "Modül 3 defteri ve bölümleri kayıtlı öğrencilere açılır. Giriş videosunu ücretsiz izleyebilirsin.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Süre:** 14 ders saati\n\n**Bu modülün sonunda şunları yapabileceksiniz:**\n\n* **Liste** ile sıralı veri tutmak, eklemek, silmek, sıralamak, dilimlemek\n* **Tuple** ile değişmemesi gereken veriyi korumak\n* **Set** ile tekrarları temizlemek ve kümeler arası işlem yapmak\n* **Dictionary** ile anahtar–değer ilişkili veri tutmak\n* **String metotları** ile metinleri temizlemek, bölmek, aramak ve dönüştürmek\n* Bir problem için **doğru veri yapısını** seçmek\n\n| Bölüm | Konu | Ders |\n|---|---|---|\n| 1 | Listeler (list) | 5 |\n| 2 | Tuple ve Set | 2 |\n| 3 | Sözlükler (dict) | 3 |\n| 4 | String (Metin) İşlemleri | 2 |\n| 5 | Veri Yapısı Seçimi, Proje ve Ödev 3 | 2 |\n\n> 📌 **Ön koşul:** Modül 1 ve Modül 2 (değişkenler, `input()`, f-string, `if` ve döngüler). Özellikle `for` döngüsü bu modülde sürekli kullanılır."
+   }
+  ]
+ }
+]
