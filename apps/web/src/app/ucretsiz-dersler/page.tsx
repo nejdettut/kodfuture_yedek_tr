@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE, freeLessons, lessonUrl, modul2OpenLessons, modul3OpenLessons, pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
+import { SITE, colabUrl, freeLessons, lessonUrl, modul2OpenLessons, modul3OpenLessons, pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
 import { PageHero } from "@/components/Chrome";
 
 export const revalidate = 600;
@@ -27,13 +27,20 @@ export default function FreeLessons() {
       </PageHero>
 
       <section className="mx-auto max-w-6xl px-5 pb-10 pt-14">
-        <a href={defter} className="flex flex-wrap items-center justify-between gap-4 kf-kart bg-sari p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 kf-kart bg-sari p-6">
           <span>
             <span className="block text-lg font-semibold">{pythonCourse.notebook.title}</span>
-            <span className="mt-1 block text-soluk">Modül 1 alıştırmaları tek defterde. İndir, Google Colab&apos;a yükle ve derslerle birlikte doldur.</span>
+            <span className="mt-1 block text-soluk">Modül 1 alıştırmaları tek defterde. İndir ya da doğrudan Google Colab&apos;da aç; derslerle birlikte doldur.</span>
           </span>
-          <span className="kf-btn kf-btn-lacivert">Defteri indir (.ipynb)</span>
-        </a>
+          <span className="flex flex-wrap gap-2">
+            <a href={defter} download className="kf-btn kf-btn-lacivert">
+              Defteri indir (.ipynb)
+            </a>
+            <a href={colabUrl(pythonCourse.notebook.file)} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz-lacivert">
+              Colab&apos;da aç
+            </a>
+          </span>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-24">
