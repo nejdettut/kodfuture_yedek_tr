@@ -1,0 +1,51 @@
+name: Kontrol
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: kontrol-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Tip denetimi
+        run: pnpm typecheck
+      - name: Derleme (web)
+        run: pnpm --filter @kodfuture/web build
+      - name: Derleme (lms)
+        run: pnpm --filter @kodfuture/lms build
+      - name: Sunucuları başlat
+        run: |
+          (cd apps/web && nohup pnpm exec next start -p 3000 > /tmp/web.log 2>&1 &)
+          (cd apps/lms && nohup pnpm exec next start -p 3001 > /tmp/lms.log 2>&1 &)
+          for p in 3000 3001; do
+            for i in $(seq 1 30); do curl -sf "http://localhost:$p" > /dev/null && break; sleep 1; done
+            curl -sf "http://localhost:$p" > /dev/null
+          done
+      - name: Playwright Chromium kur
+        run: pnpm --filter @kodfuture/tests exec playwright install --with-deps chromium
+      - name: Duman testleri
+        run: pnpm --filter @kodfuture/tests test
+      - name: Rapor yükle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-raporu
+          path: |
+            tests/playwright-report
+            tests/test-results
+            /tmp/web.log
+            /tmp/lms.log
+          retention-days: 7

@@ -1,0 +1,41 @@
+name: Bağlantı kontrolü
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Pazartesi 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  link-kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Site haritalarından sayfa listesi çıkar
+        run: |
+          : > sayfalar.txt
+          for s in https://kodfuture.com/sitemap.xml https://atolye.kodfuture.com/sitemap.xml; do
+            curl -fsSL "$s" | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g' >> sayfalar.txt
+          done
+          sort -u sayfalar.txt -o sayfalar.txt
+          echo "Sayfa sayısı: $(wc -l < sayfalar.txt)"
+          test -s sayfalar.txt
+      - name: lychee ile sayfalardaki bağlantıları tara
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 3 --retry-wait-time 5 --timeout 30
+            --accept "200..=299,403,429"
+            --exclude "youtube\.com|youtu\.be|youtube-nocookie\.com|instagram\.com|whatsapp\.com|wa\.me|linkedin\.com"
+            --output lychee-rapor.md --format markdown
+            --files-from sayfalar.txt
+          fail: false
+          jobSummary: true
+      - name: Kırık bağlantı varsa sorun aç ya da güncelle
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Kırık bağlantı raporu
+          content-filepath: lychee-rapor.md
+          labels: bağlantı-kontrolü
