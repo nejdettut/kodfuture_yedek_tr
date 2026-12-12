@@ -115,7 +115,7 @@ export function HangiEgitim() {
               Testi yeniden çöz
             </button>
           </div>
-          <img src={r.maskot} alt="" className="mx-auto h-48 w-auto sm:h-60" />
+          <img src={r.maskot} alt="" loading="lazy" decoding="async" className="mx-auto h-48 w-auto sm:h-60" />
         </div>
       )}
     </div>

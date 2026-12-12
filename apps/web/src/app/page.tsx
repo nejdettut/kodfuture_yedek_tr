@@ -120,6 +120,8 @@ export default function Home() {
             <img
               src={python.maskot.src}
               alt={python.maskot.alt}
+              loading="lazy"
+              decoding="async"
               className="pointer-events-none absolute -bottom-2 right-6 hidden h-72 w-auto md:block lg:right-14 lg:h-[340px]"
             />
           </article>
@@ -134,7 +136,7 @@ export default function Home() {
                   <h3 className="mt-5 text-2xl font-extrabold tracking-[-.03em]">{a.ad}</h3>
                   <p className={`mt-2 max-w-[15rem] leading-6 ${t.metin}`}>{a.kisa}</p>
                   <span className="mt-auto pt-6 text-sm font-bold underline-offset-4 group-hover:underline">Açılınca haber al</span>
-                  <img src={a.maskot.src} alt="" className="pointer-events-none absolute -bottom-3 -right-3 h-36 w-auto transition group-hover:-translate-y-1" />
+                  <img src={a.maskot.src} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute -bottom-3 -right-3 h-36 w-auto transition group-hover:-translate-y-1" />
                 </Link>
               );
             })}
@@ -199,7 +201,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[auto_1fr]">
           <div className="relative">
             <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[32px] bg-sari" aria-hidden="true" />
-            <img src="/nejdet-tut.jpg" alt="Nejdet Tut" width={240} height={240} className="relative h-48 w-48 rounded-[32px] border-2 border-lacivert object-cover sm:h-60 sm:w-60" />
+            <img src="/nejdet-tut.webp" loading="lazy" decoding="async" alt="Nejdet Tut" width={240} height={240} className="relative h-48 w-48 rounded-[32px] border-2 border-lacivert object-cover sm:h-60 sm:w-60" />
           </div>
           <div>
             <p className="font-bold text-mavi">Eğitmen</p>
@@ -238,7 +240,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <img src="/maskot/robot-10.webp" alt="" className="pointer-events-none absolute -bottom-2 right-8 hidden h-72 w-auto md:block" />
+          <img src="/maskot/robot-10.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute -bottom-2 right-8 hidden h-72 w-auto md:block" />
         </div>
       </section>
     </>

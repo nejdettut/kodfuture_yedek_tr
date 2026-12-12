@@ -46,7 +46,7 @@ export function Header() {
             <div className="kf-kart absolute left-0 mt-3 w-[460px] bg-beyaz p-2 text-lacivert">
               {ALANLAR.map((a) => (
                 <Link key={a.slug} href={a.href} className="flex items-center gap-4 rounded-2xl p-3 hover:bg-zemin">
-                  <img src={a.maskot.src} alt="" className="h-12 w-12 shrink-0 object-contain" />
+                  <img src={a.maskot.src} alt="" loading="lazy" decoding="async" className="h-12 w-12 shrink-0 object-contain" />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2 font-bold">
                       {a.ad} <Durum acik={a.durum === "acik"} />
@@ -110,7 +110,7 @@ export function Footer() {
     <footer className="bg-lacivert text-beyaz">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <img src="/kodfuture-logo-koyu.svg" alt="Kodfuture" width={201} height={40} className="h-9 w-auto" />
+          <img src="/kodfuture-logo-koyu.svg" loading="lazy" decoding="async" alt="Kodfuture" width={201} height={40} className="h-9 w-auto" />
           <p className="mt-5 max-w-xs text-[15px] leading-7 text-beyaz/70">Yazılım, yapay zekâ ve teknolojiyi üreterek öğrenmek için.</p>
           <p className="mt-2 text-lg font-bold text-sari">{SITE.slogan}</p>
         </div>
@@ -187,7 +187,7 @@ export function PageHero({
           <h1 className="mt-5 max-w-4xl text-[40px] font-extrabold leading-[1.02] tracking-[-.04em] sm:text-6xl">{title}</h1>
           {children ? <div className="mt-5 max-w-2xl text-lg leading-8 text-beyaz/90">{children}</div> : null}
         </div>
-        {maskot ? <img src={maskot} alt="" className="-mb-14 hidden h-56 w-auto shrink-0 md:block lg:-mb-16 lg:h-64" /> : null}
+        {maskot ? <img src={maskot} alt="" loading="lazy" decoding="async" className="-mb-14 hidden h-56 w-auto shrink-0 md:block lg:-mb-16 lg:h-64" /> : null}
       </div>
     </section>
   );
