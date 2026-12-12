@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Eğitmen: Nejdet Tut",
   description: "Bilişim Teknolojileri öğretmeni, Python ve yapay zekâ eğitmeni Nejdet Tut.",
   alternates: { canonical: "/egitmen" },
+  openGraph: { siteName: "Kodfuture", locale: "tr_TR", type: "website", images: [{ url: "/og/egitmen.png", width: 1200, height: 630, alt: "Kodfuture eğitmeni Nejdet Tut" }] },
 };
 
 const deneyim = [

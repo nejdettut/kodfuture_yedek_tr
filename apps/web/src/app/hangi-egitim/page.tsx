@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Hangi eğitim bana uygun?",
   description: "Üç soruda sana en uygun Kodfuture eğitim yolunu bul.",
   alternates: { canonical: "/hangi-egitim" },
+  openGraph: { siteName: "Kodfuture", locale: "tr_TR", type: "website", images: [{ url: "/og/hangi-egitim.png", width: 1200, height: 630, alt: "Hangi eğitim bana uygun? Kodfuture testi" }] },
 };
 
 export default function QuizPage() {
