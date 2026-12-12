@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "@kodfuture/content";
 import { Footer, Header } from "@/components/Chrome";
+import { JsonLd } from "@/components/JsonLd";
 import "./fonts";
 import "./globals.css";
 
@@ -18,6 +19,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr">
       <body>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Kodfuture",
+            url: "https://kodfuture.com",
+            logo: "https://kodfuture.com/kodfuture-logo.svg",
+            sameAs: SITE.social.map((s) => s.href),
+          }}
+        />
         <a href="#icerik" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-beyaz focus:px-4 focus:py-2">
           İçeriğe geç
         </a>

@@ -4,6 +4,7 @@ import { SITE, lessonUrl, pythonCourse, videoCount } from "@kodfuture/content";
 import { Gorusler } from "@/components/Gorusler";
 import { BeklemeListesi } from "@/components/BeklemeListesi";
 import { Video } from "@/components/Video";
+import { JsonLd } from "@/components/JsonLd";
 
 export const revalidate = 600;
 
@@ -31,8 +32,21 @@ export default function PythonPage() {
     ["Ortam", "Google Colab"],
   ];
 
+  const courseLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: c.title,
+    description: c.summary,
+    inLanguage: "tr",
+    provider: { "@type": "Organization", name: "Kodfuture", url: "https://kodfuture.com" },
+    instructor: { "@type": "Person", name: "Nejdet Tut", url: "https://www.nejdettut.com" },
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
+    offers: { "@type": "Offer", name: c.modules[0].title, price: "0", priceCurrency: "TRY", category: "Free" },
+  };
+
   return (
     <>
+      <JsonLd data={courseLd} />
       <section className="kf-desen rounded-b-[40px] text-beyaz">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 lg:grid-cols-[1fr_1fr] lg:pb-20 lg:pt-14">
         <div>

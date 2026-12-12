@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@kodfuture/content";
 import { Gorusler } from "@/components/Gorusler";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Eğitmen: Nejdet Tut",
@@ -35,8 +36,18 @@ const alanlar = ["Python ve veri okuryazarlığı", "Yapay zekâ ve derin öğre
 
 export default function Instructor() {
   const i = SITE.instructor;
+  const kisiLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: i.name,
+    jobTitle: i.role,
+    url: "https://kodfuture.com/egitmen",
+    sameAs: ["https://www.nejdettut.com"],
+    image: "https://kodfuture.com/nejdet-tut.jpg",
+  };
   return (
     <>
+      <JsonLd data={kisiLd} />
       <section className="kf-desen rounded-b-[40px] text-beyaz">
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 py-14 lg:grid-cols-[.8fr_1.2fr] lg:py-20">
         <div className="relative mx-auto w-full max-w-sm">

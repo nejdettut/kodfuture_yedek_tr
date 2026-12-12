@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "@kodfuture/content";
 import { PageHero } from "@/components/Chrome";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Sıkça Sorulan Sorular",
@@ -18,9 +19,20 @@ const sorular: [string, string][] = [
   ["Sertifika var mı?", "Sertifika ve değerlendirme ayrıntıları kayıtlarla birlikte duyurulacak."],
 ];
 
+const sssLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: sorular.map(([soru, cevap]) => ({
+    "@type": "Question",
+    name: soru,
+    acceptedAnswer: { "@type": "Answer", text: cevap },
+  })),
+};
+
 export default function Faq() {
   return (
     <>
+      <JsonLd data={sssLd} />
       <PageHero eyebrow="SSS" title="Sıkça sorulan sorular" maskot="/maskot/robot-07.webp" />
       <section className="mx-auto max-w-6xl px-5 pb-24 pt-14">
         <div className="max-w-3xl kf-kart divide-y-2 divide-zemin overflow-hidden bg-beyaz">
