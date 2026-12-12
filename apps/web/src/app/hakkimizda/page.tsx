@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Hakkımızda",
   description: "Kodfuture'ın misyonu, vizyonu ve değerleri.",
   alternates: { canonical: "/hakkimizda" },
+  openGraph: { siteName: "Kodfuture", locale: "tr_TR", type: "website", images: [{ url: "/og/hakkimizda.png", width: 1200, height: 630, alt: "Kodfuture Hakkımızda" }] },
 };
 
 // Metinler: Kodfuture Strateji ve UX Dönüşüm Raporu (05.12.2026) §2; Nejdet 06.12.2026'da sitede kullanılmasını onayladı.

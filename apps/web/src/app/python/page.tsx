@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Python Eğitim Programı",
   description: "Sıfırdan web uygulamasına 8 modüllük Python eğitimi. Modül 1 ücretsiz; dersler Google Colab'da, kurulum yok.",
   alternates: { canonical: "/python" },
+  openGraph: { siteName: "Kodfuture", locale: "tr_TR", type: "website", images: [{ url: "/og/python.png", width: 1200, height: 630, alt: "Kodfuture Python Eğitim Programı" }] },
 };
 
 function Tik() {
