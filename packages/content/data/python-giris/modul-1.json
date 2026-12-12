@@ -15,7 +15,7 @@
    },
    {
     "type": "markdown",
-    "markdown": "**Süre:** 14 ders saati\n\n**Bu modülün sonunda şunları yapabileceksin:**\n\n* Bir programın nasıl çalıştığını **girdi → işlem → çıktı** mantığıyla açıklamak\n* Bir problemi **algoritma** ve **akış diyagramı** ile adım adım planlamak\n* **Google Colab**'da kod yazıp çalıştırmak ve hata mesajlarını okumak\n* **Değişken** oluşturmak, veri tiplerini tanımak ve dönüştürmek\n* Kullanıcıdan veri almak (`input`) ve sonucu düzgün biçimde yazdırmak (**f-string**)\n* Aritmetik, atama, karşılaştırma ve mantıksal **operatörleri** kullanmak\n\n| Bölüm | Konu |\n|---|---|\n| 1 | Programlama, Python ve Çalışma Ortamı |\n| 2 | Algoritma ve Akış Diyagramı |\n| 3 | İlk Kodlar: print(), Yorum Satırları ve Hata Okuma |\n| 4 | Değişkenler ve Veri Tipleri |\n| 5 | input() ve f-string ile Çıktı Biçimlendirme |\n| 6 | Operatörler |\n| 7 | Modül 1 Uygulamaları ve Ödev 1 |\n\nBaşlamadan önce **Modül 1 defterini** indir ve Colab'a yükle; her bölümde kod hücrelerini videoyla birlikte dolduracağız."
+    "markdown": "**Süre:** 14 ders saati\n\n**Bu modülün sonunda şunları yapabileceksin:**\n\n* Bir programın nasıl çalıştığını **girdi → işlem → çıktı** mantığıyla açıklamak\n* Bir problemi **algoritma** ve **akış diyagramı** ile adım adım planlamak\n* **Google Colab**'da kod yazıp çalıştırmak ve hata mesajlarını okumak\n* **Değişken** oluşturmak, veri tiplerini tanımak ve dönüştürmek\n* Kullanıcıdan veri almak (`input`) ve sonucu düzgün biçimde yazdırmak (**f-string**)\n* Aritmetik, atama, karşılaştırma ve mantıksal **operatörleri** kullanmak\n\n| Bölüm | Konu |\n|---|---|\n| 1 | Programlama, Python ve Çalışma Ortamı |\n| 2 | Algoritma ve Akış Diyagramı |\n| 3 | İlk Kodlar: print(), Yorum Satırları ve Hata Okuma |\n| 4 | Değişkenler ve Veri Tipleri |\n| 5 | input() ve f-string ile Çıktı Biçimlendirme |\n| 6 | Operatörler |\n| 7 | Modül 1 Uygulamaları ve Ödev 1 |\n\nBaşlamadan önce **Modül 1 defterini** \"Colab'da aç\" düğmesiyle doğrudan aç (ya da indir); her bölümde kod hücrelerini videoyla birlikte dolduracağız."
    }
   ]
  },
@@ -246,7 +246,7 @@
    {
     "type": "tip",
     "title": "Defterin hazır",
-    "text": "Bu dersin alıştırmaları 1. derste indirdiğin **Modül 1 defterinde**. Colab'da açmak için: colab.research.google.com → Dosya → Not defteri yükle."
+    "text": "Bu dersin alıştırmaları 1. derste indirdiğin **Modül 1 defterinde**. Colab'da açmak için yukarıdaki \"Colab'da aç\" düğmesine bas; indirdiysen colab.research.google.com → Dosya → Not defteri yükle."
    },
    {
     "type": "quiz",
