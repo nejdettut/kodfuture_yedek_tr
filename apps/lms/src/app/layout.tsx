@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@kodfuture/content";
 import "./fonts";
 import "./globals.css";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>{" "}
           {SITE.slogan} {SITE.handle}
         </footer>
+        <Analytics />
       </body>
     </html>
   );
