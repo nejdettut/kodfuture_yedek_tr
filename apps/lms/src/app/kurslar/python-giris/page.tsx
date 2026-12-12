@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE, isOpenTopic, pythonCourse, videoCount } from "@kodfuture/content";
+import { SITE, colabUrl, isOpenTopic, pythonCourse, videoCount } from "@kodfuture/content";
 import { Video } from "@/components/Sidebar";
 import { IlerlemeCubugu } from "@/components/Ilerleme";
 
@@ -31,6 +31,9 @@ export default function CoursePage() {
             </Link>
             <a href={`/defterler/${c.notebook.file}`} download className="kf-btn kf-btn-beyaz">
               Defteri indir (.ipynb)
+            </a>
+            <a href={colabUrl(c.notebook.file)} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz-lacivert">
+              Colab&apos;da aç
             </a>
           </div>
         </div>

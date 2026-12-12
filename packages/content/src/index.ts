@@ -123,5 +123,9 @@ export function yayinTarihi(iso: string) {
 
 export const lessonUrl = (slug: string) => `${SITE.lmsUrl}/kurslar/python-giris/ders/${slug}`;
 
+/** Bir defteri GitHub üzerinden doğrudan Google Colab'da açan bağlantı (depo herkese açık olmalı). */
+export const colabUrl = (file: string) =>
+  `https://colab.research.google.com/github/nejdettut/kodfuture_yedek_tr/blob/main/apps/lms/public/defterler/${encodeURIComponent(file)}`;
+
 /** Yalnızca izni alınmış görüşler. */
 export const gorusler = (tur: Gorus["tur"]) => (gorusVerisi as Gorus[]).filter((g) => g.izin && g.tur === tur && g.metin.trim());

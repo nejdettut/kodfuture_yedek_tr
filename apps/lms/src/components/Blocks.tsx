@@ -1,5 +1,5 @@
 import { marked } from "marked";
-import type { LessonBlock } from "@kodfuture/content";
+import { colabUrl, type LessonBlock } from "@kodfuture/content";
 import { PythonRunner } from "./PythonRunner";
 import { Quiz } from "./Quiz";
 
@@ -45,13 +45,22 @@ export function Blocks({ blocks, notebookHref }: { blocks: LessonBlock[]; notebo
             );
           case "download":
             return b.locked ? null : (
-              <a key={i} href={notebookHref(b.file)} download className="kf-kart my-6 flex items-center justify-between gap-4 bg-sari p-5">
+              <div key={i} className="kf-kart my-6 flex flex-wrap items-center justify-between gap-4 bg-sari p-5">
                 <span>
                   <span className="block font-bold">📓 {b.title}</span>
                   {b.note ? <span className="mt-1 block text-sm text-lacivert/75">{b.note}</span> : null}
                 </span>
-                <span className="kf-btn kf-btn-lacivert kf-btn-kucuk shrink-0">İndir</span>
-              </a>
+                <span className="flex shrink-0 flex-wrap gap-2">
+                  <a href={notebookHref(b.file)} download className="kf-btn kf-btn-lacivert kf-btn-kucuk">
+                    İndir
+                  </a>
+                  {b.file.endsWith(".ipynb") ? (
+                    <a href={colabUrl(b.file)} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz-lacivert kf-btn-kucuk">
+                      Colab&apos;da aç
+                    </a>
+                  ) : null}
+                </span>
+              </div>
             );
           case "reveal":
             return (
