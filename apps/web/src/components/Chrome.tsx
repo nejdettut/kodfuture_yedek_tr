@@ -153,7 +153,15 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-beyaz/10">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-sm text-beyaz/50">© {new Date().getFullYear()} Kodfuture</p>
+        <p className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-6 text-sm text-beyaz/50">
+          <span>© {new Date().getFullYear()} Kodfuture</span>
+          <span>
+            Eğitmen:{" "}
+            <a href="https://www.nejdettut.com" className="text-beyaz/80 hover:text-sari" rel="noopener" target="_blank">
+              Nejdet Tut · nejdettut.com
+            </a>
+          </span>
+        </p>
       </div>
     </footer>
   );

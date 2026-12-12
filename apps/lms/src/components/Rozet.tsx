@@ -162,6 +162,9 @@ export function Rozet() {
         <button type="button" onClick={indir} className="kf-btn kf-btn-sari mt-6">
           Rozeti indir (PNG)
         </button>
+        <Link href="/kurslar/python-giris/ders/modul-2-giris" className="kf-btn kf-btn-beyaz-lacivert ml-3 mt-6">
+          Modül 2&apos;ye geç
+        </Link>
         <p className="mt-6 text-sm leading-6 text-soluk">
           Bu rozet, bu tarayıcıdaki ilerleme kaydına göre oluşturulur; resmî bir sertifika değildir. Kayıtlı programlarda doğrulanabilir belgeler ileride verilecek.
         </p>
