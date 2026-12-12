@@ -2,7 +2,7 @@
 // Kullanım: node scripts/video-kimlikleri.mjs <yukleme_durumu.json>
 //   yukleme_durumu.json: ahlas-python-video-egitim/yayin/yukleme_durumu.json (youtube_yukle.py yazar)
 //   { "tanitim": {"video": "..."}, "bolum_00": {"video": "..."}, ... }
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const durum = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const slug = { bolum_00: "modul-1-giris", bolum_01: "merhaba-python", bolum_02: "algoritma", bolum_03: "ilk-kod", bolum_04: "degiskenler", bolum_05: "kullaniciyla-konus", bolum_06: "operatorler", bolum_07: "uygulamalar-odev-1" };
@@ -16,6 +16,21 @@ for (const [id, s] of Object.entries(slug)) {
   if (v && d && d.youtubeVideoId !== v) { d.youtubeVideoId = v; n++; }
 }
 writeFileSync(dersYolu, JSON.stringify(dersler, null, 1) + "\n");
+
+// Modül 2: Giriş herkese açık (modul-2-acik.json); Bölüm 1–5 kilitli, liste dışı videolar (modul-2-kayitli.json, sitede içe aktarılmaz)
+for (const [yol, eslesme] of [
+  ["packages/content/data/python-giris/modul-2-acik.json", { m02_00: "modul-2-giris" }],
+  ["packages/content/data/python-giris/modul-2-kayitli.json", { m02_01: "m2-b1-kosullu-ifadeler-if", m02_02: "m2-b2-for-dongusu-ve", m02_03: "m2-b3-while-break-continue", m02_04: "m2-b4-ic-ice-donguler", m02_05: "m2-b5-modul-2-uygulamalari" }],
+]) {
+  if (!existsSync(yol)) continue;
+  const m2 = JSON.parse(readFileSync(yol, "utf8"));
+  for (const [id, s] of Object.entries(eslesme)) {
+    const v = durum[id]?.video;
+    const d = m2.find((x) => x.slug === s);
+    if (v && d && d.youtubeVideoId !== v) { d.youtubeVideoId = v; n++; }
+  }
+  writeFileSync(yol, JSON.stringify(m2, null, 1) + "\n");
+}
 
 const kursYolu = "packages/content/src/index.ts";
 const t = durum.tanitim?.video;

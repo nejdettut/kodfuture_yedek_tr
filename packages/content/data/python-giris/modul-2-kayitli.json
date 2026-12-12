@@ -1,0 +1,699 @@
+[
+ {
+  "slug": "m2-b1-kosullu-ifadeler-if",
+  "bolum": 1,
+  "title": "Bölüm 1 · Koşullu İfadeler: if – elif – else",
+  "goal": "Programına karar verdirmeyi öğreneceksin: girinti, if, if–else, elif zinciri, iç içe koşullar ve mantıksal operatörler.",
+  "youtubeVideoId": "mv3G4-AKpPs",
+  "videoYayin": "2026-12-25T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_02_Karar_ve_Dongu_Yapilari.ipynb",
+    "title": "Modül 2 defteri",
+    "note": "Modül 2 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.1 Program Nasıl Karar Verir?**\n\nŞimdiye kadar yazdığımız programlar satırları **yukarıdan aşağıya, sırayla** çalıştırdı. Gerçek programlar ise duruma göre **farklı yollar** seçer:\n\n* Şifre doğruysa giriş yap, değilse uyarı ver.\n* Sepet tutarı 500 TL'yi geçtiyse kargo ücretsiz olsun.\n* Not 50'nin altındaysa \"Başarısız\" yaz.\n\nBu kararların hepsi bir **koşula** dayanır. **Koşul**, sonucu **`True`** ya da **`False`** olan bir ifadedir. Modül 1'de öğrendiğimiz karşılaştırma (`==`, `!=`, `>`, `<`, `>=`, `<=`) ve mantıksal (`and`, `or`, `not`) operatörler tam olarak bu işe yarar.\n\n> 💡 Akış diyagramındaki **karar şekli** (eşkenar dörtgen) Python'da `if` olarak karşımıza çıkar."
+   },
+   {
+    "type": "markdown",
+    "markdown": "Bir koşulun sonucunu ekranda görelim:"
+   },
+   {
+    "type": "code",
+    "code": "puan = 72\nprint(puan >= 50)\nprint(puan == 100)\nprint(puan >= 50 and puan < 85)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.2 Girinti (Indentation) ve Kod Bloğu**\n\nPython, hangi satırların bir karara **ait olduğunu** girintiden anlar. Satır başındaki boşluğa **girinti**, aynı girintiye sahip ardışık satırlara **kod bloğu** denir.\n\n* Bir bloğu başlatan satır **iki nokta üst üste (`:`)** ile biter.\n* Bloğun içindeki satırlar **4 boşluk** içeriden başlar.\n* Colab, `:` yazıp Enter'a bastığınızda girintiyi **otomatik** ekler.\n\n> ⚠️ **Dikkat:** Gereksiz ya da eksik girinti `IndentationError` hatası verir. Başka dillerdeki süslü parantezlerin `{ }` görevini Python'da girinti yapar.\n\nAşağıdaki hücreyi **bilerek** çalıştırın ve hatayı okuyun:"
+   },
+   {
+    "type": "code",
+    "code": "print(\"Merhaba\")\n    print(\"Kodfuture\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.3 `if` Komutu: Tek Yollu Karar**\n\n```\nif koşul:\n    koşul True ise çalışacak satırlar\n```\n\n* Koşul **`True`** ise blok çalışır; **`False`** ise blok **atlanır** ve program kaldığı yerden devam eder.\n* `if` satırının sonundaki `:` unutulursa `SyntaxError` alınır."
+   },
+   {
+    "type": "code",
+    "code": "sicaklik = int(input(\"Bugün hava kaç derece? \"))\nif sicaklik > 30:\n    print(\"Çok sıcak! Yanına su almayı unutma.\")\nprint(\"İyi günler!\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "`:` işaretini unutursak ne olur? Bilerek deneyelim:"
+   },
+   {
+    "type": "code",
+    "code": "yas = 20\nif yas >= 18\n    print(\"Reşitsin\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.4 `if – else`: İki Yollu Karar**\n\n```\nif koşul:\n    koşul True ise\nelse:\n    koşul False ise\n```\n\n* `else`, koşulun **değil** hâlidir; **kendi koşulu olmaz**. `else sayi > 5:` yazmak hatadır.\n* İki bloktan **mutlaka biri** çalışır."
+   },
+   {
+    "type": "code",
+    "code": "sayi = int(input(\"Bir sayı gir: \"))\nif sayi % 2 == 0:\n    print(f\"{sayi} çift sayıdır.\")\nelse:\n    print(f\"{sayi} tek sayıdır.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 🔐 **Günlük Hayattan: Giriş Ekranı**\n\nKullanıcı adı **ve** şifre birlikte doğruysa giriş yapılır:"
+   },
+   {
+    "type": "code",
+    "code": "kullanici = input(\"Kullanıcı adı: \")\nsifre = input(\"Şifre: \")\nif kullanici == \"admin\" and sifre == \"1234\":\n    print(\"Giriş başarılı. Hoş geldin!\")\nelse:\n    print(\"Kullanıcı adı veya şifre hatalı.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.5 `if – elif – else`: Çok Yollu Karar**\n\nİkiden fazla durum varsa `elif` (else if) kullanılır. Python koşulları **yukarıdan aşağıya** kontrol eder, **ilk `True` olan** bloğu çalıştırır ve geri kalanlara **bakmaz**."
+   },
+   {
+    "type": "code",
+    "code": "puan = int(input(\"Sınav puanın: \"))\nif puan >= 85:\n    print(\"Pekiyi\")\nelif puan >= 70:\n    print(\"İyi\")\nelif puan >= 50:\n    print(\"Orta\")\nelse:\n    print(\"Başarısız\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> ❓ **Düşünelim:** `puan >= 50` koşulunu en üste yazsaydık 95 alan bir öğrenci ne görürdü?"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **`if` mi, `elif` mi?**\n\nAyrı ayrı yazılan `if`'ler **birbirinden bağımsızdır**, hepsi kontrol edilir. `elif` ise yalnızca öncekiler `False` olduğunda kontrol edilir:"
+   },
+   {
+    "type": "code",
+    "code": "puan = 90\nprint(\"--- Ayrı if'ler ---\")\nif puan >= 50:\n    print(\"Geçti\")\nif puan >= 85:\n    print(\"Takdir aldı\")\nprint(\"--- if – elif ---\")\nif puan >= 50:\n    print(\"Geçti\")\nelif puan >= 85:\n    print(\"Takdir aldı\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 📦 **Günlük Hayattan: Kargo Ücreti**\n\n1.000 TL ve üzeri kargo ücretsiz, 500 TL ve üzeri 39,90 TL, diğer siparişler 79,90 TL:"
+   },
+   {
+    "type": "code",
+    "code": "tutar = float(input(\"Sepet tutarı (TL): \"))\nif tutar >= 1000:\n    kargo = 0\nelif tutar >= 500:\n    kargo = 39.90\nelse:\n    kargo = 79.90\nprint(f\"Kargo: {kargo:.2f} TL | Ödenecek: {tutar + kargo:,.2f} TL\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.6 İç İçe Koşullar ve Mantıksal Operatörler**\n\nBir karar bloğunun **içine** başka bir karar yazılabilir. Önce dıştaki koşul kontrol edilir; o `True` ise içteki koşula bakılır.\n\n### 🏧 **Günlük Hayattan: ATM — Şifre ve Bakiye Kontrolü**\n\nModül 1'deki ATM algoritmasının ilk adımları: şifre doğru mu? Doğruysa, bakiye yeterli mi?"
+   },
+   {
+    "type": "code",
+    "code": "SIFRE = \"2468\"\nbakiye = 5000\ngirilen = input(\"Şifrenizi girin: \")\nif girilen == SIFRE:\n    tutar = int(input(\"Çekilecek tutar: \"))\n    if tutar <= bakiye:\n        bakiye -= tutar\n        print(f\"{tutar} TL verildi. Kalan bakiye: {bakiye} TL\")\n    else:\n        print(\"Yetersiz bakiye.\")\nelse:\n    print(\"Şifre hatalı!\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 Çok katmanlı iç içe koşullar okumayı zorlaştırır. Mümkünse koşulları **`and` / `or`** ile birleştirin. `ehliyet == True` yazmaya gerek yoktur; `ehliyet` zaten `True` ya da `False`'tur."
+   },
+   {
+    "type": "code",
+    "code": "yas = 22\nehliyet = True\nif yas >= 18 and ehliyet:\n    print(\"Araç kullanabilirsin.\")\nelse:\n    print(\"Araç kullanamazsın.\")"
+   },
+   {
+    "type": "exercise",
+    "prompt": "## **1.7 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Vücut sıcaklığı:** Kullanıcıdan vücut sıcaklığını alın. 36'nın altındaysa `\"Düşük\"`, 36 ile 37,5 arasındaysa `\"Normal\"`, 37,5'in üstündeyse `\"Ateş var\"` yazdırın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Önce koşulları en özelden en genele doğru sırala."
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 2 — Artık yıl:** Bir yıl 4'e tam bölünüyorsa artık yıldır; ancak 100'e bölünüp 400'e bölünmüyorsa artık yıl **değildir**. Girilen yılın artık yıl olup olmadığını yazdırın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Önce koşulları en özelden en genele doğru sırala."
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 3 — Otopark:** İlk 1 saat 50 TL, sonraki her saat 30 TL. 24 saati aşan park için günlük sabit ücret 400 TL'dir. Park süresini (saat) alıp ücreti yazdırın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Önce koşulları en özelden en genele doğru sırala."
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.8 Bölüm Soruları**\n\n1. `if` satırının sonunda hangi işaret bulunmalıdır? Unutulursa hangi hata alınır?\n2. `else`'e neden koşul yazılmaz?\n3. `if – elif – else` yapısında birden fazla koşul `True` ise hangi blok çalışır?\n4. Ayrı ayrı yazılmış `if`'ler ile `if – elif` arasındaki fark nedir?\n5. İç içe `if` yerine `and` kullanmanın avantajı nedir?"
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "if satırının sonunda hangi işaret bulunmalıdır?",
+      "options": [
+       ";",
+       ":",
+       ",",
+       "."
+      ],
+      "answer": 1,
+      "explanation": "Python'da if, elif ve else satırları iki nokta (:) ile biter; altındaki girintili satırlar bloğu oluşturur."
+     },
+     {
+      "question": "puan = 95 iken aşağıdaki zincirde hangisi yazılır?\nif puan >= 50: print('Geçti')\nelif puan >= 85: print('Pekiyi')",
+      "options": [
+       "Pekiyi",
+       "Geçti",
+       "İkisi de",
+       "Hiçbiri"
+      ],
+      "answer": 1,
+      "explanation": "elif zincirinde ilk doğru koşul çalışır ve zincir biter; bu yüzden en özel koşul en üste yazılmalı."
+     },
+     {
+      "question": "Girintisi hatalı bir satır hangi hatayı verir?",
+      "options": [
+       "NameError",
+       "TypeError",
+       "IndentationError",
+       "ValueError"
+      ],
+      "answer": 2,
+      "explanation": "Python blokları girintiyle ayırır; beklenmeyen girinti IndentationError verir."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "m2-b2-for-dongusu-ve",
+  "bolum": 2,
+  "title": "Bölüm 2 · for Döngüsü ve range()",
+  "goal": "Bir işi istediğin kadar tekrar ettireceksin: for döngüsü, range(), toplam-sayaç kalıpları ve metin üzerinde döngü.",
+  "youtubeVideoId": "ELlwYuVMJnw",
+  "videoYayin": "2026-12-25T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_02_Karar_ve_Dongu_Yapilari.ipynb",
+    "title": "Modül 2 defteri",
+    "note": "Modül 2 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.1 Neden Döngü?**\n\nAynı işi defalarca yapmamız gerektiğinde her satırı tek tek yazmak hem yorucu hem de hataya açıktır. **Döngü (loop)**, bir kod bloğunu **tekrar tekrar** çalıştırır.\n\nÖnce döngüsüz yolu görelim:"
+   },
+   {
+    "type": "code",
+    "code": "print(\"1. tur koşuldu\")\nprint(\"2. tur koşuldu\")\nprint(\"3. tur koşuldu\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "Aynı işi döngüyle yapalım:"
+   },
+   {
+    "type": "code",
+    "code": "for tur in range(1, 4):\n    print(f\"{tur}. tur koşuldu\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.2 `for` Döngüsü**\n\n```\nfor değişken in dizi:\n    tekrar edilecek satırlar\n```\n\n* `for`, bir dizinin (metin, liste, `range()`…) elemanlarını **sırayla** dolaşır; her turda sıradaki eleman değişkene atanır.\n* Döngü değişkeninin adı serbesttir: `harf`, `sayi`, `ogrenci`… Anlamlı bir isim seçin.\n* `if`'te olduğu gibi satır `:` ile biter ve blok **girintilidir**."
+   },
+   {
+    "type": "code",
+    "code": "for harf in \"Python\":\n    print(harf)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 👀 **Listeye İlk Bakış**\n\nKöşeli parantez içinde virgülle ayrılmış değerlere **liste** denir. Listeleri Modül 3'te ayrıntılı öğreneceğiz; şimdilik `for` ile dolaşmak yeterli."
+   },
+   {
+    "type": "code",
+    "code": "gunler = [\"Pazartesi\", \"Çarşamba\", \"Cuma\"]\nfor gun in gunler:\n    print(f\"{gun}: Python çalışma günü\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.3 `range()` Fonksiyonu**\n\n`range()`, `for` ile birlikte en çok kullanılan fonksiyondur ve bir **sayı dizisi** üretir:\n\n| Yazım | Ürettiği sayılar |\n|---|---|\n| `range(5)` | 0, 1, 2, 3, 4 |\n| `range(1, 6)` | 1, 2, 3, 4, 5 |\n| `range(0, 11, 2)` | 0, 2, 4, 6, 8, 10 |\n| `range(10, 0, -1)` | 10, 9, 8, …, 1 |\n\n> ⚠️ **Dikkat:** Bitiş değeri **dahil değildir**. `range(1, 6)` 6'yı üretmez."
+   },
+   {
+    "type": "code",
+    "code": "for i in range(5):\n    print(i, end=\" \")\nprint()\nfor i in range(1, 6):\n    print(i, end=\" \")\nprint()\nfor i in range(0, 11, 2):\n    print(i, end=\" \")"
+   },
+   {
+    "type": "code",
+    "code": "for saniye in range(5, 0, -1):\n    print(saniye)\nprint(\"Kalkış! 🚀\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> ❓ **Tahmin et:** `range(3, 15, 4)` hangi sayıları üretir? Önce tahmin edin, sonra çalıştırın."
+   },
+   {
+    "type": "code",
+    "code": "for i in range(3, 15, 4):\n    print(i, end=\" \")"
+   },
+   {
+    "type": "code",
+    "code": "baslangic = int(input(\"Başlangıç: \"))\nbitis = int(input(\"Bitiş: \"))\nfor sayi in range(baslangic, bitis + 1):\n    print(sayi, end=\" \")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.4 Döngüyle Toplama ve Sayma**\n\n* **Toplam değişkeni** döngüden **önce** `0` ile başlatılır ve her turda `+=` ile büyür.\n* **Sayaç**, bir koşul sağlandığında `1` artırılan değişkendir.\n* **Çarpım** değişkeni ise `1` ile başlatılır."
+   },
+   {
+    "type": "code",
+    "code": "toplam = 0\nfor sayi in range(1, 101):\n    toplam += sayi\nprint(f\"1'den 100'e kadar toplam: {toplam}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 Matematikçi **Gauss**'un bu toplamı çocukken saniyeler içinde bulduğu anlatılır: (1 + 100) × 50 = 5050. Döngü bize bu formülü bilmeden de aynı sonucu verir."
+   },
+   {
+    "type": "code",
+    "code": "toplam = 0\nadet = 0\nfor sayi in range(1, 51):\n    if sayi % 3 == 0:\n        toplam += sayi\n        adet += 1\nprint(f\"1–50 arasında 3'e bölünen {adet} sayı var, toplamları {toplam}.\")"
+   },
+   {
+    "type": "code",
+    "code": "n = int(input(\"Faktöriyeli alınacak sayı: \"))\ncarpim = 1\nfor i in range(1, n + 1):\n    carpim *= i\nprint(f\"{n}! = {carpim:,}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.5 `in` / `not in` ve Metinlerde Döngü**\n\n`in`, bir değerin bir dizinin **içinde olup olmadığını** kontrol eder ve `True`/`False` döndürür. `not in` ise tersini sorar."
+   },
+   {
+    "type": "code",
+    "code": "eposta = input(\"E-posta adresin: \")\nif \"@\" in eposta and \".\" in eposta:\n    print(\"Biçim uygun görünüyor.\")\nelse:\n    print(\"Geçerli bir e-posta adresi gir.\")"
+   },
+   {
+    "type": "code",
+    "code": "cumle = input(\"Bir cümle yaz: \")\nsesliler = \"aeıioöuüAEIİOÖUÜ\"\nsayac = 0\nfor harf in cumle:\n    if harf in sesliler:\n        sayac += 1\nprint(f\"Bu cümlede {sayac} sesli harf var.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 💳 **Günlük Hayattan: Taksit Tablosu**\n\n12.000 TL'lik bir telefon 6 taksitle alınıyor. Her ay ödenen tutarı ve kalan borcu gösteren tabloyu döngüyle oluşturalım:"
+   },
+   {
+    "type": "code",
+    "code": "fiyat = 12000\ntaksit_sayisi = 6\naylik = fiyat / taksit_sayisi\nkalan = fiyat\nprint(f\"{'Ay':<4}{'Ödeme':>10}{'Kalan':>12}\")\nfor ay in range(1, taksit_sayisi + 1):\n    kalan -= aylik\n    print(f\"{ay:<4}{aylik:>10,.2f}{kalan:>12,.2f}\")"
+   },
+   {
+    "type": "exercise",
+    "prompt": "## **2.6 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — 7'nin katları:** 1 ile 100 arasındaki 7'nin katlarını yan yana yazdırın ve kaç tane olduğunu söyleyin.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Döngüden önce toplam ve sayaç değişkenlerini hazırla; döngünün içinde güncelle."
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 2 — Sınıf ortalaması:** Kullanıcıdan öğrenci sayısını, sonra her öğrencinin puanını alın. Sınıf ortalamasını ve kaç öğrencinin geçtiğini (50 ve üzeri) yazdırın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Döngüden önce toplam ve sayaç değişkenlerini hazırla; döngünün içinde güncelle."
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 3 — Palindrom:** Kullanıcının girdiği kelimenin tersini döngüyle oluşturun (`ters = harf + ters`) ve kelimenin palindrom olup olmadığını (`kek`, `ana` gibi) yazdırın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Döngüden önce toplam ve sayaç değişkenlerini hazırla; döngünün içinde güncelle."
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.7 Bölüm Soruları**\n\n1. `range(2, 10, 3)` hangi sayıları üretir?\n2. Toplam değişkeni neden döngüden **önce** tanımlanır? Döngünün içinde tanımlansaydı ne olurdu?\n3. Faktöriyel hesabında çarpım değişkeni neden `0` değil `1` ile başlar?\n4. `for harf in \"Kod\":` döngüsü kaç kez döner?\n5. `in` operatörü ne döndürür? Bir örnekle açıklayın."
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "range(2, 10, 3) hangi sayıları üretir?",
+      "options": [
+       "2, 5, 8",
+       "2, 5, 8, 11",
+       "3, 6, 9",
+       "2, 3, 4 … 9"
+      ],
+      "answer": 0,
+      "explanation": "range(baş, bitiş, adım): 2'den başlar, 3'er artar ve 10'a ulaşmadan durur; bitiş dahil değildir."
+     },
+     {
+      "question": "Faktöriyel hesabında çarpım değişkeni neden 1 ile başlar?",
+      "options": [
+       "0 ile çarpılan her şey 0 olur",
+       "Python 0'ı kabul etmez",
+       "range 1'den başladığı için",
+       "Fark etmez"
+      ],
+      "answer": 0,
+      "explanation": "Çarpımın etkisiz elemanı 1'dir; 0 ile başlayan çarpım hep 0 kalır. Toplam ise 0'dan başlar."
+     },
+     {
+      "question": "for harf in \"Kod\": döngüsü kaç kez döner?",
+      "options": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "answer": 2,
+      "explanation": "Metin üzerinde for döngüsü her karakter için bir tur döner: K, o, d."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "m2-b3-while-break-continue",
+  "bolum": 3,
+  "title": "Bölüm 3 · while, break, continue, pass",
+  "goal": "Kaç tur döneceği belli olmayan döngüler yazacaksın: while, sonsuz döngüden kaçınma, break, continue ve pass.",
+  "youtubeVideoId": "4K7JvRxzn1s",
+  "videoYayin": "2026-12-25T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_02_Karar_ve_Dongu_Yapilari.ipynb",
+    "title": "Modül 2 defteri",
+    "note": "Modül 2 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.1 `while` Döngüsü**\n\n```\nwhile koşul:\n    koşul True olduğu sürece tekrar edilecek satırlar\n```\n\n* `for` döngüsünde **kaç tur** döneceği baştan bellidir. `while` ise **koşul `True` olduğu sürece** döner.\n* Bloğun içinde koşulu bir noktada **`False` yapacak** bir değişiklik olmalıdır."
+   },
+   {
+    "type": "code",
+    "code": "sayac = 1\nwhile sayac <= 5:\n    print(f\"{sayac}. deneme\")\n    sayac += 1\nprint(\"Döngü bitti.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> ⚠️ **Dikkat — sonsuz döngü:** Aşağıdaki kodda `sayac` hiç artmadığı için koşul hep `True` kalır ve döngü **hiç durmaz**. Böyle bir durumda hücrenin solundaki **■ durdur** düğmesine basın.\n\n```\nsayac = 1\nwhile sayac <= 5:\n    print(sayac)\n```"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.2 Kullanıcı Durdurana Kadar**\n\n`while`, ne zaman duracağını **kullanıcının belirlediği** durumlar için idealdir. Aşağıdaki program, kullanıcı `0` girene kadar sayıları toplar:"
+   },
+   {
+    "type": "code",
+    "code": "toplam = 0\nsayi = int(input(\"Sayı gir (bitirmek için 0): \"))\nwhile sayi != 0:\n    toplam += sayi\n    sayi = int(input(\"Sayı gir (bitirmek için 0): \"))\nprint(f\"Toplam: {toplam}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 🐷 **Günlük Hayattan: Kumbara Hedefi**\n\nHer hafta 750 TL biriktiren biri, 10.000 TL'lik hedefe kaç haftada ulaşır?"
+   },
+   {
+    "type": "code",
+    "code": "hedef = 10000\nbirikim = 0\nhafta = 0\nwhile birikim < hedef:\n    hafta += 1\n    birikim += 750\nprint(f\"{hafta} haftada {birikim:,} TL biriktirdin.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.3 `while True` ve `break`**\n\n* **`break`** döngüyü **anında** bitirir; program döngüden sonraki satırdan devam eder.\n* `while True:` hiç bitmeyen bir döngü kurar; döngünün çıkış kapısı **`break`** olur. Menüler ve oyunlar genellikle böyle yazılır.\n\n### 🏧 **Günlük Hayattan: ATM — 3 Şifre Hakkı**"
+   },
+   {
+    "type": "code",
+    "code": "SIFRE = \"2468\"\nhak = 3\nwhile True:\n    girilen = input(\"Şifre: \")\n    if girilen == SIFRE:\n        print(\"Giriş başarılı.\")\n        break\n    hak -= 1\n    if hak == 0:\n        print(\"Kartınız bloke edildi!\")\n        break\n    print(f\"Hatalı şifre. Kalan hak: {hak}\")"
+   },
+   {
+    "type": "code",
+    "code": "for sayi in range(1, 21):\n    if sayi % 7 == 0:\n        print(f\"7'ye bölünen ilk sayı: {sayi}\")\n        break\n    print(sayi, end=\" \")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.4 `continue` ve `pass`**\n\n| Komut | Görevi |\n|---|---|\n| `break` | Döngüyü **tamamen** bitirir |\n| `continue` | O turun geri kalanını **atlar**, sonraki tura geçer |\n| `pass` | **Hiçbir şey yapmaz**; boş bırakılamayan bloklarda yer tutucudur |"
+   },
+   {
+    "type": "code",
+    "code": "for sayi in range(1, 11):\n    if sayi % 3 == 0:\n        continue\n    print(sayi, end=\" \")"
+   },
+   {
+    "type": "code",
+    "code": "for sayi in range(1, 6):\n    if sayi == 3:\n        pass  # Buraya sonra kod yazılacak\n    print(sayi, end=\" \")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 `break` ve `continue` çoğunlukla bir `if`'in içinde kullanılır: \"Şu durumda dur\" ya da \"şu durumda bu turu atla\"."
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.5 Sayı Tahmin Oyunu 🎲**\n\nBilgisayar 1 ile 100 arasında bir sayı tutar, siz bulmaya çalışırsınız. Rastgele sayı için `random` modülünü kullanacağız (modülleri Modül 4'te ayrıntılı öğreneceğiz):\n\n* `random.randint(1, 100)` → 1 ile 100 arasında (ikisi dahil) rastgele bir tam sayı\n* `random.seed(2026)` → Videodakiyle **aynı sayının** çıkması içindir. Kendi oyununuzda bu satırı silin."
+   },
+   {
+    "type": "code",
+    "code": "import random\nrandom.seed(2026)  # Videodakiyle aynı sayı için; kendi oyununda bu satırı sil\ngizli = random.randint(1, 100)\ndeneme = 0\nwhile True:\n    tahmin = int(input(\"Tahminin (1-100): \"))\n    deneme += 1\n    if tahmin < gizli:\n        print(\"Daha büyük bir sayı söyle.\")\n    elif tahmin > gizli:\n        print(\"Daha küçük bir sayı söyle.\")\n    else:\n        print(f\"Tebrikler! {deneme}. denemede bildin.\")\n        break"
+   },
+   {
+    "type": "exercise",
+    "prompt": "## **3.6 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Doğru girdi:** Kullanıcıdan pozitif bir sayı isteyin. Pozitif sayı girene kadar uyarı verip tekrar sorun.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Döngünün koşulunu değiştiren satırı unutma; gerekirse while True ile kurup break ile çık."
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 2 — Asal sayı:** Girilen sayının asal olup olmadığını bulun. 2'den sayının kendisine kadar bölenleri deneyin; bir bölen bulursanız `break` ile durun.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Döngünün koşulunu değiştiren satırı unutma; gerekirse while True ile kurup break ile çık."
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 3 — Israrcı program 😄:** Kullanıcı `evet` yazana kadar \"Python öğrenmek ister misin?\" diye sormaya devam eden bir program yazın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Döngünün koşulunu değiştiren satırı unutma; gerekirse while True ile kurup break ile çık."
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.7 Bölüm Soruları**\n\n1. `for` ile `while` arasındaki temel fark nedir? Hangisini ne zaman seçersiniz?\n2. Sonsuz döngü nedir? Neden oluşur, nasıl durdurulur?\n3. `break` ile `continue` arasındaki fark nedir?\n4. `pass` hiçbir şey yapmıyorsa neden vardır?\n5. Sayı tahmin oyununda ikili arama stratejisi 1–1000 arasında en fazla kaç denemede sonuca ulaşır?"
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "while döngüsü ne zaman durur?",
+      "options": [
+       "Koşul False olduğunda",
+       "10 turdan sonra",
+       "Koşul True olduğunda",
+       "Hiç durmaz"
+      ],
+      "answer": 0,
+      "explanation": "while, koşul True olduğu sürece döner; koşul False olunca döngüden çıkılır."
+     },
+     {
+      "question": "break ile continue arasındaki fark nedir?",
+      "options": [
+       "break döngüyü bitirir, continue o turu atlar",
+       "İkisi de döngüyü bitirir",
+       "break turu atlar, continue döngüyü bitirir",
+       "Fark yoktur"
+      ],
+      "answer": 0,
+      "explanation": "break döngüden tamamen çıkar; continue yalnızca o turun kalanını atlayıp sıradaki tura geçer."
+     },
+     {
+      "question": "pass ne işe yarar?",
+      "options": [
+       "Hiçbir şey yapmaz, yer tutar",
+       "Döngüyü bitirir",
+       "Programı kapatır",
+       "Bir sonraki tura geçer"
+      ],
+      "answer": 0,
+      "explanation": "Python boş blok kabul etmez; pass sonradan doldurulacak bir bloğun yerini tutar."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "m2-b4-ic-ice-donguler",
+  "bolum": 4,
+  "title": "Bölüm 4 · İç İçe Döngüler",
+  "goal": "Döngü içinde döngü kuracaksın: çarpım tablosu, koltuk planı, yıldızlarla desen ve piramit.",
+  "youtubeVideoId": "etTZV25MMjk",
+  "videoYayin": "2026-12-25T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_02_Karar_ve_Dongu_Yapilari.ipynb",
+    "title": "Modül 2 defteri",
+    "note": "Modül 2 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.1 İç İçe Döngü Nedir?**\n\nBir döngünün içine başka bir döngü yazılabilir. **Dış döngünün her turunda iç döngü baştan sona çalışır.**\n\n* İç bloktaki satırın toplam çalışma sayısı = **dış tur sayısı × iç tur sayısı**\n* İç döngü, dış döngüden **bir kademe daha içeride** girintilenir.\n\n> 🕐 **Benzetme:** Saatte akrep dış döngü, yelkovan iç döngüdür. Yelkovan bir tam tur atmadan akrep bir sonraki saate geçmez."
+   },
+   {
+    "type": "code",
+    "code": "for saat in range(1, 3):\n    for dakika in range(0, 60, 20):\n        print(f\"{saat:02d}:{dakika:02d}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.2 Çarpım Tablosu**\n\nDış döngü **satırları**, iç döngü **sütunları** üretir. İç döngüdeki `print(..., end=\"\")` aynı satırda kalmamızı, dış döngüdeki boş `print()` ise bir alt satıra geçmemizi sağlar."
+   },
+   {
+    "type": "code",
+    "code": "for i in range(1, 6):\n    for j in range(1, 6):\n        print(f\"{i * j:4}\", end=\"\")\n    print()"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.3 Desenler**\n\nSatır numarasını iç döngünün tur sayısı olarak kullanarak desen çizebiliriz. Değeri kullanılmayan döngü değişkenine Python'da geleneksel olarak `_` adı verilir."
+   },
+   {
+    "type": "code",
+    "code": "n = int(input(\"Kaç satır? \"))\nfor satir in range(1, n + 1):\n    for _ in range(satir):\n        print(\"*\", end=\" \")\n    print()"
+   },
+   {
+    "type": "code",
+    "code": "for satir in range(5, 0, -1):\n    for _ in range(satir):\n        print(\"*\", end=\" \")\n    print()"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.4 İç İçe Döngülerde `break`**\n\n`break` yalnızca **içinde bulunduğu** döngüyü bitirir; dıştaki döngü çalışmaya devam eder.\n\nAşağıdaki program 2–50 arasındaki **asal sayıları** bulur. Dış döngü sayıları, iç döngü bölenleri dolaşır:"
+   },
+   {
+    "type": "code",
+    "code": "for sayi in range(2, 51):\n    asal = True\n    for bolen in range(2, sayi):\n        if sayi % bolen == 0:\n            asal = False\n            break\n    if asal:\n        print(sayi, end=\" \")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### 🎬 **Günlük Hayattan: Sinema Salonu Koltuk Planı**\n\nA–E sıraları ve her sırada 6 koltuk var. Dolu koltukları `XX` ile gösterelim:"
+   },
+   {
+    "type": "code",
+    "code": "dolu = \"B3 C4 C5 D1\"\nfor sira in \"ABCDE\":\n    for no in range(1, 7):\n        koltuk = f\"{sira}{no}\"\n        if koltuk in dolu:\n            print(\" XX\", end=\"\")\n        else:\n            print(f\" {koltuk}\", end=\"\")\n    print()"
+   },
+   {
+    "type": "exercise",
+    "prompt": "## **4.5 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Çerçeve:** Genişlik ve yüksekliği alıp **içi boş** bir dikdörtgen çizin. Kenarlarda `*`, içeride boşluk olsun.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Dış döngü satırları, iç döngü bir satırdaki öğeleri yönetir; satır sonunda boş print() ile alt satıra geç."
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 2 — Zar:** İki zar atıldığında toplamı 7 olan **bütün** kombinasyonları yazdırın ve kaç tane olduğunu sayın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Dış döngü satırları, iç döngü bir satırdaki öğeleri yönetir; satır sonunda boş print() ile alt satıra geç."
+   },
+   {
+    "type": "exercise",
+    "prompt": "**Pekiştirme 3 — Piramit:** Kat sayısını alıp ortalanmış bir piramit çizin. İpucu: her satırda önce boşluk, sonra yıldız yazdıran **iki ayrı** iç döngü kullanın.",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Dış döngü satırları, iç döngü bir satırdaki öğeleri yönetir; satır sonunda boş print() ile alt satıra geç."
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.6 Bölüm Soruları**\n\n1. Dış döngü 4, iç döngü 6 tur dönerse iç bloktaki satır kaç kez çalışır?\n2. Çarpım tablosunda içteki `print`'e neden `end=\"\"` yazdık? Dıştaki boş `print()` ne işe yarar?\n3. İç döngüdeki `break` hangi döngüyü bitirir?\n4. Asal sayı programında `asal = True` satırı neden dış döngünün içindedir?\n5. Döngü değişkenine `_` adı vermek ne anlatır?"
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "Dış döngü 4, iç döngü 6 tur dönerse iç bloktaki satır kaç kez çalışır?",
+      "options": [
+       "10",
+       "24",
+       "6",
+       "4"
+      ],
+      "answer": 1,
+      "explanation": "Dış döngünün her turunda iç döngü baştan çalışır: 4 × 6 = 24."
+     },
+     {
+      "question": "İç döngüdeki break hangi döngüyü bitirir?",
+      "options": [
+       "Yalnızca iç döngüyü",
+       "İki döngüyü de",
+       "Yalnızca dış döngüyü",
+       "Programı"
+      ],
+      "answer": 0,
+      "explanation": "break, içinde bulunduğu en yakın döngüyü bitirir; dış döngü sonraki turuyla devam eder."
+     },
+     {
+      "question": "print(\"*\", end=\"\") ne yapar?",
+      "options": [
+       "Yıldızı yazar, alt satıra geçmez",
+       "Yıldızı yazmaz",
+       "İki satır boşluk bırakır",
+       "Hata verir"
+      ],
+      "answer": 0,
+      "explanation": "end=\"\" satır sonu karakterini kaldırır; sonraki print aynı satırdan devam eder."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "m2-b5-modul-2-uygulamalari",
+  "bolum": 5,
+  "title": "Bölüm 5 · Modül 2 Uygulamaları ve Ödev 2",
+  "goal": "Kararları ve döngüleri birleştireceksin: ATM simülasyonu, haftalık adım analizi ve Ödev 2: Mini Market Kasası.",
+  "youtubeVideoId": "0OF8McWap8Q",
+  "videoYayin": "2026-12-25T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_02_Karar_ve_Dongu_Yapilari.ipynb",
+    "title": "Modül 2 defteri",
+    "note": "Modül 2 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **5.1 Uygulama 1 — ATM Simülasyonu**\n\nModül 1'de algoritmasını çizdiğimiz ATM'yi tamamlıyoruz:\n\n* Şifre için **3 hak**; haklar biterse kart bloke edilir.\n* Giriş başarılıysa menü: **1) Bakiye 2) Para çek 3) Para yatır 4) Çıkış**\n* Para çekerken bakiye yetmiyorsa uyarı verilir; tutar **50 TL'nin katı** olmalıdır.\n* Kullanıcı **4**'ü seçene kadar menü tekrar gösterilir."
+   },
+   {
+    "type": "code",
+    "code": "SIFRE = \"2468\"\nbakiye = 5000\nhak = 3\nwhile hak > 0:\n    if input(\"Şifre: \") == SIFRE:\n        break\n    hak -= 1\n    print(f\"Hatalı şifre. Kalan hak: {hak}\")\nif hak == 0:\n    print(\"Kartınız bloke edildi!\")\nelse:\n    while True:\n        print(\"\\n1) Bakiye  2) Para çek  3) Para yatır  4) Çıkış\")\n        secim = input(\"Seçiminiz: \")\n        if secim == \"1\":\n            print(f\"Bakiyeniz: {bakiye:,} TL\")\n        elif secim == \"2\":\n            tutar = int(input(\"Tutar: \"))\n            if tutar > bakiye:\n                print(\"Yetersiz bakiye.\")\n            elif tutar % 50 != 0:\n                print(\"Lütfen 50 TL'nin katlarını girin.\")\n            else:\n                bakiye -= tutar\n                print(f\"{tutar:,} TL verildi. Kalan: {bakiye:,} TL\")\n        elif secim == \"3\":\n            tutar = int(input(\"Tutar: \"))\n            bakiye += tutar\n            print(f\"Yeni bakiye: {bakiye:,} TL\")\n        elif secim == \"4\":\n            print(\"Kartınızı almayı unutmayın. İyi günler!\")\n            break\n        else:\n            print(\"Geçersiz seçim.\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 Bu programda iki döngü var: Şifre döngüsü **`while hak > 0`** ile, menü döngüsü **`while True` + `break`** ile kuruldu. Hangisini seçeceğiniz, döngünün nasıl biteceğine bağlıdır."
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **5.2 Uygulama 2 — Haftalık Adım Analizi**\n\nKullanıcıdan 7 günün adım sayısını alın ve şunları yazdırın:\n\n* Toplam ve günlük ortalama adım\n* **En çok adım atılan gün** ve adım sayısı\n* Günlük **10.000 adım** hedefine ulaşılan gün sayısı"
+   },
+   {
+    "type": "code",
+    "code": "HEDEF = 10000\ntoplam = 0\nen_yuksek = 0\nen_iyi_gun = 0\nhedef_gun = 0\nfor gun in range(1, 8):\n    adim = int(input(f\"{gun}. gün adım sayısı: \"))\n    toplam += adim\n    if adim > en_yuksek:\n        en_yuksek = adim\n        en_iyi_gun = gun\n    if adim >= HEDEF:\n        hedef_gun += 1\nprint(f\"Toplam: {toplam:,} adım | Ortalama: {toplam / 7:,.0f}\")\nprint(f\"En iyi gün: {en_iyi_gun}. gün ({en_yuksek:,} adım)\")\nprint(f\"Hedefe ulaşılan gün sayısı: {hedef_gun}/7\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **5.3 📝 ÖDEV 2 — Mini Market Kasası**\n\n**Teslim:** Modül 3'ün ilk dersine kadar.\n\n### **Senaryo**\n\nKüçük bir market için kasa programı yazın. Kasiyer ürün kodlarını girer, program toplamı, indirimi ve para üstünü hesaplar.\n\n### **İstenenler**\n\n| Kod | Ürün | Fiyat |\n|---|---|---|\n| 1 | Ekmek | 15 TL |\n| 2 | Süt | 38 TL |\n| 3 | Yumurta (10'lu) | 95 TL |\n| 4 | Peynir | 180 TL |\n| 5 | Çay | 145 TL |\n\n1. Ürünleri ve fiyatlarını yukarıdaki tabloya göre `if – elif` ile tanımlayın.\n2. Kasiyer **ürün kodunu** ve **adedini** girsin; her üründen sonra ara toplam gösterilsin. **`0`** girildiğinde satış bitsin.\n3. Geçersiz bir kod girilirse uyarı verip (`continue`) yeniden sorun.\n4. İndirim: Toplam **1.000 TL ve üzeri %10**, **500 TL ve üzeri %5** indirim.\n5. Müşterinin verdiği para ödenecek tutardan **az olduğu sürece** tekrar sorun (`while`), sonra **para üstünü** yazdırın.\n6. Sonunda kaç kalem ürün satıldığını ve ödenecek tutarı içeren düzgün bir **fiş** yazdırın (f-string, hizalama, binlik ayıracı, 2 ondalık).\n\n### **Kurallar**\n\n* Liste veya sözlük kullanmayın (Modül 3'te öğreneceğiz).\n* Sabit değerler (indirim sınırları ve oranları) **BÜYÜK_HARF** ile tanımlansın.\n* En az 3 açıklayıcı yorum satırı olsun.\n\n### **Değerlendirme Ölçütleri (100 puan)**\n\n| Ölçüt | Puan |\n|---|---|\n| Ürün/fiyat seçimi (`if – elif`) | 20 |\n| Satış döngüsü ve `0` ile bitirme | 20 |\n| Geçersiz kod kontrolü (`continue`) | 10 |\n| İndirim hesabı | 15 |\n| Ödeme döngüsü ve para üstü | 15 |\n| Fiş biçimi | 10 |\n| Okunabilir kod (isimler, sabitler, yorumlar) | 10 |"
+   },
+   {
+    "type": "exercise",
+    "prompt": "### ✍️ **Ödev 2 Çözümünüz**",
+    "starter": "# Kodunu buraya yaz\n",
+    "hint": "Önce akışı adım adım yaz: hangi döngü, hangi koşulda bitecek, hangi değişkenler güncellenecek?"
+   },
+   {
+    "type": "markdown",
+    "markdown": "---\n## ✅ **MODÜL 2 ÖZETİ**\n\n| Konu | Hatırlatma |\n|---|---|\n| Girinti | Blok `:` ile başlar, içi 4 boşluk girintili |\n| `if / elif / else` | Yukarıdan aşağıya; **ilk True** olan blok çalışır |\n| `for` | Bir dizinin elemanlarını sırayla dolaşır |\n| `range()` | `range(baş, bitiş, adım)`; **bitiş dahil değil** |\n| Kalıplar | Toplam `0`'dan, çarpım `1`'den başlar; sayaç `+= 1`; en büyük için karşılaştır-güncelle |\n| `while` | Koşul True olduğu sürece döner; koşulu değiştirmeyi unutma |\n| `break / continue / pass` | Döngüyü bitir / turu atla / yer tut |\n| İç içe döngü | Dış döngünün her turunda iç döngü baştan sona çalışır |\n\n**Sıradaki modül:** Verileri **listeler, demetler, kümeler ve sözlüklerle** saklayacak, metinleri işleyeceğiz. Sinema salonundaki dolu koltukları artık bir listede tutacağız! 🚀"
+   },
+   {
+    "type": "quiz",
+    "questions": [
+     {
+      "question": "Menü döngüsü kullanıcı 4'ü seçene kadar tekrar etsin. En uygun yapı hangisi?",
+      "options": [
+       "while True + break",
+       "for i in range(4)",
+       "Tek bir if",
+       "pass"
+      ],
+      "answer": 0,
+      "explanation": "Kaç tur döneceği belli değilse while True kurulur, çıkış seçeneğinde break ile bitirilir."
+     },
+     {
+      "question": "Bir listedeki en büyük değeri bulurken ne yaparız?",
+      "options": [
+       "Her elemanı o ana kadarki en büyükle karşılaştırıp güncelleriz",
+       "Elemanları toplarız",
+       "İlk elemanı alırız",
+       "Eleman sayısını sayarız"
+      ],
+      "answer": 0,
+      "explanation": "Karşılaştır-güncelle kalıbı: daha büyük bir değer gelince en_yuksek değişkeni güncellenir."
+     },
+     {
+      "question": "ATM'de 3 şifre hakkını sayan döngü hangisidir?",
+      "options": [
+       "while hak > 0",
+       "while True",
+       "for harf in SIFRE",
+       "if hak == 3"
+      ],
+      "answer": 0,
+      "explanation": "Haklar bitince döngü kendiliğinden durur: koşul hak > 0 False olduğunda çıkılır."
+     }
+    ]
+   }
+  ]
+ }
+]

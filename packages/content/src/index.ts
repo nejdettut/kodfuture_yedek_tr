@@ -31,8 +31,8 @@ export const SITE = {
 } as const;
 
 const modul1Lessons = modul1 as Lesson[];
-/** Modül 2'nin herkese açık dersi: yalnızca Giriş (Nejdet 11.12.2026). Bölüm 1–5 kilitli; içerikleri ahlasegitim
- * PR #22'deki modul-2-kayitli.json'da, videoları YouTube'da liste dışı — kayıt sistemiyle Nejdet açar. */
+/** Modül 2'nin herkese açık dersi: yalnızca Giriş (Nejdet 11.12.2026). Bölüm 1–5 kilitli; içerikleri modul-2-kayitli.json'da
+ * (sitede içe aktarılmaz), videoları YouTube'da liste dışı — kayıt sistemiyle Nejdet açar. */
 const modul2AcikLessons = modul2Acik as Lesson[];
 
 const ucretliModuller: CourseModule[] = (moduller as Omit<CourseModule, "free">[]).map((m) => ({ ...m, free: false }));
