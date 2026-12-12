@@ -4,6 +4,10 @@ import { SITE } from "@kodfuture/content";
 import { Footer, Header } from "@/components/Chrome";
 import { JsonLd } from "@/components/JsonLd";
 import "./fonts";
+import poppins800 from "@fontsource/poppins/files/poppins-latin-800-normal.woff2";
+import poppins800Ext from "@fontsource/poppins/files/poppins-latin-ext-800-normal.woff2";
+
+const fontUrl = (f: string | { src: string }) => (typeof f === "string" ? f : f.src);
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +23,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr">
+      <head>
+        {/* Başlık fontu (800) CSS çözülmeden indirilmeye başlasın */}
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={fontUrl(poppins800)} />
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={fontUrl(poppins800Ext)} />
+      </head>
       <body>
         <JsonLd
           data={{

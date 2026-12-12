@@ -52,8 +52,8 @@ export default function Instructor() {
       <section className="kf-desen rounded-b-[40px] text-beyaz">
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 py-14 lg:grid-cols-[.8fr_1.2fr] lg:py-20">
         <div className="relative mx-auto w-full max-w-sm">
-          <img src="/nejdet-tut.jpg" alt={i.name} width={640} height={640} className="aspect-square w-full rounded-[32px] border-2 border-lacivert object-cover shadow-[10px_10px_0_var(--color-sari)]" />
-          <img src="/maskot/robot-09.webp" alt="" className="absolute -bottom-6 -right-6 h-32 w-auto" />
+          <img src="/nejdet-tut.webp" alt={i.name} width={640} height={640} fetchPriority="high" decoding="async" className="aspect-square w-full rounded-[32px] border-2 border-lacivert object-cover shadow-[10px_10px_0_var(--color-sari)]" />
+          <img src="/maskot/robot-09.webp" alt="" loading="lazy" decoding="async" className="absolute -bottom-6 -right-6 h-32 w-auto" />
         </div>
         <div>
           <p className="inline-block rounded-full bg-lacivert px-3.5 py-1.5 text-sm font-semibold text-sari">Eğitmen</p>
@@ -136,7 +136,7 @@ export default function Instructor() {
               www.nejdettut.com
             </a>
           </div>
-          <img src="/maskot/robot-01.webp" alt="" className="pointer-events-none absolute -bottom-4 right-8 hidden h-64 w-auto md:block" />
+          <img src="/maskot/robot-01.webp" alt="" loading="lazy" decoding="async" className="pointer-events-none absolute -bottom-4 right-8 hidden h-64 w-auto md:block" />
         </div>
       </section>
 
