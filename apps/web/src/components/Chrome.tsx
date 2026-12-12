@@ -4,6 +4,7 @@ import { ALANLAR } from "@/lib/alanlar";
 
 const nav = [
   { href: "/ucretsiz-dersler", label: "Ücretsiz dersler" },
+  { href: "/ipuclari", label: "İpuçları" },
   { href: "/egitmen", label: "Eğitmen" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/sss", label: "SSS" },
