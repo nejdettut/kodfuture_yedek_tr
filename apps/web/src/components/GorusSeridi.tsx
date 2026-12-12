@@ -26,7 +26,7 @@ function Kart({ g, i }: { g: SeritGorus; i: number }) {
         </span>
         <span className="min-w-0 text-sm">
           <span className="block font-bold">{g.ad}</span>
-          <span className="block text-soluk">{g.kategori && g.kategori !== "Genel" ? g.kategori : "Önceki eğitimler"}</span>
+          <span className="block text-lacivert/75">{g.kategori && g.kategori !== "Genel" ? g.kategori : "Önceki eğitimler"}</span>
         </span>
       </figcaption>
     </figure>

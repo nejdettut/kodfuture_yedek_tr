@@ -37,7 +37,7 @@ export function Blocks({ blocks, notebookHref }: { blocks: LessonBlock[]; notebo
                 <PythonRunner code={b.starter} editable />
                 {b.hint ? (
                   <details className="mt-2">
-                    <summary className="cursor-pointer text-sm font-bold text-mavi">İpucu / çözüm</summary>
+                    <summary className="cursor-pointer text-sm font-bold text-mavi-derin">İpucu / çözüm</summary>
                     <pre className="mt-2 overflow-x-auto rounded-2xl bg-beyaz p-4 font-mono text-sm leading-6">{b.hint}</pre>
                   </details>
                 ) : null}
@@ -48,7 +48,7 @@ export function Blocks({ blocks, notebookHref }: { blocks: LessonBlock[]; notebo
               <a key={i} href={notebookHref(b.file)} download className="kf-kart my-6 flex items-center justify-between gap-4 bg-sari p-5">
                 <span>
                   <span className="block font-bold">📓 {b.title}</span>
-                  {b.note ? <span className="mt-1 block text-sm text-soluk">{b.note}</span> : null}
+                  {b.note ? <span className="mt-1 block text-sm text-lacivert/75">{b.note}</span> : null}
                 </span>
                 <span className="kf-btn kf-btn-lacivert kf-btn-kucuk shrink-0">İndir</span>
               </a>

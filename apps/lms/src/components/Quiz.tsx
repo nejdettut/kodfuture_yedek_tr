@@ -9,7 +9,7 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
   const bitti = Object.keys(secim).length === questions.length;
   return (
     <section data-kf-quiz={JSON.stringify(questions.map((q) => [q.answer, q.explanation]))} className="kf-kart my-8 bg-beyaz p-6" aria-label="Kendini test et">
-      <h3 className="text-lg font-bold">✅ Kendini test et</h3>
+      <h2 className="text-lg font-bold">✅ Kendini test et</h2>
       <ol className="mt-4 space-y-6">
         {questions.map((q, i) => (
           <li key={q.question}>

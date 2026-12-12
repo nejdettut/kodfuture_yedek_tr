@@ -15,7 +15,7 @@ const adimlar = [
 
 // Yakında alanların kart renkleri: her alan kendi rengiyle ayrışır.
 const yakindaTon: Record<string, { kart: string; metin: string; rozet: string }> = {
-  "yapay-zeka": { kart: "bg-mavi text-beyaz", metin: "text-beyaz/85", rozet: "bg-beyaz text-mavi" },
+  "yapay-zeka": { kart: "bg-mavi text-beyaz", metin: "text-beyaz", rozet: "bg-beyaz text-mavi" },
   "egitmen-egitimleri": { kart: "bg-lacivert text-beyaz", metin: "text-beyaz/75", rozet: "bg-sari text-lacivert" },
   "robotik-stem": { kart: "bg-beyaz text-lacivert", metin: "text-soluk", rozet: "bg-lacivert text-beyaz" },
 };
@@ -152,7 +152,7 @@ export default function Home() {
                 <li key={a.ad} className={`rounded-[28px] p-7 ${a.ton}`}>
                   <span className="text-6xl font-extrabold tracking-[-.05em] opacity-90">{i + 1}</span>
                   <h3 className="mt-3 text-2xl font-extrabold">{a.ad}</h3>
-                  <p className="mt-2 leading-7 opacity-85">{a.metin}</p>
+                  <p className="mt-2 leading-7">{a.metin}</p>
                 </li>
               ))}
             </ol>
@@ -208,7 +208,7 @@ export default function Home() {
             <p className="mt-5 max-w-2xl text-lg leading-8">{SITE.instructor.bio[0]}</p>
             <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
               {["Python ve yazılım", "Yapay zekâ", "Robotik kodlama", "Uygulamalı öğrenme"].map((e) => (
-                <li key={e} className="rounded-full bg-mavi-zemin px-3.5 py-1.5 text-mavi">
+                <li key={e} className="rounded-full bg-mavi-zemin px-3.5 py-1.5 text-mavi-derin">
                   {e}
                 </li>
               ))}
