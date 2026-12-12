@@ -1,18 +1,22 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@kodfuture/content";
 import "./fonts";
 import "./globals.css";
+import { SwKayit } from "./sw-kayit";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.lmsUrl),
   title: { default: "Kodfuture Atölye", template: "%s | Kodfuture Atölye" },
   description: "Kodfuture ders alanı: ücretsiz Python dersleri, Colab defterleri ve alıştırmalar.",
   openGraph: { siteName: "Kodfuture Atölye", locale: "tr_TR", type: "website", images: ["/og.png"] },
+  appleWebApp: { capable: true, title: "Atölye", statusBarStyle: "default" },
   // Test kopyası (atolye.kodfuture.com.tr) arama motorlarına kapalı: Vercel'de KF_NOINDEX=1.
   ...(process.env.KF_NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
 };
+
+export const viewport: Viewport = { themeColor: "#1663F5" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -46,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {SITE.slogan} {SITE.handle}
         </footer>
         <Analytics />
+        <SwKayit />
       </body>
     </html>
   );
