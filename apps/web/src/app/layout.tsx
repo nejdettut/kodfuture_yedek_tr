@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@kodfuture/content";
 import { Footer, Header } from "@/components/Chrome";
 import { JsonLd } from "@/components/JsonLd";
+import { TestBandi } from "@/components/TestBandi";
 import "./fonts";
 import poppins800 from "@fontsource/poppins/files/poppins-latin-800-normal.woff2";
 import poppins800Ext from "@fontsource/poppins/files/poppins-latin-ext-800-normal.woff2";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#icerik" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-beyaz focus:px-4 focus:py-2">
           İçeriğe geç
         </a>
+        <TestBandi />
         <Header />
         <main id="icerik" className="min-h-[60vh] overflow-hidden">
           {children}

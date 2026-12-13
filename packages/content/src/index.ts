@@ -13,8 +13,8 @@ export const SITE = {
   slogan: "Gelecek bugünden başlar.",
   description: "Python, yapay zekâ ve bilişim eğitimleri. Gelecek bugünden başlar.",
   /** Nejdet, 30.11.2026: bağlantılar şimdiden kodfuture.com adresine verilir; alan adı bağlanınca aktif olur. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://kodfuture.com",
-  lmsUrl: process.env.NEXT_PUBLIC_LMS_URL?.trim() || "https://atolye.kodfuture.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || (process.env.KF_TEST === "1" ? "https://kodfuture.com.tr" : "https://kodfuture.com"),
+  lmsUrl: process.env.NEXT_PUBLIC_LMS_URL?.trim() || (process.env.KF_TEST === "1" ? "https://atolye.kodfuture.com.tr" : "https://atolye.kodfuture.com"),
   handle: "@kodfuturetr",
   social: [
     { name: "YouTube", href: "https://www.youtube.com/@kodfuturetr", label: "Ücretsiz ders videoları" },

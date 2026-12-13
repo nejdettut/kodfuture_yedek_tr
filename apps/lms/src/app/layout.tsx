@@ -5,6 +5,7 @@ import { SITE } from "@kodfuture/content";
 import "./fonts";
 import "./globals.css";
 import { SwKayit } from "./sw-kayit";
+import { TestBandi } from "@/components/TestBandi";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.lmsUrl),
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr">
       <body>
+        <TestBandi />
         <header className="sticky top-0 z-30 bg-mavi text-beyaz">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
             {/* Resmî logo: marka/logo/kodfuture-yatay-mavi-zemin.svg kopyası. */}

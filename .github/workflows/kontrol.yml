@@ -2,7 +2,7 @@ name: Kontrol
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, gelistirme]
 concurrency:
   group: kontrol-${{ github.ref }}
   cancel-in-progress: true

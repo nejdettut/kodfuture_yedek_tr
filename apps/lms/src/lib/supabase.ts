@@ -7,6 +7,11 @@ export type EklemeSonucu = "tamam" | "zaten-var" | "hata";
 
 /** Bir tabloya tek satır ekler. Aynı e-posta ikinci kez gelirse "zaten-var" döner. */
 export async function ekle(tablo: "bekleme_listesi" | "ders_geri_bildirim", satir: Record<string, unknown>): Promise<EklemeSonucu> {
+  // Test sitesinde gerçek veritabanına yazılmaz ve bildirim e-postası gitmez; form başarılı görünür.
+  if (process.env.KF_TEST === "1") {
+    console.info(`[Kodfuture test] ${tablo} kaydı yapılmadı (test sitesi).`, satir);
+    return "tamam";
+  }
   try {
     const r = await fetch(`${URL_}/rest/v1/${tablo}`, {
       method: "POST",
