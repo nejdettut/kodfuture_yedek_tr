@@ -8,7 +8,11 @@
 | `main` | kodfuture.com, atolye.kodfuture.com | kodfuture-web, kodfuture-atolye |
 | `gelistirme` | kodfuture.com.tr, atolye.kodfuture.com.tr | kodfuture-yedek-tr, kodfuture-atolye-tr |
 
-## Nejdet'in Vercel'de yapacağı (bir kez)
+## Vercel bağlantısı
+
+**Yapıldı (13.12.2026 09:10, Nejdet'in talimatıyla Claude):** kodfuture-yedek-tr ve kodfuture-atolye-tr Production Branch = `gelistirme`.
+
+### Adımlar (kayıt için)
 
 İki test projesinde (kodfuture-yedek-tr ve kodfuture-atolye-tr):
 
