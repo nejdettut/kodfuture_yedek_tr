@@ -28,8 +28,9 @@ jobs:
             --no-progress --max-retries 3 --retry-wait-time 5 --timeout 30
             --accept "200..=299,403,429"
             --exclude "youtube\.com|youtu\.be|youtube-nocookie\.com|instagram\.com|whatsapp\.com|wa\.me|linkedin\.com"
-            --output lychee-rapor.md --format markdown
+            --format markdown
             --files-from sayfalar.txt
+          output: lychee-rapor.md
           fail: false
           jobSummary: true
       - name: Kırık bağlantı varsa sorun aç ya da güncelle
@@ -38,4 +39,3 @@ jobs:
         with:
           title: Kırık bağlantı raporu
           content-filepath: lychee-rapor.md
-          labels: bağlantı-kontrolü
