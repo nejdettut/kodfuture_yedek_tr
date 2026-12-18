@@ -2,12 +2,16 @@ import Link from "next/link";
 import { SITE } from "@kodfuture/content";
 import { ALANLAR } from "@/lib/alanlar";
 
+// Üst menü sade tutulur (4 bağlantı + Eğitimler); SSS, İletişim ve Gizlilik alt bilgide ve mobil menüde.
 const nav = [
   { href: "/ucretsiz-dersler", label: "Ücretsiz dersler" },
   { href: "/ipuclari", label: "İpuçları" },
   { href: "/egitmen", label: "Eğitmen" },
   { href: "/hakkimizda", label: "Hakkımızda" },
+];
+const navEk = [
   { href: "/sss", label: "SSS" },
+  { href: "/iletisim", label: "İletişim" },
 ];
 
 function Durum({ acik }: { acik: boolean }) {
@@ -90,7 +94,7 @@ export function Header() {
                 </Link>
               ))}
               <div className="my-2 border-t-2 border-zemin" />
-              {[...nav, { href: "/iletisim", label: "İletişim" }].map((l) => (
+              {[...nav, ...navEk].map((l) => (
                 <Link key={l.href} href={l.href} className="block rounded-xl px-3 py-2.5 font-semibold hover:bg-zemin">
                   {l.label}
                 </Link>
@@ -130,7 +134,7 @@ export function Footer() {
         <div>
           <p className="text-sm font-semibold text-beyaz/50">Kodfuture</p>
           <ul className="mt-4 space-y-2.5 text-[15px]">
-            {[...nav, { href: "/iletisim", label: "İletişim" }, { href: "/gizlilik", label: "Gizlilik" }].map((l) => (
+            {[...nav, ...navEk, { href: "/gizlilik", label: "Gizlilik" }].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-beyaz/85 hover:text-sari">
                   {l.label}

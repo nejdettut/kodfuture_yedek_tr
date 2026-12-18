@@ -7,10 +7,13 @@ export function TestBandi() {
   const dal = process.env.KF_DAL;
   const surum = process.env.KF_SURUM;
   return (
-    <div role="note" className="bg-sari px-4 py-1.5 text-center text-xs font-bold text-lacivert sm:text-sm">
+    <div role="note" className="truncate bg-sari px-4 py-1.5 text-center text-[11px] font-bold text-lacivert sm:text-sm">
       TEST SİTESİ · Formlar kayıt yapmaz
-      {dal ? ` · dal: ${dal}` : ""}
-      {surum ? ` @ ${surum}` : ""} ·{" "}
+      <span className="hidden sm:inline">
+        {dal ? ` · dal: ${dal}` : ""}
+        {surum ? ` @ ${surum}` : ""}
+      </span>{" "}
+      ·{" "}
       <a href="https://kodfuture.com" className="underline">
         Gerçek site: kodfuture.com
       </a>

@@ -3,6 +3,7 @@ import { SITE, freeLessons, lessonUrl, pythonCourse, videoCount } from "@kodfutu
 import { Ok } from "@/components/Chrome";
 import { CanliKod } from "@/components/CanliKod";
 import { Gorusler } from "@/components/Gorusler";
+import { BeklemeListesi } from "@/components/BeklemeListesi";
 import { ALANLAR } from "@/lib/alanlar";
 
 export const revalidate = 600;
@@ -20,6 +21,17 @@ const yakindaTon: Record<string, { kart: string; metin: string; rozet: string }>
   "robotik-stem": { kart: "bg-beyaz text-lacivert", metin: "text-soluk", rozet: "bg-lacivert text-beyaz" },
 };
 
+// Giriş bölümündeki "Nereden başlamak istersin?" yönlendirmeleri: ziyaretçi kendini seçer, doğru alana gider.
+const yollar = (ilkDers: string) => [
+  { metin: "Hiç kod yazmadım, sıfırdan başlamak istiyorum", href: ilkDers, dis: true },
+  { metin: "Yapay zekâyı öğrenmek istiyorum", href: "/egitimler/yapay-zeka" },
+  { metin: "Öğretmenim, derslerimde kullanmak istiyorum", href: "/egitimler/egitmen-egitimleri" },
+  { metin: "Çocuğum için robotik ve kodlama arıyorum", href: "/egitimler/robotik-stem" },
+];
+
+/** Ana sayfada gösterilen ücretsiz ders sayısı; kalanı "Tüm ücretsiz dersler"e bağlanır (mobilde sayfa kısalır). */
+const ANASAYFA_DERS = 4;
+
 export default function Home() {
   const [python, ...digerleri] = ALANLAR;
   const ilkDers = lessonUrl(freeLessons[0].slug);
@@ -27,7 +39,7 @@ export default function Home() {
   return (
     <>
       {/* Giriş: üst menünün mavisi devam eder */}
-      <section className="kf-desen relative overflow-hidden rounded-b-[48px] text-beyaz">
+      <section className="kf-desen-sakin relative overflow-hidden rounded-b-[48px] text-beyaz">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 md:grid-cols-[1.1fr_.9fr] lg:pb-28 lg:pt-16">
           <div>
             <p className="inline-block rounded-full bg-lacivert px-4 py-2 text-sm font-semibold text-beyaz sm:text-[15px]">
@@ -47,13 +59,29 @@ export default function Home() {
                 Eğitim alanları
               </a>
             </div>
-            <ul className="mt-9 flex flex-wrap gap-2.5 text-sm font-medium">
-              {["Kurulum yok, tarayıcın yeterli", "Türkçe ve uygulamalı", "Kendi hızında"].map((m) => (
-                <li key={m} className="rounded-full border-2 border-beyaz/30 px-3.5 py-1.5">
-                  {m}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 text-sm font-medium text-beyaz/80">Kurulum yok · Türkçe ve uygulamalı · Kendi hızında</p>
+
+            {/* Ziyaretçiyi kendi durumuna göre doğru alana yönlendirir */}
+            <div className="mt-10 max-w-xl">
+              <p className="text-sm font-bold uppercase tracking-wider text-sari">Nereden başlamak istersin?</p>
+              <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                {yollar(ilkDers).map((y) => (
+                  <li key={y.metin}>
+                    {y.dis ? (
+                      <a href={y.href} className="kf-yol h-full text-[15px]">
+                        {y.metin}
+                        <Ok className="h-4 w-4 shrink-0" />
+                      </a>
+                    ) : (
+                      <Link href={y.href} className="kf-yol h-full text-[15px]">
+                        {y.metin}
+                        <Ok className="h-4 w-4 shrink-0" />
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="relative mx-auto aspect-square w-full max-w-[300px] sm:max-w-[380px] md:max-w-[460px]">
@@ -134,9 +162,9 @@ export default function Home() {
                 <Link key={a.slug} href={a.href} className={`kf-kart group relative flex min-h-[230px] flex-col md:min-h-[300px] overflow-hidden p-7 ${t.kart}`}>
                   <span className={`self-start rounded-full px-3 py-1 text-xs font-bold ${t.rozet}`}>Yakında</span>
                   <h3 className="mt-5 text-2xl font-extrabold tracking-[-.03em]">{a.ad}</h3>
-                  <p className={`mt-2 max-w-[15rem] leading-6 ${t.metin}`}>{a.kisa}</p>
+                  <p className={`mt-2 max-w-[62%] leading-6 md:max-w-[15rem] ${t.metin}`}>{a.kisa}</p>
                   <span className="mt-auto pt-6 text-sm font-bold underline-offset-4 group-hover:underline">Açılınca haber al</span>
-                  <img src={a.maskot.src} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute -bottom-3 -right-3 h-36 w-auto transition group-hover:-translate-y-1" />
+                  <img src={a.maskot.src} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute -bottom-3 -right-3 h-32 w-auto transition group-hover:-translate-y-1 md:h-36" />
                 </Link>
               );
             })}
@@ -177,7 +205,7 @@ export default function Home() {
             </Link>
           </div>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2">
-            {freeLessons.map((l, i) => (
+            {freeLessons.slice(0, ANASAYFA_DERS).map((l, i) => (
               <li key={l.slug}>
                 <a href={lessonUrl(l.slug)} className="kf-kart group flex items-center gap-4 bg-beyaz p-4 pr-5">
                   <span
@@ -193,6 +221,12 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          {freeLessons.length > ANASAYFA_DERS ? (
+            <Link href="/ucretsiz-dersler" className="mt-4 flex items-center justify-center gap-2 rounded-[1.75rem] border-2 border-dashed border-lacivert/30 p-4 font-semibold text-lacivert/80 hover:border-mavi hover:text-mavi">
+              +{freeLessons.length - ANASAYFA_DERS} ders daha: Modül 1&apos;in tamamını gör
+              <Ok className="h-4 w-4" />
+            </Link>
+          ) : null}
         </div>
       </section>
 
@@ -232,9 +266,13 @@ export default function Home() {
             <p className="mt-4 text-lg leading-8">
               Python dersleri her Salı ve Cuma yayında. Yeni alanlar ve kayıt duyuruları önce WhatsApp kanalında, Instagram ve YouTube&apos;da paylaşılır.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              {SITE.social.map((s, i) => (
-                <a key={s.name} href={s.href} target="_blank" rel="noopener" className={`kf-btn ${i === 0 ? "kf-btn-lacivert" : "kf-btn-beyaz-lacivert"}`}>
+            <div className="mt-8">
+              <BeklemeListesi alan="genel" dugme="Haber ver" kaynak="anasayfa" />
+            </div>
+            <p className="mt-8 text-sm font-semibold">Ya da takip et:</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              {SITE.social.map((s) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noopener" className="kf-btn kf-btn-beyaz-lacivert kf-btn-kucuk">
                   {s.name}
                 </a>
               ))}
