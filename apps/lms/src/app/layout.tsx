@@ -32,7 +32,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="hidden rounded-full bg-lacivert px-2.5 py-1 text-xs font-bold text-sari sm:inline">Atölye</span>
             </Link>
             <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-4" aria-label="Ana menü">
-              <Link href="/kurslar/python-giris" className="rounded-xl px-3 py-2 hover:bg-beyaz/15">
+              <Link href="/kurslar" className="rounded-xl px-3 py-2 hover:bg-beyaz/15">
+                Kurslar
+              </Link>
+              <Link href="/kurslar/python-giris" className="hidden rounded-xl px-3 py-2 hover:bg-beyaz/15 md:inline">
                 Python
               </Link>
               <a href={SITE.siteUrl} className="hidden rounded-xl px-3 py-2 hover:bg-beyaz/15 sm:inline">

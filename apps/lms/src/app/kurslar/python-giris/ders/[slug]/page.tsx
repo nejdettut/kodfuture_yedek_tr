@@ -52,6 +52,17 @@ export default async function LessonPage({ params }: Props) {
       <article className="order-1 min-w-0 lg:order-2">
         {lesson ? (
           <>
+            <nav aria-label="Konum" className="mb-4 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-soluk">
+              <Link href="/kurslar" className="hover:text-mavi">
+                Kurslar
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/kurslar/python-giris" className="hover:text-mavi">
+                Python
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-lacivert">Modül {lessonModulNo(lesson.slug)}</span>
+            </nav>
             <p className="inline-block rounded-full bg-sari px-3 py-1 text-sm font-bold">Modül {lessonModulNo(lesson.slug)}, {lesson.bolum === 0 ? "Giriş" : `Bölüm ${lesson.bolum}`}</p>
             <h1 className="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">{lesson.title.replace(/^Bölüm \d+ · /, "")}</h1>
             <p className="mt-3 text-lg leading-8 text-soluk">{lesson.goal}</p>

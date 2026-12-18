@@ -7,6 +7,7 @@ import gorusVerisi from "../data/gorusler.json";
 import dersMetinleri from "../data/python-giris/ders-metinleri.json";
 
 export type * from "./types";
+export * from "./programlar";
 
 export const SITE = {
   name: "Kodfuture",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@kodfuture/content";
-import { ALANLAR } from "@/lib/alanlar";
+import { ALANLAR, durumRozeti } from "@/lib/alanlar";
 
 // Üst menü sade tutulur (4 bağlantı + Eğitimler); SSS, İletişim ve Gizlilik alt bilgide ve mobil menüde.
 const nav = [
@@ -14,11 +14,11 @@ const navEk = [
   { href: "/iletisim", label: "İletişim" },
 ];
 
-function Durum({ acik }: { acik: boolean }) {
-  return acik ? (
+function Durum({ a }: { a: (typeof ALANLAR)[number] }) {
+  return a.durum === "acik" ? (
     <span className="rounded-full bg-sari px-2 py-0.5 text-[11px] font-bold text-lacivert">Açık</span>
   ) : (
-    <span className="rounded-full bg-zemin px-2 py-0.5 text-[11px] font-semibold text-soluk">Yakında</span>
+    <span className="rounded-full bg-zemin px-2 py-0.5 text-[11px] font-semibold text-soluk">{durumRozeti(a)}</span>
   );
 }
 
@@ -48,21 +48,27 @@ export function Header() {
                 <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
             </summary>
-            <div className="kf-kart absolute left-0 mt-3 w-[460px] bg-beyaz p-2 text-lacivert">
+            <div className="kf-kart absolute left-0 mt-3 w-[480px] bg-beyaz p-2 text-lacivert">
               {ALANLAR.map((a) => (
-                <Link key={a.slug} href={a.href} className="flex items-center gap-4 rounded-2xl p-3 hover:bg-zemin">
-                  <img src={a.maskot.src} alt="" loading="lazy" decoding="async" className="h-12 w-12 shrink-0 object-contain" />
+                <Link key={a.slug} href={a.href} className="flex items-center gap-3 rounded-2xl p-2.5 hover:bg-zemin">
+                  <span className="w-5 shrink-0 text-center text-sm font-extrabold text-mavi">{a.sira}</span>
+                  <img src={a.maskot.src} alt="" loading="lazy" decoding="async" className="h-11 w-11 shrink-0 object-contain" />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2 font-bold">
-                      {a.ad} <Durum acik={a.durum === "acik"} />
+                      {a.kisaAd} <Durum a={a} />
                     </span>
                     <span className="block truncate text-sm font-normal text-soluk">{a.kisa}</span>
                   </span>
                 </Link>
               ))}
-              <Link href="/hangi-egitim" className="mt-1 block rounded-2xl bg-sari px-4 py-3 font-bold hover:brightness-95">
-                Hangi eğitim bana uygun? 3 soruluk test
-              </Link>
+              <div className="mt-1 grid grid-cols-2 gap-2">
+                <Link href="/egitimler" className="block rounded-2xl bg-zemin px-4 py-3 font-bold hover:bg-mavi-zemin">
+                  Tüm programlar ve yol haritası
+                </Link>
+                <Link href="/hangi-egitim" className="block rounded-2xl bg-sari px-4 py-3 font-bold hover:brightness-95">
+                  Bana hangisi uygun? 3 soru
+                </Link>
+              </div>
             </div>
           </details>
           {nav.map((l) => (
@@ -89,8 +95,8 @@ export function Header() {
               <p className="px-3 pb-1 pt-2 text-xs font-semibold text-soluk">Eğitimler</p>
               {ALANLAR.map((a) => (
                 <Link key={a.slug} href={a.href} className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 hover:bg-zemin">
-                  <span className="font-semibold">{a.ad}</span>
-                  <Durum acik={a.durum === "acik"} />
+                  <span className="font-semibold">{a.kisaAd}</span>
+                  <Durum a={a} />
                 </Link>
               ))}
               <div className="my-2 border-t-2 border-zemin" />
@@ -125,7 +131,7 @@ export function Footer() {
             {ALANLAR.map((a) => (
               <li key={a.slug}>
                 <Link href={a.href} className="text-beyaz/85 hover:text-sari">
-                  {a.ad}
+                  {a.kisaAd}
                 </Link>
               </li>
             ))}
@@ -185,7 +191,7 @@ export function PageHero({
   maskot?: string;
 }) {
   return (
-    <section className="kf-desen relative overflow-hidden rounded-b-[40px] text-beyaz">
+    <section className="kf-desen-sakin relative overflow-hidden rounded-b-[40px] text-beyaz">
       <div className="mx-auto flex max-w-6xl items-end gap-8 px-5 pb-14 pt-10 lg:pb-16 lg:pt-14">
         <div className="min-w-0 flex-1">
           <p className="inline-block rounded-full bg-lacivert px-3.5 py-1.5 text-sm font-semibold text-sari">{eyebrow}</p>

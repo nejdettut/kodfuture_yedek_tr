@@ -4,21 +4,18 @@ import { Ok } from "@/components/Chrome";
 import { CanliKod } from "@/components/CanliKod";
 import { Gorusler } from "@/components/Gorusler";
 import { BeklemeListesi } from "@/components/BeklemeListesi";
-import { ALANLAR } from "@/lib/alanlar";
+import { ALANLAR, durumRozeti } from "@/lib/alanlar";
+import { Felsefe } from "@/components/Felsefe";
 
 export const revalidate = 600;
 
-const adimlar = [
-  { ad: "İzle", metin: "Her konu kısa bir videoyla başlar. Kod ekranda, seninle birlikte satır satır yazılır.", ton: "bg-sari text-lacivert" },
-  { ad: "Dene", metin: "Aynı kodu ders sayfasında ya da Colab defterinde kendin çalıştırırsın. Kurulum yok.", ton: "bg-mavi text-beyaz" },
-  { ad: "Üret", metin: "Her modül, öğrendiklerini birleştiren gerçek hayattan bir uygulamayla biter.", ton: "bg-beyaz text-lacivert" },
-];
-
-// Yakında alanların kart renkleri: her alan kendi rengiyle ayrışır.
-const yakindaTon: Record<string, { kart: string; metin: string; rozet: string }> = {
-  "yapay-zeka": { kart: "bg-mavi text-beyaz", metin: "text-beyaz", rozet: "bg-beyaz text-mavi" },
-  "egitmen-egitimleri": { kart: "bg-lacivert text-beyaz", metin: "text-beyaz/75", rozet: "bg-sari text-lacivert" },
-  "robotik-stem": { kart: "bg-beyaz text-lacivert", metin: "text-soluk", rozet: "bg-lacivert text-beyaz" },
+// Yakında programların kart renkleri: her program kendi rengiyle ayrışır.
+const yakindaTon: Record<string, { kart: string; metin: string; rozet: string; no: string }> = {
+  "yapay-zeka": { kart: "bg-mavi text-beyaz", metin: "text-beyaz/85", rozet: "bg-beyaz text-mavi", no: "bg-lacivert text-sari" },
+  rust: { kart: "bg-lacivert text-beyaz", metin: "text-beyaz/75", rozet: "bg-sari text-lacivert", no: "bg-mavi text-beyaz" },
+  "uretken-yapay-zeka": { kart: "bg-beyaz text-lacivert", metin: "text-soluk", rozet: "bg-lacivert text-beyaz", no: "bg-sari text-lacivert" },
+  "robotik-kodlama": { kart: "bg-mavi-zemin text-lacivert", metin: "text-soluk", rozet: "bg-mavi text-beyaz", no: "bg-lacivert text-sari" },
+  "egitmen-egitimleri": { kart: "bg-beyaz text-lacivert", metin: "text-soluk", rozet: "bg-lacivert text-beyaz", no: "bg-mavi text-beyaz" },
 };
 
 // Giriş bölümündeki "Nereden başlamak istersin?" yönlendirmeleri: ziyaretçi kendini seçer, doğru alana gider.
@@ -26,7 +23,7 @@ const yollar = (ilkDers: string) => [
   { metin: "Hiç kod yazmadım, sıfırdan başlamak istiyorum", href: ilkDers, dis: true },
   { metin: "Yapay zekâyı öğrenmek istiyorum", href: "/egitimler/yapay-zeka" },
   { metin: "Öğretmenim, derslerimde kullanmak istiyorum", href: "/egitimler/egitmen-egitimleri" },
-  { metin: "Çocuğum için robotik ve kodlama arıyorum", href: "/egitimler/robotik-stem" },
+  { metin: "Çocuğum için robotik kodlama arıyorum", href: "/egitimler/robotik-kodlama" },
 ];
 
 /** Ana sayfada gösterilen ücretsiz ders sayısı; kalanı "Tüm ücretsiz dersler"e bağlanır (mobilde sayfa kısalır). */
@@ -56,7 +53,7 @@ export default function Home() {
                 Modül 1&apos;e ücretsiz başla
               </a>
               <a href="#alanlar" className="kf-btn kf-btn-beyaz text-lg">
-                Eğitim alanları
+                Eğitim programları
               </a>
             </div>
             <p className="mt-5 text-sm font-medium text-beyaz/80">Kurulum yok · Türkçe ve uygulamalı · Kendi hızında</p>
@@ -104,17 +101,25 @@ export default function Home() {
       <section id="alanlar" className="scroll-mt-20 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
-            <h2 className="text-4xl font-extrabold tracking-[-.04em] sm:text-[56px] sm:leading-[1.02]">Ne öğrenmek istiyorsun?</h2>
-            <p className="mt-4 text-lg leading-8 text-soluk">Dört alanda eğitim hazırlıyoruz. Python ve Yazılım şimdi açık; diğerleri sırayla açılacak.</p>
-            <Link href="/hangi-egitim" className="kf-btn kf-btn-beyaz-lacivert kf-btn-kucuk mt-6">
-              Emin değil misin? 3 soruluk testi çöz
-            </Link>
+            <h2 className="text-4xl font-extrabold tracking-[-.04em] sm:text-[56px] sm:leading-[1.02]">Eğitim programları</h2>
+            <p className="mt-4 text-lg leading-8 text-soluk">
+              Birbirini tamamlayan altı program, sırayla açılıyor. Python ile programlamanın temelini at; yapay zekâ, Rust, üretken yapay zekâ ve
+              robotikle ilerle.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/egitimler" className="kf-btn kf-btn-beyaz-lacivert kf-btn-kucuk">
+                Yol haritasını gör
+              </Link>
+              <Link href="/hangi-egitim" className="kf-btn kf-btn-beyaz-lacivert kf-btn-kucuk">
+                Emin değil misin? 3 soruluk test
+              </Link>
+            </div>
           </div>
 
           {/* Açık alan: Python */}
           <article className="kf-kart relative mt-12 overflow-hidden bg-sari p-7 sm:p-10">
             <div className="max-w-[40rem]">
-              <span className="inline-block rounded-full bg-lacivert px-3.5 py-1.5 text-sm font-bold text-sari">Şimdi açık, Modül 1 ücretsiz</span>
+              <span className="inline-block rounded-full bg-lacivert px-3.5 py-1.5 text-sm font-bold text-sari">1. program · Şimdi açık, Modül 1 ücretsiz</span>
               <h3 className="mt-5 text-4xl font-extrabold tracking-[-.04em] sm:text-5xl">{python.ad}</h3>
               <p className="mt-2 text-lg font-semibold">{python.kisa}</p>
               <p className="mt-4 max-w-md leading-7">{python.aciklama}</p>
@@ -154,41 +159,38 @@ export default function Home() {
             />
           </article>
 
-          {/* Yakında alanlar */}
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {/* Sıradaki programlar (2–6) */}
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {digerleri.map((a) => {
               const t = yakindaTon[a.slug];
               return (
-                <Link key={a.slug} href={a.href} className={`kf-kart group relative flex min-h-[230px] flex-col md:min-h-[300px] overflow-hidden p-7 ${t.kart}`}>
-                  <span className={`self-start rounded-full px-3 py-1 text-xs font-bold ${t.rozet}`}>Yakında</span>
-                  <h3 className="mt-5 text-2xl font-extrabold tracking-[-.03em]">{a.ad}</h3>
+                <Link key={a.slug} href={a.href} className={`kf-kart group relative flex min-h-[230px] flex-col overflow-hidden p-7 md:min-h-[270px] ${t.kart}`}>
+                  <span className="flex items-center gap-2">
+                    <span className={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-extrabold ${t.no}`}>{a.sira}</span>
+                    <span className={`rounded-full px-3 py-1 text-xs font-bold ${t.rozet}`}>{durumRozeti(a)}</span>
+                  </span>
+                  <h3 className="mt-5 max-w-[16rem] text-2xl font-extrabold leading-tight tracking-[-.03em]">{a.kisaAd}</h3>
                   <p className={`mt-2 max-w-[62%] leading-6 md:max-w-[15rem] ${t.metin}`}>{a.kisa}</p>
-                  <span className="mt-auto pt-6 text-sm font-bold underline-offset-4 group-hover:underline">Açılınca haber al</span>
+                  <span className="mt-auto pt-6 text-sm font-bold underline-offset-4 group-hover:underline">{a.mufredat ? "Müfredatı incele" : "Açılınca haber al"}</span>
                   <img src={a.maskot.src} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute -bottom-3 -right-3 h-32 w-auto transition group-hover:-translate-y-1 md:h-36" />
                 </Link>
               );
             })}
+            <Link href="/egitimler" className="kf-kart group flex min-h-[230px] flex-col justify-between bg-sari p-7 md:min-h-[270px]">
+              <span className="text-sm font-bold">Yol haritası</span>
+              <span>
+                <span className="block text-2xl font-extrabold leading-tight tracking-[-.03em]">Programlar hangi sırayla açılıyor?</span>
+                <span className="mt-4 flex items-center gap-2 text-sm font-bold underline-offset-4 group-hover:underline">
+                  Tüm programları gör <Ok className="h-4 w-4" />
+                </span>
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Nasıl öğrenirsin */}
-      <section className="px-3 sm:px-5">
-        <div className="mx-auto max-w-[1240px] rounded-[40px] bg-lacivert px-5 py-16 text-beyaz sm:px-10 lg:py-20">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="max-w-2xl text-4xl font-extrabold tracking-[-.04em] sm:text-[56px] sm:leading-[1.02]">Ezber yok. İzle, dene, üret.</h2>
-            <ol className="mt-12 grid gap-6 md:grid-cols-3">
-              {adimlar.map((a, i) => (
-                <li key={a.ad} className={`rounded-[28px] p-7 ${a.ton}`}>
-                  <span className="text-6xl font-extrabold tracking-[-.05em] opacity-90">{i + 1}</span>
-                  <h3 className="mt-3 text-2xl font-extrabold">{a.ad}</h3>
-                  <p className="mt-2 leading-7">{a.metin}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
+      {/* Eğitim felsefesi */}
+      <Felsefe />
 
       {/* Ücretsiz Modül 1 */}
       <section className="py-20 lg:py-28">

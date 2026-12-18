@@ -1,0 +1,282 @@
+[
+ {
+  "slug": "rust-modul-1",
+  "title": "Modül 1 · Rust'a Giriş ve Temeller",
+  "topics": [
+   {
+    "no": 1,
+    "title": "Rust Programlama Diline Giriş ve Kullanım Alanları"
+   },
+   {
+    "no": 2,
+    "title": "Kurulumsuz Başlangıç: Rust Playground ile İlk Kodumuz (main() ve println!)"
+   },
+   {
+    "no": 3,
+    "title": "Yerel Geliştirme Ortamı: rustup, Cargo ve VS Code Kurulumu"
+   },
+   {
+    "no": 4,
+    "title": "Değişkenler, Değişmezlik (let) ve Değiştirilebilirlik (mut)"
+   },
+   {
+    "no": 5,
+    "title": "Temel Veri Tipleri (Scalar) ve Sabitler (const)"
+   },
+   {
+    "no": 6,
+    "title": "Operatörler, İfadeler (Expressions) ve Deyimler (Statements)"
+   },
+   {
+    "no": 7,
+    "title": "Modül 1 Uygulamaları ve Ödev 1"
+   }
+  ]
+ },
+ {
+  "slug": "rust-modul-2",
+  "title": "Modül 2 · Karar ve Döngü Yapıları",
+  "topics": [
+   {
+    "no": 8,
+    "title": "Programın Kontrol Akışı ve Mantıksal Karşılaştırmalar"
+   },
+   {
+    "no": 9,
+    "title": "Koşullu İfadeler: if, else if ve else Yapıları"
+   },
+   {
+    "no": 10,
+    "title": "match ile Güçlü Çoklu Karar ve Desen Eşleştirme Temelleri"
+   },
+   {
+    "no": 11,
+    "title": "loop Döngüsü ve Döngüden Değer Döndürme"
+   },
+   {
+    "no": 12,
+    "title": "while, for ve Range Kullanımı"
+   },
+   {
+    "no": 13,
+    "title": "İç İçe Döngüler, Modül 2 Uygulamaları ve Ödev 2"
+   }
+  ]
+ },
+ {
+  "slug": "rust-modul-3",
+  "title": "Modül 3 · Bellek, Sahiplik ve Yaşam Süreleri",
+  "topics": [
+   {
+    "no": 14,
+    "title": "Rust'ta Bellek Yönetimi: Stack ve Heap Mimarisi"
+   },
+   {
+    "no": 15,
+    "title": "Bileşik (Compound) Veri Tipleri: Tuple, Array ve Slice"
+   },
+   {
+    "no": 16,
+    "title": "Metin Yönetimi: String ve &str Farkı ve Kullanımı"
+   },
+   {
+    "no": 17,
+    "title": "Ownership (Sahiplik) Kuralları ve Move Semantiği"
+   },
+   {
+    "no": 18,
+    "title": "References (Referanslar) ve Borrowing (Ödünç Alma) Kuralları"
+   },
+   {
+    "no": 19,
+    "title": "Mutable Borrowing ve Derleyici Çakışma Kuralları"
+   },
+   {
+    "no": 20,
+    "title": "Lifetimes (Yaşam Süreleri) Temelleri ve Fonksiyon İmzaları"
+   },
+   {
+    "no": 21,
+    "title": "Modül 3 Uygulamaları ve Ödev 3"
+   }
+  ]
+ },
+ {
+  "slug": "rust-modul-4",
+  "title": "Modül 4 · Fonksiyonlar, Koleksiyonlar ve Modüller",
+  "topics": [
+   {
+    "no": 22,
+    "title": "Fonksiyonlar, Parametreler, Argümanlar ve Return İfadeleri"
+   },
+   {
+    "no": 23,
+    "title": "Dinamik Diziler: Vec<T> ile Koleksiyon Yönetimi"
+   },
+   {
+    "no": 24,
+    "title": "Anahtar-Değer ve Küme Yapıları: HashMap ve HashSet"
+   },
+   {
+    "no": 25,
+    "title": "Paket, Crate ve Modül Sistemi (mod, use)"
+   },
+   {
+    "no": 26,
+    "title": "Görünürlük Kuralları (pub) ve Çok Dosyalı Proje Organizasyonu"
+   },
+   {
+    "no": 27,
+    "title": "Modül 4 Uygulamaları ve Ödev 4"
+   }
+  ]
+ },
+ {
+  "slug": "rust-modul-5",
+  "title": "Modül 5 · Struct, Enum, Generic ve Trait",
+  "topics": [
+   {
+    "no": 28,
+    "title": "struct ile Özel Veri Tipleri Oluşturmak (Named, Tuple ve Unit Struct)"
+   },
+   {
+    "no": 29,
+    "title": "impl Blokları, Metotlar ve Associated Functions"
+   },
+   {
+    "no": 30,
+    "title": "enum Yapıları ve Gelişmiş Pattern Matching"
+   },
+   {
+    "no": 31,
+    "title": "Güvenli Değer Yönetimi: Option<T> ve Result<T, E> Temelleri"
+   },
+   {
+    "no": 32,
+    "title": "Generics: Generic Fonksiyonlar ve Veri Yapıları"
+   },
+   {
+    "no": 33,
+    "title": "Traits (Özellikler) Tanımlama ve Uygulama (impl Trait for Struct)"
+   },
+   {
+    "no": 34,
+    "title": "Trait Bounds ve Ortak Davranış Tasarımı"
+   },
+   {
+    "no": 35,
+    "title": "Modül 5 Uygulamaları ve Ödev 5"
+   }
+  ]
+ },
+ {
+  "slug": "rust-modul-6",
+  "title": "Modül 6 · Hata Yönetimi ve Veri Serileştirme",
+  "topics": [
+   {
+    "no": 36,
+    "title": "Kurtarılamaz Hatalar (panic!) ve Kurtarılabilir Hatalar (Result)"
+   },
+   {
+    "no": 37,
+    "title": "Hata Yayılımı ve ? Operatörü ile Temiz Kod Yazımı"
+   },
+   {
+    "no": 38,
+    "title": "Dosya Okuma ve Yazma İşlemleri (std::fs)"
+   },
+   {
+    "no": 39,
+    "title": "Serde Kütüphanesi ile JSON Okuma, Yazma ve Veri Serileştirme"
+   },
+   {
+    "no": 40,
+    "title": "Modül 6 Uygulamaları ve Ödev 6"
+   }
+  ]
+ },
+ {
+  "slug": "rust-modul-7",
+  "title": "Modül 7 · Asenkron Programlama ve Web API",
+  "topics": [
+   {
+    "no": 41,
+    "title": "Cargo Derinlemesine Kullanım, Crates.io ve Bağımlılık Yönetimi"
+   },
+   {
+    "no": 42,
+    "title": "Birim Testleri (#[test]), Entegrasyon Testleri ve Debugging"
+   },
+   {
+    "no": 43,
+    "title": "Git ve GitHub ile Rust Projelerinde Versiyon Kontrolü"
+   },
+   {
+    "no": 44,
+    "title": "Eşzamanlılık vs. Paralellik ve Tokio Çalışma Zamanına Giriş"
+   },
+   {
+    "no": 45,
+    "title": "Tokio ile Asenkron Programlama (async / await, tokio::spawn)"
+   },
+   {
+    "no": 46,
+    "title": "Axum ile REST API Geliştirme: Route ve Handler Yapısı"
+   },
+   {
+    "no": 47,
+    "title": "Axum ile JSON İstek/Yanıt Yönetimi ve Hata Yanıtları"
+   },
+   {
+    "no": 48,
+    "title": "Modül 7 Uygulamaları ve Ödev 7"
+   }
+  ]
+ },
+ {
+  "slug": "rust-modul-8",
+  "title": "Modül 8 · Rust ile Yapay Zekâ Mühendisliği",
+  "topics": [
+   {
+    "no": 49,
+    "title": "Rust Yapay Zekâ Ekosistemine Genel Bakış"
+   },
+   {
+    "no": 50,
+    "title": "Candle ile Tensör İşlemleri ve Yerel Model Çıkarımı"
+   },
+   {
+    "no": 51,
+    "title": "Burn ve ONNX Runtime ile Hazır Modelleri Rust'ta Çalıştırma"
+   },
+   {
+    "no": 52,
+    "title": "Python ve Rust Entegrasyonu: PyO3 ve Maturin ile Hızlandırma"
+   },
+   {
+    "no": 53,
+    "title": "Rust ile Harici AI API Entegrasyonu ve Asenkron İstekler"
+   },
+   {
+    "no": 54,
+    "title": "Vektör Gömme (Embedding) ve Benzerlik Arama Mantığı"
+   },
+   {
+    "no": 55,
+    "title": "Doküman Tabanlı RAG (Retrieval-Augmented Generation) Sistemi Geliştirme"
+   },
+   {
+    "no": 56,
+    "title": "Bitirme Projesi Tasarımı ve Geliştirme Rehberi"
+   },
+   {
+    "no": 57,
+    "title": "Bitirme Projesi İnceleme ve Optimizasyon"
+   },
+   {
+    "no": 58,
+    "title": "Final Değerlendirme ve Ödev 8"
+   }
+  ]
+ }
+]

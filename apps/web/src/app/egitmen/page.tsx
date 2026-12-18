@@ -49,7 +49,7 @@ export default function Instructor() {
   return (
     <>
       <JsonLd data={kisiLd} />
-      <section className="kf-desen rounded-b-[40px] text-beyaz">
+      <section className="kf-desen-sakin rounded-b-[40px] text-beyaz">
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 py-14 lg:grid-cols-[.8fr_1.2fr] lg:py-20">
         <div className="relative mx-auto w-full max-w-sm">
           <img src="/nejdet-tut.webp" alt={i.name} width={640} height={640} fetchPriority="high" decoding="async" className="aspect-square w-full rounded-[32px] border-2 border-lacivert object-cover shadow-[10px_10px_0_var(--color-sari)]" />

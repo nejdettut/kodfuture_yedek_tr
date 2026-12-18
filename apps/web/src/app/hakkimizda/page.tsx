@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/Chrome";
-import { ALANLAR } from "@/lib/alanlar";
+import { Felsefe } from "@/components/Felsefe";
+import { ALANLAR, durumRozeti } from "@/lib/alanlar";
 
 export const metadata: Metadata = {
   title: "Hakkımızda",
@@ -68,19 +69,25 @@ export default function About() {
         </ul>
       </section>
 
-      <section className="px-3 pb-20 sm:px-5">
-        <div className="mx-auto max-w-[1240px] rounded-[40px] bg-lacivert px-5 py-14 text-beyaz sm:px-10">
+      <div className="pt-16">
+        <Felsefe baslik="Öğrenmek yetmez; kodlar, geliştirir ve üretiriz." />
+      </div>
+
+      <section className="px-3 py-16 sm:px-5">
+        <div className="mx-auto max-w-[1240px] rounded-[40px] bg-mavi px-5 py-14 text-beyaz sm:px-10">
           <div className="mx-auto max-w-6xl">
-            <h2 className="text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">Dört öğrenme yolu</h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <h2 className="text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">Altı eğitim programı</h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {ALANLAR.map((a) => (
                 <li key={a.slug}>
                   <Link href={a.href} className="block h-full rounded-[24px] bg-beyaz/10 p-6 hover:bg-beyaz/15">
-                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${a.durum === "acik" ? "bg-sari text-lacivert" : "bg-beyaz/20"}`}>
-                      {a.durum === "acik" ? "Açık" : "Yakında"}
+                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${a.durum === "acik" ? "bg-sari text-lacivert" : "bg-lacivert/40"}`}>
+                      {durumRozeti(a)}
                     </span>
-                    <span className="mt-3 block text-lg font-extrabold">{a.ad}</span>
-                    <span className="mt-1 block text-sm text-beyaz/75">{a.kisa}</span>
+                    <span className="mt-3 block text-lg font-extrabold">
+                      {a.sira}. {a.ad}
+                    </span>
+                    <span className="mt-1 block text-sm text-beyaz/75">{a.rol}</span>
                   </Link>
                 </li>
               ))}

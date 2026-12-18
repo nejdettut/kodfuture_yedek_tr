@@ -16,10 +16,15 @@ export default function CoursePage() {
   const c = pythonCourse;
   return (
     <>
-    <section className="kf-desen rounded-b-[40px] text-beyaz">
+    <section className="kf-desen-sakin rounded-b-[40px] text-beyaz">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:px-8 lg:pt-14">
         <div>
-          <p className="inline-block rounded-full bg-lacivert px-3.5 py-1.5 text-sm font-semibold text-sari">Kurs</p>
+          <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+            <Link href="/kurslar" className="rounded-full bg-beyaz/15 px-3.5 py-1.5 hover:bg-beyaz/25">
+              ← Kurslar
+            </Link>
+            <span className="rounded-full bg-lacivert px-3.5 py-1.5 text-sari">1. kurs · Şimdi açık</span>
+          </p>
           <h1 className="mt-5 text-[40px] font-extrabold leading-[1.02] tracking-[-.04em] sm:text-6xl">{c.shortTitle}</h1>
           <p className="mt-5 text-lg leading-8 text-beyaz/90">{c.summary}</p>
           <p className="mt-5 text-sm font-semibold">

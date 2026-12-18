@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { ekle } from "@/lib/supabase";
 
-export type Alan = "genel" | "python" | "yapay-zeka" | "egitmen-egitimleri" | "robotik-stem";
+// Program slug'ları @kodfuture/content → PROGRAMLAR ile aynı. "robotik-stem" eski kayıtlar için tutulur.
+export type Alan = "genel" | "python" | "yapay-zeka" | "rust" | "uretken-yapay-zeka" | "robotik-kodlama" | "egitmen-egitimleri" | "robotik-stem";
 
 /** "Açılınca haber ver" e-posta formu. Koyu (lacivert/mavi) ya da açık zemine uyar. */
 export function BeklemeListesi({

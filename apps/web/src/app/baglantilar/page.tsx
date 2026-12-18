@@ -13,7 +13,7 @@ export default function Links() {
   const items = [
     { href: lessonUrl(freeLessons[0].slug), title: "Ücretsiz Python dersleri", sub: `Modül 1 · ${freeLessons.length} ders + Colab defteri`, primary: true },
     { href: "/python", title: "Python Eğitim Programı", sub: "Müfredat ve modüller" },
-    { href: "/egitimler", title: "Eğitim alanları", sub: "Python, Yapay Zekâ, Eğitmen Eğitimleri, Robotik ve STEM" },
+    { href: "/egitimler", title: "Eğitim programları", sub: "Python, Yapay Zekâ, Rust, Üretken Yapay Zekâ, Robotik Kodlama, Eğitmen Eğitimleri" },
     ...SITE.social.map((s) => ({ href: s.href, title: s.name, sub: s.label })),
     { href: SITE.lmsUrl, title: "Kodfuture Atölye", sub: "Ders alanı" },
   ];

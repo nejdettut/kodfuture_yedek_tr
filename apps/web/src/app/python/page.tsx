@@ -5,6 +5,8 @@ import { Gorusler } from "@/components/Gorusler";
 import { BeklemeListesi } from "@/components/BeklemeListesi";
 import { Video } from "@/components/Video";
 import { JsonLd } from "@/components/JsonLd";
+import { Ok } from "@/components/Chrome";
+import { ALANLAR } from "@/lib/alanlar";
 
 export const revalidate = 600;
 
@@ -26,6 +28,7 @@ function Tik() {
 export default function PythonPage() {
   const c = pythonCourse;
   const ilk = lessonUrl(c.modules[0].topics[0].slug);
+  const sonraki = ALANLAR[1];
   const bilgiler: [string, string][] = [
     ["Modül", String(c.modules.length)],
     ["Ders", String(videoCount())],
@@ -48,11 +51,11 @@ export default function PythonPage() {
   return (
     <>
       <JsonLd data={courseLd} />
-      <section className="kf-desen rounded-b-[40px] text-beyaz">
+      <section className="kf-desen-sakin rounded-b-[40px] text-beyaz">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 lg:grid-cols-[1fr_1fr] lg:pb-20 lg:pt-14">
         <div>
           <Link href="/egitimler" className="inline-block rounded-full bg-lacivert px-3.5 py-1.5 text-sm font-semibold text-sari hover:text-beyaz">
-            Eğitimler / Python ve Yazılım
+            1. program · Python ile Programlamaya Giriş
           </Link>
           <h1 className="mt-4 text-[40px] font-extrabold leading-[1.02] tracking-[-.04em] sm:text-6xl">Sıfırdan kendi web uygulamana.</h1>
           <p className="mt-5 max-w-xl text-lg leading-8 text-beyaz/90">{c.summary}</p>
@@ -190,6 +193,16 @@ export default function PythonPage() {
             <BeklemeListesi alan="python" koyu />
           </div>
         </div>
+        {/* Yol haritasında sonraki program */}
+        <Link href={sonraki.href} className="kf-kart group mx-auto mt-6 flex max-w-6xl items-center gap-5 bg-beyaz p-6 sm:p-8">
+          <img src={sonraki.maskot.src} alt="" loading="lazy" decoding="async" className="h-20 w-auto shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="text-sm font-bold text-mavi">Python&apos;dan sonra · {sonraki.sira}. program</span>
+            <span className="mt-1 block text-2xl font-extrabold tracking-[-.03em]">{sonraki.ad}</span>
+            <span className="mt-1 block text-soluk">{sonraki.kisa}</span>
+          </span>
+          <Ok className="h-6 w-6 shrink-0 text-mavi transition group-hover:translate-x-1" />
+        </Link>
       </section>
     </>
   );

@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     KF_DAL: testSitesi ? (process.env.VERCEL_GIT_COMMIT_REF ?? "") : "",
     KF_SURUM: testSitesi ? (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) : "",
   },
+  // Eski adres: Robotik ve STEM → Robotik Kodlama (yol haritası, 19.12.2026)
+  ...(onizleme ? {} : { redirects: async () => [{ source: "/egitimler/robotik-stem", destination: "/egitimler/robotik-kodlama", permanent: true }] }),
   ...(onizleme ? { output: "export", trailingSlash: true, images: { unoptimized: true }, assetPrefix: "/kf" } : {}),
 };
 export default nextConfig;
