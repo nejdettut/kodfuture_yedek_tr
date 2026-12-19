@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE, colabUrl, freeLessons, lessonUrl, modul2OpenLessons, modul3OpenLessons, pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
+import { SITE, colabUrl, freeLessons, lessonUrl, modul2OpenLessons, modul3OpenLessons, modul4OpenLessons, pythonCourse, videoAcik, yayinTarihi } from "@kodfuture/content";
 import { PageHero } from "@/components/Chrome";
 
 export const revalidate = 600;
@@ -70,6 +70,7 @@ export default function FreeLessons() {
       {[
         { no: 2, lessons: modul2OpenLessons, baslik: "Karar ve döngü yapılarına göz at" },
         { no: 3, lessons: modul3OpenLessons, baslik: "Veri yapıları ve metin işlemeye göz at" },
+        { no: 4, lessons: modul4OpenLessons, baslik: "Fonksiyonlar ve modüllere göz at" },
       ]
         .filter((m) => m.lessons.length)
         .map((m) => (
