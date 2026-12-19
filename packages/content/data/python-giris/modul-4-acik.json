@@ -1,0 +1,23 @@
+[
+ {
+  "slug": "modul-4-giris",
+  "bolum": 0,
+  "title": "Modül 4 Giriş: Fonksiyonlar ve Modüller",
+  "goal": "Modül 4'ün hedeflerini ve 5 bölümlük yol haritasını tanıyacaksın: kodunu fonksiyonlara bölmek, tekrar kullanmak ve hazır modüllerden yararlanmak.",
+  "youtubeVideoId": "opEE31IH7kk",
+  "videoYayin": "2027-01-12T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_04_Fonksiyonlar_ve_Moduller.ipynb",
+    "title": "Modül 4 defteri",
+    "note": "Modül 4 defteri ve bölümleri kayıtlı öğrencilere açılır. Giriş videosunu ücretsiz izleyebilirsin.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Süre:** 14 ders saati\n\n**Bu modülün sonunda şunları yapabileceksiniz:**\n\n* Tekrar eden kodları **fonksiyon** hâline getirmek\n* Parametre, varsayılan değer ve anahtar kelimeli argüman kullanmak\n* `return` ile değer döndürmek ve `print` ile farkını açıklamak\n* **Global** ve **lokal** değişken farkını anlamak\n* `*args`, `**kwargs`, **lambda**, `map`, `filter` ve **comprehension** kullanmak\n* `math`, `random`, `time`, `datetime` modüllerini kullanmak ve **kendi modülünü** yazmak\n\n| Bölüm | Konu | Ders |\n|---|---|---|\n| 1 | Fonksiyon Kavramı, Parametreler ve Argümanlar | 3 |\n| 2 | return, Kapsam (Scope) ve Docstring | 3 |\n| 3 | *args, **kwargs, lambda, map/filter, Comprehension | 3 |\n| 4 | Hazır Modüller ve Kendi Modülümüz | 3 |\n| 5 | Modül 4 Projesi ve Ödev 4 | 2 |\n\n> 📌 **Ön koşul:** Modül 1–3 (değişkenler, `if` ve döngüler, liste ve sözlük). Fonksiyonların içinde bunların hepsini kullanacağız."
+   }
+  ]
+ }
+]

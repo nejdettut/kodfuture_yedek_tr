@@ -1,0 +1,527 @@
+[
+ {
+  "slug": "m4-b1-fonksiyonlar-parametreler-ve",
+  "bolum": 1,
+  "title": "Bölüm 1 · Fonksiyonlar, Parametreler ve Argümanlar",
+  "goal": "def ile kendi fonksiyonlarını yazacak; parametre, varsayılan değer ve anahtar kelimeli argüman kullanacaksın.",
+  "youtubeVideoId": "V7CTTMY1cMc",
+  "videoYayin": "2027-01-12T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_04_Fonksiyonlar_ve_Moduller.ipynb",
+    "title": "Modül 4 defteri",
+    "note": "Modül 4 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.1 Fonksiyon Nedir?**\n\nFonksiyon, belirli bir işi yapan, **isim verilmiş** ve **tekrar tekrar kullanılabilen** kod bloğudur.\n\nAslında baştan beri fonksiyon kullanıyoruz: `print()`, `input()`, `len()`, `int()`, `sum()`… Bunları Python'u yazanlar bizim için hazırlamış. Şimdi **kendi fonksiyonlarımızı** yazacağız.\n\n### ☕ **Benzetme 1: Kahve Otomatı**\n\n| Otomat | Fonksiyon |\n|---|---|\n| Otomatın adı: \"Kahve Otomatı\" | Fonksiyonun adı |\n| Seçtiğiniz kahve türü ve şeker miktarı | **Parametreler** (girdiler) |\n| Otomatın içinde olan biten (siz görmezsiniz) | Fonksiyonun **gövdesi** |\n| Elinize gelen kahve | **return** ile dönen değer |\n\nOtomatın içinde nasıl çalıştığını bilmenize gerek yok. Sadece **ne verirseniz ne alacağınızı** bilmeniz yeterli.\n\n### 📖 **Benzetme 2: Yemek Tarifi**\n\nAnnenizin kek tarifini bir kez deftere yazarsınız (**tanımlama**). Sonra her kek yapmak istediğinizde tarife bakarsınız (**çağırma**). Tarifi her seferinde baştan yazmazsınız. Yumurta sayısını değiştirirseniz (**parametre**), kek de buna göre değişir.\n\n## **1.2 Neden Fonksiyon Kullanırız?**\n\n* **Tekrarı önler:** Aynı kodu 10 yere kopyalamak yerine bir kez yazarız. (DRY: *Don't Repeat Yourself*, \"Kendini tekrar etme\")\n* **Hata düzeltmeyi kolaylaştırır:** Bir hata varsa tek yerde düzeltilir.\n* **Okunabilirlik:** `kdv_hesapla(fiyat)` satırı ne yaptığını kendisi anlatır.\n* **Parçala ve yönet:** Büyük problemi küçük parçalara böleriz."
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **Fonksiyonsuz bir dünya**\n\nÜç farklı ürün için KDV'li fiyat hesaplayalım:"
+   },
+   {
+    "type": "code",
+    "code": "fiyat1 = 100\nkdvli1 = fiyat1 * 1.20\nprint(f\"KDV'li fiyat: {kdvli1:.2f} TL\")\n\nfiyat2 = 250\nkdvli2 = fiyat2 * 1.20\nprint(f\"KDV'li fiyat: {kdvli2:.2f} TL\")\n\nfiyat3 = 1299\nkdvli3 = fiyat3 * 1.20\nprint(f\"KDV'li fiyat: {kdvli3:.2f} TL\")\n# KDV oranı değişirse 3 yeri değiştirmeniz gerekir! 😩"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.3 Fonksiyon Tanımlama ve Çağırma**\n\n```python\ndef fonksiyon_adi(parametre1, parametre2):\n    yapılacak işler\n```\n\n* `def` (define = tanımla) anahtar kelimesi ile başlar\n* Fonksiyon adı değişken isimlendirme kurallarına uyar, genelle bir **fiil** içerir: `hesapla`, `yazdir`, `kontrol_et`\n* Satır sonunda `:` ve gövde **girintili**"
+   },
+   {
+    "type": "code",
+    "code": "def selamla():\n    print(\"Merhaba! Python kursuna hoş geldiniz. 👋\")\n\n# Tanımlamak çalıştırmak değildir. Çalıştırmak için ÇAĞIRIRIZ:\nselamla()\nselamla()"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Fiş başlığı\ndef fis_basligi():\n    print(\"=\" * 30)\n    print(\"PYTHON MARKET\".center(30))\n    print(\"Ankara / Çankaya\".center(30))\n    print(\"=\" * 30)\n\nfis_basligi()\nprint(\"Ekmek x2 ........ 30 TL\")"
+   },
+   {
+    "type": "code",
+    "code": "# HATA ÖRNEĞİ: tanımlamadan önce çağırmak\nhosca_kal()\n\ndef hosca_kal():\n    print(\"Hoşça kal!\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.4 Parametre ve Argüman**\n\n* **Parametre:** Fonksiyon tanımlanırken parantez içine yazılan **değişken adı** (tarifteki \"x adet yumurta\")\n* **Argüman:** Fonksiyon çağrılırken gönderilen **gerçek değer** (bugün kullandığınız \"3 yumurta\")"
+   },
+   {
+    "type": "code",
+    "code": "def selamla(isim):              # isim → parametre\n    print(f\"Merhaba {isim}! 👋\")\n\nselamla(\"Ayşe\")                 # \"Ayşe\" → argüman\nselamla(\"Mehmet\")"
+   },
+   {
+    "type": "code",
+    "code": "# Fonksiyonsuz dünyadaki KDV örneğinin fonksiyonlu hâli\ndef kdv_yazdir(fiyat):\n    kdvli = fiyat * 1.20\n    print(f\"{fiyat} TL → KDV'li fiyat: {kdvli:.2f} TL\")\n\nkdv_yazdir(100)\nkdv_yazdir(250)\nkdv_yazdir(1299)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **Birden Fazla Parametre**"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Taksi ücreti\ndef taksi_ucreti(km, dakika):\n    acilis = 45\n    km_ucreti = 30\n    bekleme = 2\n    toplam = acilis + km * km_ucreti + dakika * bekleme\n    print(f\"{km} km, {dakika} dk bekleme → {toplam:.2f} TL\")\n\ntaksi_ucreti(5, 0)\ntaksi_ucreti(12.5, 8)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.5 Varsayılan Parametre Değeri**\n\nBir parametreye **varsayılan değer** verirsek, çağırırken o argümanı göndermek zorunlu olmaz.\n\n> ☕ **Benzetme:** Kafede \"bir çay\" dediğinizde size **normal boy, şekersiz** gelir. İsterseniz \"büyük boy, 2 şekerli\" diye belirtirsiniz."
+   },
+   {
+    "type": "code",
+    "code": "def cay_siparisi(boy=\"normal\", seker=0):\n    print(f\"1 {boy} çay, {seker} şekerli ☕\")\n\ncay_siparisi()\ncay_siparisi(\"büyük\")\ncay_siparisi(\"küçük\", 2)"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: KDV oranı varsayılan %20 ama gıdada %1\ndef kdvli_fiyat_yazdir(fiyat, oran=0.20):\n    print(f\"{fiyat} TL + %{oran * 100:.0f} KDV = {fiyat * (1 + oran):.2f} TL\")\n\nkdvli_fiyat_yazdir(1000)          # elektronik\nkdvli_fiyat_yazdir(1000, 0.01)    # ekmek, temel gıda"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> ⚠️ Varsayılan değeri olan parametreler **sona** yazılır: `def f(a, b=5)` ✅ — `def f(a=5, b)` ❌\n\n## **1.6 Anahtar Kelimeli (Keyword) Argümanlar**\n\nArgümanları parametre **adıyla** gönderirsek sırası önemli olmaz ve kod çok daha okunur hâle gelir."
+   },
+   {
+    "type": "code",
+    "code": "def kullanici_olustur(ad, sehir, yas):\n    print(f\"{ad} | {sehir} | {yas} yaş\")\n\nkullanici_olustur(\"Elif\", \"İzmir\", 29)                 # konumsal\nkullanici_olustur(yas=29, ad=\"Elif\", sehir=\"İzmir\")    # anahtar kelimeli\nkullanici_olustur(\"Elif\", yas=29, sehir=\"İzmir\")       # karışık (konumsallar önce)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 Aslında `print(..., sep=\"/\", end=\"\")` yazarken de anahtar kelimeli argüman kullanıyorduk!\n\n## **1.7 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Doğum günü mesajı:** İsim ve yaş alan, kişiye özel doğum günü mesajı yazdıran bir fonksiyon yazın. Yaş varsayılan olarak verilmezse \"Nice yaşlara!\" yazsın."
+   },
+   {
+    "type": "code",
+    "code": "def dogum_gunu(isim, yas=None):\n    if yas is None:\n        print(f\"İyi ki doğdun {isim}! Nice yaşlara! 🎂\")\n    else:\n        print(f\"İyi ki doğdun {isim}! {yas}. yaşın kutlu olsun! 🎂\")\n\ndogum_gunu(\"Zeynep\", 30)\ndogum_gunu(\"Can\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 2 — Çerçeve:** Bir metni ve çerçeve karakterini alıp metni çerçeve içinde yazdıran `cerceve(metin, karakter=\"*\")` fonksiyonunu yazın."
+   },
+   {
+    "type": "code",
+    "code": "def cerceve(metin, karakter=\"*\"):\n    genislik = len(metin) + 4\n    print(karakter * genislik)\n    print(f\"{karakter} {metin} {karakter}\")\n    print(karakter * genislik)\n\ncerceve(\"Python Kursu\")\ncerceve(\"Yapay Zeka\", \"#\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **1.8 Bölüm Soruları**\n\n1. Fonksiyonu **tanımlamak** ile **çağırmak** arasındaki fark nedir?\n2. Parametre ile argüman arasındaki fark nedir?\n3. Varsayılan parametre değeri ne işe yarar? Günlük hayattan bir örnek verin.\n4. Anahtar kelimeli argüman kullanmanın avantajı nedir?"
+   }
+  ]
+ },
+ {
+  "slug": "m4-b2-return-kapsam-ve",
+  "bolum": 2,
+  "title": "Bölüm 2 · return, Kapsam ve Docstring",
+  "goal": "return ile değer döndürecek, print ile farkını, lokal–global kapsamı ve docstring ile belgelemeyi öğreneceksin.",
+  "youtubeVideoId": "SqfA96lv_2k",
+  "videoYayin": "2027-01-12T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_04_Fonksiyonlar_ve_Moduller.ipynb",
+    "title": "Modül 4 defteri",
+    "note": "Modül 4 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.1 return Kavramı**\n\nŞimdiye kadarki fonksiyonlarımız sonucu **ekrana yazdırdı**. Ama çoğu zaman sonucu **başka bir hesapta kullanmak** isteriz. `return`, fonksiyonun ürettiği değeri **çağrıldığı yere geri gönderir**.\n\n> 🧃 **Benzetme:** Meyve sıkacağına portakal koyarsınız, size **bardakta meyve suyu** verir. O meyve suyunu içebilir, buzdolabına koyabilir ya da smoothie yapımında kullanabilirsiniz. `return` size o bardağı verir."
+   },
+   {
+    "type": "code",
+    "code": "def kdvli_fiyat(fiyat, oran=0.20):\n    return fiyat * (1 + oran)\n\nsonuc = kdvli_fiyat(1000)\nprint(sonuc)\n\n# Dönen değeri başka işlemlerde kullanabiliriz:\nsepet_toplami = kdvli_fiyat(1000) + kdvli_fiyat(250) + kdvli_fiyat(80, 0.01)\nprint(f\"Sepet toplamı: {sepet_toplami:,.2f} TL\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.2 print ile return Arasındaki Fark**"
+   },
+   {
+    "type": "code",
+    "code": "def topla_print(a, b):\n    print(a + b)\n\ndef topla_return(a, b):\n    return a + b\n\nx = topla_print(3, 4)      # ekrana 7 yazar ama...\ny = topla_return(3, 4)     # ekrana bir şey yazmaz ama...\n\nprint(\"x:\", x)             # None! print'li fonksiyon bir şey döndürmedi\nprint(\"y:\", y)             # 7\nprint(\"y * 10 =\", y * 10)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "| | `print` | `return` |\n|---|---|---|\n| Ne yapar? | Değeri **ekrana** yazar | Değeri **çağırana** geri verir |\n| Sonuç saklanabilir mi? | ❌ (fonksiyon `None` döndürür) | ✅ |\n| Fonksiyon devam eder mi? | ✅ | ❌ `return`'den sonra fonksiyon **biter** |\n| Kim için? | **İnsan** için | **Program** için |\n\n> 💡 **Altın kural:** Fonksiyonlar hesap yapıp **return** etsin; yazdırma işini çağıran taraf yapsın. Böylece aynı fonksiyonu ekranda, dosyada, web sayfasında, her yerde kullanabilirsiniz.\n\n## **2.3 return Fonksiyonu Bitirir**"
+   },
+   {
+    "type": "code",
+    "code": "def yas_grubu(yas):\n    if yas < 0:\n        return \"Geçersiz yaş\"\n    if yas < 13:\n        return \"Çocuk\"\n    if yas < 18:\n        return \"Genç\"\n    if yas < 65:\n        return \"Yetişkin\"\n    return \"Emekli\"\n\nfor y in [8, 15, 34, 70, -3]:\n    print(y, \"→\", yas_grubu(y))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.4 Birden Fazla Değer Döndürmek**\n\nPython'da `return` ile birden fazla değer döndürülebilir; aslında bir **tuple** döner (Modül 3'teki paketleme/açma)."
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Sınav istatistikleri\ndef istatistik(notlar):\n    ortalama = sum(notlar) / len(notlar)\n    return min(notlar), max(notlar), ortalama\n\nen_dusuk, en_yuksek, ort = istatistik([65, 80, 92, 45, 77])\nprint(f\"En düşük: {en_dusuk}, En yüksek: {en_yuksek}, Ortalama: {ort:.1f}\")"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Dakikayı saat ve dakikaya çevirme\ndef saat_dakika(toplam_dakika):\n    return toplam_dakika // 60, toplam_dakika % 60\n\ns, d = saat_dakika(158)\nprint(f\"{s} saat {d} dakika\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.5 Fonksiyonlar Birbirini Çağırabilir**"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Online alışveriş toplamı\ndef indirim_uygula(tutar, yuzde):\n    return tutar * (1 - yuzde / 100)\n\ndef kargo_ekle(tutar):\n    return tutar if tutar >= 500 else tutar + 60\n\ndef odeme_tutari(tutar, kupon_yuzde=0):\n    indirimli = indirim_uygula(tutar, kupon_yuzde)\n    return kargo_ekle(indirimli)\n\nprint(f\"{odeme_tutari(450):.2f} TL\")\nprint(f\"{odeme_tutari(600, 10):.2f} TL\")\nprint(f\"{odeme_tutari(520, 10):.2f} TL\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.6 Kapsam (Scope): Lokal ve Global Değişkenler**\n\n* **Lokal değişken:** Fonksiyonun **içinde** oluşturulur, sadece orada yaşar. Fonksiyon bitince silinir.\n* **Global değişken:** Fonksiyonların **dışında** oluşturulur, her yerden **okunabilir**.\n\n> 🏠 **Benzetme:** Evinizin içindeki eşyalar (lokal) sadece evde kullanılır; dışarıdan kimse göremez. Sokaktaki sokak lambası (global) herkes tarafından görülür, ama onu değiştirmek için belediyeden izin (`global`) gerekir."
+   },
+   {
+    "type": "code",
+    "code": "KDV = 0.20             # global\n\ndef hesapla(fiyat):\n    sonuc = fiyat * (1 + KDV)   # global'i okuyabilir; sonuc lokal\n    return sonuc\n\nprint(hesapla(100))"
+   },
+   {
+    "type": "code",
+    "code": "# HATA ÖRNEĞİ: lokal değişkene dışarıdan erişmek\ndef ornek():\n    ic_deger = 42\n\nornek()\nprint(ic_deger)"
+   },
+   {
+    "type": "code",
+    "code": "# Aynı isim: fonksiyon içindeki ayrı bir değişkendir\npuan = 10\ndef oyun():\n    puan = 99          # yeni bir LOKAL değişken\n    print(\"İçeride:\", puan)\n\noyun()\nprint(\"Dışarıda:\", puan)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **global Anahtar Kelimesi**\n\nGlobal bir değişkeni fonksiyon içinden **değiştirmek** için `global` kullanılır. Ancak bu, kodun takibini zorlaştırdığı için **mümkün olduğunca kaçınılır**; bunun yerine değer parametreyle alınıp `return` ile döndürülür."
+   },
+   {
+    "type": "code",
+    "code": "ziyaretci = 0\n\ndef giris_yap():\n    global ziyaretci\n    ziyaretci += 1\n\ngiris_yap()\ngiris_yap()\nprint(\"Ziyaretçi:\", ziyaretci)"
+   },
+   {
+    "type": "code",
+    "code": "# Tercih edilen yol: parametre + return\ndef giris_yap2(sayac):\n    return sayac + 1\n\nziyaretci = 0\nziyaretci = giris_yap2(ziyaretci)\nziyaretci = giris_yap2(ziyaretci)\nprint(\"Ziyaretçi:\", ziyaretci)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.7 Docstring ve Tip İpuçları (Type Hints)**\n\nProfesyonel kodda fonksiyonlar **açıklama metni (docstring)** ile belgelenir. Ayrıca parametrelerin ve dönüş değerinin tipi **ipucu** olarak yazılabilir. Python bunları zorunlu tutmaz ama editörler (VS Code) ve ekip arkadaşlarınız için çok değerlidir. Yapay zekâ kütüphanelerinin kodlarını okurken bu yazımla sık karşılaşacaksınız."
+   },
+   {
+    "type": "code",
+    "code": "def vki_hesapla(kilo: float, boy: float) -> float:\n    \"\"\"Vücut kitle indeksini hesaplar.\n\n    kilo: kilogram cinsinden ağırlık\n    boy : metre cinsinden boy\n    Döndürür: VKİ değeri (float)\n    \"\"\"\n    return kilo / boy ** 2\n\nprint(f\"{vki_hesapla(70, 1.75):.1f}\")\nhelp(vki_hesapla)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.8 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Not hesaplama:** Vize (%40) ve final (%60) notunu alıp ortalamayı **döndüren** bir fonksiyon, ortalamayı alıp harf notunu **döndüren** ikinci bir fonksiyon yazın. Üç öğrenci için kullanın."
+   },
+   {
+    "type": "code",
+    "code": "def ortalama_hesapla(vize, final):\n    return vize * 0.4 + final * 0.6\n\ndef harf_notu(ortalama):\n    if ortalama >= 85:\n        return \"AA\"\n    elif ortalama >= 70:\n        return \"BA\"\n    elif ortalama >= 60:\n        return \"BB\"\n    elif ortalama >= 50:\n        return \"CC\"\n    return \"FF\"\n\nfor ad, v, f in [(\"Ece\", 70, 90), (\"Kaan\", 40, 55), (\"Nil\", 30, 45)]:\n    ort = ortalama_hesapla(v, f)\n    print(f\"{ad:<6} {ort:5.1f} {harf_notu(ort)}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 2 — Kredi taksiti:** Kredi tutarı, aylık faiz oranı ve vade (ay) alıp aylık taksiti **döndüren** fonksiyonu yazın.\n\nFormül: `taksit = tutar * oran * (1 + oran) ** vade / ((1 + oran) ** vade - 1)`"
+   },
+   {
+    "type": "code",
+    "code": "def aylik_taksit(tutar: float, aylik_oran: float, vade: int) -> float:\n    if aylik_oran == 0:\n        return tutar / vade\n    carpan = (1 + aylik_oran) ** vade\n    return tutar * aylik_oran * carpan / (carpan - 1)\n\nt = aylik_taksit(200000, 0.035, 24)\nprint(f\"Aylık taksit: {t:,.2f} TL | Toplam geri ödeme: {t * 24:,.2f} TL\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 3 — Sıcaklık çevirici:** Celsius ↔ Fahrenheit dönüşümü yapan iki fonksiyon yazın; birbirinin tersi olduğunu test edin."
+   },
+   {
+    "type": "code",
+    "code": "def c_to_f(c):\n    return c * 9 / 5 + 32\n\ndef f_to_c(f):\n    return (f - 32) * 5 / 9\n\nprint(c_to_f(36.6))\nprint(f_to_c(c_to_f(36.6)))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **2.9 Bölüm Soruları**\n\n1. `print` ve `return` arasındaki farkı bir benzetmeyle açıklayın.\n2. `return` ifadesi olmayan bir fonksiyon ne döndürür?\n3. `return` satırından sonra yazılan kodlar çalışır mı?\n4. Lokal ve global değişken farkı nedir? `global` kullanımı neden önerilmez?\n5. Docstring ne işe yarar?"
+   }
+  ]
+ },
+ {
+  "slug": "m4-b3-args-kwargs-lambda",
+  "bolum": 3,
+  "title": "Bölüm 3 · *args, **kwargs, lambda ve Comprehension",
+  "goal": "Esnek fonksiyonlar, lambda, map ve filter ile list, dict ve set comprehension yazacaksın.",
+  "youtubeVideoId": "0NLXLcofzPE",
+  "videoYayin": "2027-01-12T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_04_Fonksiyonlar_ve_Moduller.ipynb",
+    "title": "Modül 4 defteri",
+    "note": "Modül 4 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.1 *args: Sınırsız Sayıda Argüman**\n\nBazen fonksiyona kaç argüman geleceğini bilemeyiz. `*args` gönderilen tüm konumsal argümanları bir **tuple** olarak toplar.\n\n> 🛒 **Benzetme:** Kasiyer, sepetinizde kaç ürün olduğunu önceden bilmez; ne getirirseniz okutur."
+   },
+   {
+    "type": "code",
+    "code": "def sepet_toplami(*fiyatlar):\n    print(\"Gelen fiyatlar:\", fiyatlar)\n    return sum(fiyatlar)\n\nprint(sepet_toplami(15, 45))\nprint(sepet_toplami(15, 45, 90, 280, 20))"
+   },
+   {
+    "type": "code",
+    "code": "def ortalama(*sayilar):\n    if not sayilar:\n        return 0\n    return sum(sayilar) / len(sayilar)\n\nprint(ortalama(70, 80, 90))\nprint(ortalama())"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.2 **kwargs: Sınırsız Sayıda Anahtar Kelimeli Argüman**\n\n`**kwargs` gönderilen tüm `ad=değer` argümanlarını bir **sözlük** olarak toplar."
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Esnek profil oluşturma\ndef profil_olustur(ad, **bilgiler):\n    profil = {\"ad\": ad}\n    profil.update(bilgiler)\n    return profil\n\nprint(profil_olustur(\"Selin\", sehir=\"Ankara\", meslek=\"Mimar\"))\nprint(profil_olustur(\"Kaan\", yas=25, hobiler=[\"koşu\", \"satranç\"], premium=True))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 `*args` ve `**kwargs` isimleri gelenektir; önemli olan `*` ve `**` işaretleridir. Yapay zekâ kütüphanelerinde (ör. `model.fit(**ayarlar)`) bu yapıyı çok göreceksiniz.\n\n## **3.3 Lambda Fonksiyonları**\n\n`lambda`, **tek satırlık**, **isimsiz** küçük fonksiyonlardır.\n\n```python\nlambda parametreler: döndürülecek_ifade\n```"
+   },
+   {
+    "type": "code",
+    "code": "# Klasik fonksiyon\ndef kare(x):\n    return x ** 2\n\n# Aynısı lambda ile\nkare_l = lambda x: x ** 2\n\nprint(kare(5), kare_l(5))\n\nkdv_ekle = lambda fiyat, oran=0.20: fiyat * (1 + oran)\nprint(kdv_ekle(100), kdv_ekle(100, 0.01))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "Lambda'nın asıl gücü, başka fonksiyonlara **\"nasıl yapılacağını\"** söylemek için kullanıldığında ortaya çıkar. En sık kullanım: **sıralama ölçütü** (`key`)."
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Ürünleri fiyata göre sıralama\nurunler = [\n    {\"ad\": \"Laptop\", \"fiyat\": 32000, \"puan\": 4.6},\n    {\"ad\": \"Mouse\", \"fiyat\": 450, \"puan\": 4.8},\n    {\"ad\": \"Monitör\", \"fiyat\": 7800, \"puan\": 4.3},\n    {\"ad\": \"Klavye\", \"fiyat\": 1200, \"puan\": 4.7},\n]\n\nucuzdan = sorted(urunler, key=lambda u: u[\"fiyat\"])\nfor u in ucuzdan:\n    print(f\"{u['ad']:<8}{u['fiyat']:>8,} TL\")\n\nen_iyi = max(urunler, key=lambda u: u[\"puan\"])\nprint(\"En yüksek puanlı:\", en_iyi[\"ad\"])"
+   },
+   {
+    "type": "code",
+    "code": "# İsimleri soyadına göre sıralama\nisimler = [\"Ali Yılmaz\", \"Zeynep Acar\", \"Mert Kaya\", \"Buse Demir\"]\nprint(sorted(isimler, key=lambda isim: isim.split()[-1]))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.4 map() ve filter()**\n\n* `map(fonksiyon, liste)` → listenin **her elemanına** fonksiyonu uygular\n* `filter(fonksiyon, liste)` → fonksiyonun **True** döndürdüğü elemanları **süzer**"
+   },
+   {
+    "type": "code",
+    "code": "fiyatlar_usd = [10, 25, 99, 150]\nKUR = 34.5\nfiyatlar_tl = list(map(lambda f: round(f * KUR, 2), fiyatlar_usd))\nprint(fiyatlar_tl)\n\nnotlar = [45, 78, 90, 32, 66, 51]\ngecenler = list(filter(lambda n: n >= 50, notlar))\nprint(gecenler)\n\nisimler = [\"  ayşe \", \"MEHMET\", \"zEyNeP  \"]\nprint(list(map(lambda s: s.strip().capitalize(), isimler)))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.5 List Comprehension**\n\nBir listeden **yeni bir liste** üretmenin Python'a özgü, kısa ve okunur yolu:\n\n```python\n[ifade for eleman in sıra if koşul]\n```\n\n> 🍓 **Benzetme:** \"Sepetteki **her** meyveyi yıka (ifade), **ama sadece** çürük olmayanları al (koşul).\""
+   },
+   {
+    "type": "code",
+    "code": "# Klasik yol\nkareler = []\nfor i in range(1, 6):\n    kareler.append(i ** 2)\nprint(kareler)\n\n# List comprehension\nkareler = [i ** 2 for i in range(1, 6)]\nprint(kareler)"
+   },
+   {
+    "type": "code",
+    "code": "# Koşullu comprehension\nnotlar = [45, 78, 90, 32, 66, 51]\ngecenler = [n for n in notlar if n >= 50]\nprint(gecenler)\n\n# Dönüşüm + koşul\nfiyatlar = [120, 850, 45, 1500, 300]\nindirimli = [f * 0.9 for f in fiyatlar if f > 100]\nprint(indirimli)\n\n# if-else ile etiketleme (koşul başa yazılır)\netiket = [\"Geçti\" if n >= 50 else \"Kaldı\" for n in notlar]\nprint(etiket)"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Liste içinde sözlükten veri çekme\ncalisanlar = [\n    {\"ad\": \"Ahmet\", \"departman\": \"Satış\", \"maas\": 42000},\n    {\"ad\": \"Buse\", \"departman\": \"Yazılım\", \"maas\": 65000},\n    {\"ad\": \"Cenk\", \"departman\": \"Yazılım\", \"maas\": 58000},\n]\nyazilimcilar = [c[\"ad\"] for c in calisanlar if c[\"departman\"] == \"Yazılım\"]\ntoplam_maas = sum(c[\"maas\"] for c in calisanlar)\nprint(yazilimcilar, toplam_maas)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.6 Dict ve Set Comprehension**"
+   },
+   {
+    "type": "code",
+    "code": "urunler = [\"elma\", \"armut\", \"muz\"]\nfiyatlar = [40, 55, 70]\n\nfiyat_sozlugu = {u: f for u, f in zip(urunler, fiyatlar)}\nprint(fiyat_sozlugu)\n\nzamli = {u: f * 1.25 for u, f in fiyat_sozlugu.items()}\nprint(zamli)\n\nharfler = {h for h in \"yapay zeka\" if h != \" \"}\nprint(harfler)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> ⚠️ **Okunabilirlik önce gelir.** Bir comprehension tek bakışta anlaşılmıyorsa klasik `for` döngüsüyle yazın.\n\n## **3.7 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1:** 1–50 arasında 3'e **veya** 5'e bölünen sayıların listesini comprehension ile oluşturun ve toplamını yazdırın."
+   },
+   {
+    "type": "code",
+    "code": "sayilar = [i for i in range(1, 51) if i % 3 == 0 or i % 5 == 0]\nprint(sayilar)\nprint(\"Toplam:\", sum(sayilar))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 2:** Aşağıdaki öğrenci listesini önce ortalamaya göre büyükten küçüğe sıralayın, sonra sadece ortalaması 70 üstü olanların isimlerini comprehension ile alın."
+   },
+   {
+    "type": "code",
+    "code": "ogrenciler = [(\"Ece\", 82), (\"Kaan\", 64), (\"Nil\", 91), (\"Ozan\", 70), (\"Pelin\", 77)]\nsirali = sorted(ogrenciler, key=lambda o: o[1], reverse=True)\nprint(sirali)\nbasarili = [ad for ad, ort in sirali if ort > 70]\nprint(basarili)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 3:** `**kwargs` alan ve gelen ayarları `ayar: değer` biçiminde alt alta yazdıran `ayarlari_goster(**ayarlar)` fonksiyonunu yazın."
+   },
+   {
+    "type": "code",
+    "code": "def ayarlari_goster(**ayarlar):\n    for anahtar, deger in ayarlar.items():\n        print(f\"{anahtar:<12}: {deger}\")\n\nayarlari_goster(tema=\"koyu\", dil=\"tr\", bildirim=True, yazi_boyutu=14)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **3.8 Bölüm Soruları**\n\n1. `*args` ve `**kwargs` hangi veri tiplerinde toplanır?\n2. Lambda fonksiyonu ne zaman tercih edilir? Ne zaman normal `def` daha iyidir?\n3. `sorted(liste, key=lambda x: x[\"fiyat\"])` ne yapar?\n4. `[n * 2 for n in liste if n > 0]` ifadesini klasik `for` döngüsüyle yazın."
+   }
+  ]
+ },
+ {
+  "slug": "m4-b4-hazir-moduller-ve",
+  "bolum": 4,
+  "title": "Bölüm 4 · Hazır Modüller ve Kendi Modülümüz",
+  "goal": "math, random, time ve datetime ile hesap, rastgelelik ve tarih işlemleri yapacak, kendi modülünü yazacaksın.",
+  "youtubeVideoId": "Q6y7l7M48qM",
+  "videoYayin": "2027-01-12T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_04_Fonksiyonlar_ve_Moduller.ipynb",
+    "title": "Modül 4 defteri",
+    "note": "Modül 4 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.1 Modül Nedir?**\n\n**Modül**, içinde hazır fonksiyonlar ve değişkenler bulunan bir Python dosyasıdır. Python ile birlikte yüzlerce modül gelir (**standart kütüphane**); internetten yüz binlercesi indirilebilir (Modül 6'da `pip` ile göreceğiz).\n\n> 🧰 **Benzetme:** Her işi sıfırdan yapmak yerine alet çantasını açarız. `math` çantasında hesap aletleri, `random` çantasında zar ve kura aletleri, `datetime` çantasında takvim ve saat aletleri vardır.\n\n### **İçe Aktarma (import) Yöntemleri**\n\n| Yazım | Kullanım |\n|---|---|\n| `import math` | `math.sqrt(16)` |\n| `from math import sqrt, pi` | `sqrt(16)` |\n| `import datetime as dt` | `dt.date.today()` (takma ad) |\n| `from math import *` | ❌ Önerilmez: hangi ismin nereden geldiği belirsizleşir |"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.2 math Modülü**"
+   },
+   {
+    "type": "code",
+    "code": "import math\n\nprint(math.pi)\nprint(math.sqrt(144))\nprint(math.ceil(4.1))     # yukarı yuvarla\nprint(math.floor(4.9))    # aşağı yuvarla\nprint(math.pow(2, 10))\nprint(math.factorial(5))"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Kaç otobüs gerekir? (yukarı yuvarlama)\nimport math\nogrenci = 130\nkapasite = 45\nprint(\"Gereken otobüs:\", math.ceil(ogrenci / kapasite))"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Yuvarlak masa örtüsü için alan\nimport math\ncap = 1.6   # metre\nalan = math.pi * (cap / 2) ** 2\nprint(f\"Masa alanı: {alan:.2f} m²\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.3 random Modülü**"
+   },
+   {
+    "type": "code",
+    "code": "import random\n\nprint(random.randint(1, 6))                  # 1-6 arası tam sayı (zar)\nprint(random.random())                       # 0-1 arası ondalık\nprint(random.uniform(10, 20))                # 10-20 arası ondalık\nprint(random.choice([\"yazı\", \"tura\"]))       # listeden bir eleman\nprint(random.sample(range(1, 50), 6))        # tekrarsız 6 sayı (Sayısal Loto)\n\nkartlar = [\"A\", \"K\", \"Q\", \"J\", \"10\"]\nrandom.shuffle(kartlar)                      # listeyi karıştırır\nprint(kartlar)"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Çekiliş\nimport random\nkatilimcilar = [\"Ayşe\", \"Burak\", \"Cem\", \"Derya\", \"Ece\", \"Fatih\"]\nkazananlar = random.sample(katilimcilar, 2)\nprint(\"🎁 Kazananlar:\", kazananlar)"
+   },
+   {
+    "type": "code",
+    "code": "# Tekrarlanabilir rastgelelik: seed\nimport random\nrandom.seed(42)\nprint([random.randint(1, 100) for _ in range(5)])\nrandom.seed(42)\nprint([random.randint(1, 100) for _ in range(5)])   # aynı sayılar!"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.4 time Modülü**"
+   },
+   {
+    "type": "code",
+    "code": "import time\n\nprint(\"Hazırlanıyor...\")\ntime.sleep(1)               # 1 saniye bekle\nprint(\"Hazır!\")\n\nbaslangic = time.time()\ntoplam = sum(range(5_000_000))\nbitis = time.time()\nprint(f\"İşlem {bitis - baslangic:.3f} saniye sürdü.\")"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Geri sayım zamanlayıcısı\nimport time\nfor s in range(3, 0, -1):\n    print(f\"{s}...\")\n    time.sleep(0.5)\nprint(\"Başla! 🏁\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.5 datetime Modülü**\n\nTarih ve saat işlemleri için kullanılır. Gerçek hayat projelerinde (rezervasyon, abonelik, rapor) çok sık gerekir."
+   },
+   {
+    "type": "code",
+    "code": "from datetime import date, datetime, timedelta\n\nbugun = date.today()\nsimdi = datetime.now()\nprint(\"Bugün:\", bugun)\nprint(\"Şu an:\", simdi)\nprint(\"Yıl:\", bugun.year, \"Ay:\", bugun.month, \"Gün:\", bugun.day)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **Tarihi Biçimlendirme: strftime()**\n\n| Kod | Anlamı | Örnek |\n|---|---|---|\n| `%d` | Gün | 15 |\n| `%m` | Ay (sayı) | 11 |\n| `%Y` | Yıl | 2026 |\n| `%H:%M` | Saat:dakika | 14:30 |\n| `%A` | Gün adı (İngilizce) | Sunday |"
+   },
+   {
+    "type": "code",
+    "code": "from datetime import datetime\nsimdi = datetime.now()\nprint(simdi.strftime(\"%d.%m.%Y\"))\nprint(simdi.strftime(\"%d/%m/%Y %H:%M\"))\n\n# Türkçe gün adı için kendi listemiz\nGUNLER = [\"Pazartesi\", \"Salı\", \"Çarşamba\", \"Perşembe\", \"Cuma\", \"Cumartesi\", \"Pazar\"]\nprint(\"Bugün\", GUNLER[simdi.weekday()])"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### **Metinden Tarihe: strptime() ve Tarih Hesapları: timedelta**"
+   },
+   {
+    "type": "code",
+    "code": "from datetime import date, datetime, timedelta\n\n# Günlük hayattan: Kargo tahmini teslim tarihi\nsiparis = date.today()\nteslim = siparis + timedelta(days=3)\nprint(\"Tahmini teslim:\", teslim.strftime(\"%d.%m.%Y\"))\n\n# Günlük hayattan: Kaç gün yaşadım?\ndogum = datetime.strptime(\"15.04.1995\", \"%d.%m.%Y\").date()\ngun = (date.today() - dogum).days\nprint(f\"{gun:,} gün yaşadınız, yaklaşık {gun // 365} yıl.\")"
+   },
+   {
+    "type": "code",
+    "code": "# Günlük hayattan: Doğum gününe kaç gün kaldı?\nfrom datetime import date\nbugun = date.today()\ndogum_gunu = date(bugun.year, 4, 15)\nif dogum_gunu < bugun:\n    dogum_gunu = date(bugun.year + 1, 4, 15)\nprint(f\"Doğum gününüze {(dogum_gunu - bugun).days} gün kaldı 🎂\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.6 Bir Modülün İçinde Ne Var? dir() ve help()**"
+   },
+   {
+    "type": "code",
+    "code": "import random\nprint([f for f in dir(random) if not f.startswith(\"_\")][:15])\nhelp(random.choice)"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.7 Kendi Modülümüzü Yazmak**\n\nKendi fonksiyonlarımızı bir `.py` dosyasına koyarsak, onu da `import` ile kullanabiliriz. Colab'da `%%writefile` komutu hücredeki kodu bir dosyaya kaydeder."
+   },
+   {
+    "type": "code",
+    "code": "%%writefile hesaplamalar.py\n\"\"\"Market uygulaması için yardımcı hesaplama fonksiyonları.\"\"\"\n\nKDV = 0.20\n\ndef kdvli(fiyat, oran=KDV):\n    return round(fiyat * (1 + oran), 2)\n\ndef indirimli(fiyat, yuzde):\n    return round(fiyat * (1 - yuzde / 100), 2)\n\ndef taksit(tutar, ay):\n    return round(tutar / ay, 2)"
+   },
+   {
+    "type": "code",
+    "code": "import hesaplamalar\n\nprint(hesaplamalar.kdvli(100))\nprint(hesaplamalar.indirimli(500, 15))\n\nfrom hesaplamalar import taksit\nprint(taksit(12000, 6))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 Modül 6'da VS Code'da çok dosyalı gerçek projeler kurarken bu yapıyı (`main.py`, `utils.py` …) çok daha detaylı göreceğiz.\n\n## **4.8 Pekiştirme Çalışmaları**\n\n**Pekiştirme 1 — Şifre üretici:** Uzunluk alan ve harf, rakam, sembol içeren rastgele bir şifre döndüren fonksiyon yazın. (`import string` → `string.ascii_letters`, `string.digits`, `string.punctuation`)"
+   },
+   {
+    "type": "code",
+    "code": "import random\nimport string\n\ndef sifre_uret(uzunluk=12):\n    karakterler = string.ascii_letters + string.digits + \"!@#$%&*?\"\n    return \"\".join(random.choice(karakterler) for _ in range(uzunluk))\n\nfor _ in range(3):\n    print(sifre_uret())\nprint(sifre_uret(20))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 2 — Abonelik bitişi:** Abonelik başlangıç tarihi (`gg.aa.yyyy`) ve ay sayısı alıp bitiş tarihini ve kalan gün sayısını döndüren fonksiyon yazın (1 ay = 30 gün kabul edin)."
+   },
+   {
+    "type": "code",
+    "code": "from datetime import datetime, date, timedelta\n\ndef abonelik_bilgisi(baslangic_metin, ay):\n    baslangic = datetime.strptime(baslangic_metin, \"%d.%m.%Y\").date()\n    bitis = baslangic + timedelta(days=30 * ay)\n    kalan = (bitis - date.today()).days\n    return bitis, kalan\n\nbitis, kalan = abonelik_bilgisi(\"01.09.2026\", 6)\nprint(f\"Bitiş: {bitis:%d.%m.%Y} | Kalan gün: {kalan}\")"
+   },
+   {
+    "type": "markdown",
+    "markdown": "**Pekiştirme 3 — Zar istatistiği:** İki zarı 10.000 kez atın; her toplamın (2–12) kaç kez geldiğini sözlükte tutun ve en sık gelen toplamı yazdırın."
+   },
+   {
+    "type": "code",
+    "code": "import random\nsonuclar = {}\nfor _ in range(10000):\n    toplam = random.randint(1, 6) + random.randint(1, 6)\n    sonuclar[toplam] = sonuclar.get(toplam, 0) + 1\n\nfor t in sorted(sonuclar):\n    print(f\"{t:>2}: {'█' * (sonuclar[t] // 100)} {sonuclar[t]}\")\nprint(\"En sık:\", max(sonuclar, key=sonuclar.get))"
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **4.9 Bölüm Soruları**\n\n1. `import math` ile `from math import sqrt` arasındaki fark nedir?\n2. `from modul import *` neden önerilmez?\n3. `random.seed()` ne işe yarar? Nerede kullanılır?\n4. `timedelta` ne işe yarar? Bir örnek verin.\n5. Kendi yazdığınız bir modülü kullanmak için ne yapmanız gerekir?"
+   }
+  ]
+ },
+ {
+  "slug": "m4-b5-modul-4-projesi",
+  "bolum": 5,
+  "title": "Bölüm 5 · Modül 4 Projesi (Adam Asmaca) ve Ödev 4",
+  "goal": "Fonksiyonlarla adam asmaca oyununu kuracak ve Ödev 4: Kişisel Asistan Araç Kutusu'nu inceleyeceksin.",
+  "youtubeVideoId": "laZS0y9okjc",
+  "videoYayin": "2027-01-12T18:00:00+03:00",
+  "blocks": [
+   {
+    "type": "download",
+    "file": "Modul_04_Fonksiyonlar_ve_Moduller.ipynb",
+    "title": "Modül 4 defteri",
+    "note": "Modül 4 defteri kayıtlı öğrencilere açılır.",
+    "locked": true
+   },
+   {
+    "type": "markdown",
+    "markdown": "## **5.1 Proje — Adam Asmaca Oyunu**\n\nÖnce problemi **görevlere** bölelim:\n\n| Fonksiyon | Görevi |\n|---|---|\n| `kelime_sec()` | Listeden rastgele kelime döndürür |\n| `maskeli_goster(kelime, tahminler)` | `p _ t _ o n` biçiminde metin döndürür |\n| `tahmin_al(tahminler)` | Geçerli ve yeni bir harf alana kadar sorar |\n| `kazandi_mi(kelime, tahminler)` | Tüm harfler bulundu mu? True/False |\n| `oyna()` | Ana akış: oyunu yönetir |"
+   },
+   {
+    "type": "code",
+    "code": "import random\nrandom.seed(2026)   # videoda hep aynı kelime gelsin diye; bu satırı silersen her oyunda farklı kelime gelir\n\nKELIMELER = [\"python\", \"fonksiyon\", \"algoritma\", \"sozluk\", \"modul\", \"yapay\", \"zeka\"]\nMAKS_HATA = 6\n\ndef kelime_sec():\n    return random.choice(KELIMELER)\n\ndef maskeli_goster(kelime, tahminler):\n    return \" \".join(h if h in tahminler else \"_\" for h in kelime)\n\ndef tahmin_al(tahminler):\n    while True:\n        harf = input(\"Bir harf tahmin edin: \").strip().lower()\n        if len(harf) != 1 or not harf.isalpha():\n            print(\"Lütfen tek bir harf girin.\")\n        elif harf in tahminler:\n            print(\"Bu harfi zaten denediniz.\")\n        else:\n            return harf\n\ndef kazandi_mi(kelime, tahminler):\n    return all(h in tahminler for h in kelime)\n\ndef oyna():\n    kelime = kelime_sec()\n    tahminler = set()\n    hata = 0\n    print(\"🎮 ADAM ASMACA — kelime\", len(kelime), \"harfli\")\n\n    while hata < MAKS_HATA:\n        print(\"\\n\", maskeli_goster(kelime, tahminler), f\"   (kalan hak: {MAKS_HATA - hata})\")\n        harf = tahmin_al(tahminler)\n        tahminler.add(harf)\n        if harf in kelime:\n            print(\"✅ Doğru!\")\n            if kazandi_mi(kelime, tahminler):\n                print(f\"\\n🎉 Tebrikler! Kelime: {kelime.upper()}\")\n                return True\n        else:\n            hata += 1\n            print(\"❌ Yok.\")\n    print(f\"\\n💀 Kaybettiniz. Kelime: {kelime.upper()}\")\n    return False\n\noyna()"
+   },
+   {
+    "type": "markdown",
+    "markdown": "> 💡 `all(...)` → içindeki tüm değerler `True` ise `True` döndürür. Eşi `any(...)` ise en az biri `True` ise `True` döndürür.\n\n## **5.2 📝 ÖDEV 4 — Kişisel Asistan Araç Kutusu**\n\n**Teslim:** Modül 5'in ilk dersine kadar.\n\n### **Senaryo**\n\nGünlük işlerinizde kullanabileceğiniz, menülü bir \"araç kutusu\" programı yazın. **Her araç ayrı bir fonksiyon** olmalı.\n\n### **İstenen Araçlar (menüden seçilir)**\n\n1. **Şifre üretici:** Uzunluk ve \"sembol olsun mu?\" seçeneği alsın (varsayılan parametre)\n2. **Yaş ve gün hesaplayıcı:** Doğum tarihini (`gg.aa.yyyy`) alıp yaşı, yaşanan gün sayısını ve bir sonraki doğum gününe kalan günü **döndürsün** (birden fazla değer döndürme)\n3. **Döviz çevirici:** Kurları bir sözlükte tutun; TL → USD/EUR/GBP çevirsin\n4. **Karar verici:** Kullanıcının girdiği seçeneklerden (`*args`) rastgele birini seçsin\n5. **İndirim karşılaştırıcı:** Birden fazla mağazanın fiyat ve indirim yüzdelerini alıp, indirimli fiyata göre **lambda ile sıralasın** ve en ucuzunu göstersin\n6. **Not ortalaması:** Boşlukla girilen notlardan **list comprehension** ile geçen notları ayırsın; ortalama, en yüksek ve en düşüğü göstersin\n0. Çıkış\n\n### **Kurallar**\n\n* Her fonksiyon **docstring** içermeli\n* Hesaplama yapan fonksiyonlar `print` değil `return` kullanmalı; yazdırma menü tarafında yapılmalı\n* `global` kullanılmamalı\n* En az 3 farklı hazır modül kullanılmalı (`random`, `datetime`, `string`, `math` …)\n* Ana menü bir `main()` fonksiyonunun içinde olmalı\n\n### **Değerlendirme Ölçütleri (100 puan)**\n\n| Ölçüt | Puan |\n|---|---|\n| Her araç ayrı ve doğru çalışan bir fonksiyon | 30 |\n| `return` / parametre / varsayılan değer doğru kullanımı | 20 |\n| `*args`, lambda, comprehension kullanımı | 20 |\n| Hazır modüllerin doğru kullanımı | 15 |\n| Docstring, `main()` yapısı ve okunabilirlik | 15 |"
+   },
+   {
+    "type": "markdown",
+    "markdown": "### ✍️ **Ödev 4 Çözümünüz**"
+   },
+   {
+    "type": "markdown",
+    "markdown": "---\n## ✅ **MODÜL 4 ÖZETİ**\n\n| Konu | Hatırlatma |\n|---|---|\n| Tanımlama / çağırma | `def ad(parametre):` … `ad(argüman)` |\n| Varsayılan değer | `def f(a, b=5)` (varsayılanlar sonda) |\n| Anahtar kelimeli argüman | `f(b=3, a=1)` |\n| `return` | Değeri geri verir, fonksiyonu bitirir; yoksa `None` |\n| Kapsam | Lokal fonksiyonda yaşar; `global`'den kaçın, parametre + return kullan |\n| `*args` / `**kwargs` | tuple / dict olarak toplanır |\n| lambda | `lambda x: x * 2`; en çok `sorted(..., key=...)` ile |\n| Comprehension | `[ifade for x in sıra if koşul]`, `{k: v for ...}` |\n| Modüller | `math`, `random`, `time`, `datetime`, kendi `.py` dosyan |\n\n**Sıradaki modül:** Programlarımızı **çökmeye karşı** koruyacak (`try – except`) ve verileri **kalıcı** hâle getireceğiz (txt, CSV, JSON dosyaları). 💾"
+   }
+  ]
+ }
+]
