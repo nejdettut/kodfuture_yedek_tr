@@ -20,6 +20,14 @@ export async function ekle(tablo: "bekleme_listesi" | "ders_geri_bildirim", sati
     });
     if (r.ok) return "tamam";
     if (r.status === 409) return "zaten-var";
+    // Veritabanı yeni bir program adını (alan) henüz tanımıyorsa (CHECK kısıtı, 23514) kayıt kaybolmasın:
+    // "genel" olarak yeniden dene, programı kaynak alanına yaz.
+    if (tablo === "bekleme_listesi" && r.status === 400 && satir.alan && satir.alan !== "genel") {
+      const hata = (await r.json().catch(() => null)) as { code?: string } | null;
+      if (hata?.code === "23514") {
+        return ekle(tablo, { ...satir, alan: "genel", kaynak: `${satir.kaynak ?? ""}|program:${String(satir.alan)}` });
+      }
+    }
     return "hata";
   } catch {
     return "hata";

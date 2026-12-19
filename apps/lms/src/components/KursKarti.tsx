@@ -18,7 +18,7 @@ export function KursKarti({ k }: { k: AtolyeKursu }) {
         </span>
       </span>
       <h3 className={`mt-4 max-w-[72%] font-extrabold leading-tight tracking-[-.03em] ${acik ? "text-3xl" : "text-xl"}`}>{acik ? pythonCourse.shortTitle : k.ad}</h3>
-      <p className={`mt-2 max-w-[62%] leading-6 ${acik ? "" : "text-soluk"}`}>{acik ? pythonCourse.summary : k.kisa}</p>
+      <p className={`mt-2 leading-6 ${acik ? "sm:max-w-[62%]" : "max-w-[62%] text-soluk"}`}>{acik ? pythonCourse.summary : k.kisa}</p>
       <p className={`mt-auto pt-5 text-sm font-bold ${acik ? "" : "max-w-[60%]"}`}>
         {acik ? `${pythonCourse.modules.length} modül, ${videoCount()} ders · Modül 1 ücretsiz` : k.durumMetni}
       </p>
@@ -27,7 +27,7 @@ export function KursKarti({ k }: { k: AtolyeKursu }) {
         alt=""
         loading="lazy"
         decoding="async"
-        className={`pointer-events-none absolute -bottom-3 -right-3 w-auto transition group-hover:-translate-y-1 ${acik ? "h-40 sm:h-52" : "h-28 sm:h-32"}`}
+        className={`pointer-events-none absolute -bottom-3 -right-3 w-auto transition group-hover:-translate-y-1 ${acik ? "hidden h-52 sm:block" : "h-28 sm:h-32"}`}
       />
     </Link>
   );
